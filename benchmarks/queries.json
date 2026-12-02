@@ -1,0 +1,125 @@
+{
+  "description": "Curated paired query suite covering single-term, multi-term AND, metadata filters, pagination, and zero-match controls across the 106-book datalake corpus.",
+  "queries": [
+    {
+      "id": "single-love",
+      "category": "single_term",
+      "params": { "q": "love" }
+    },
+    {
+      "id": "single-war",
+      "category": "single_term",
+      "params": { "q": "war" }
+    },
+    {
+      "id": "single-king",
+      "category": "single_term",
+      "params": { "q": "king" }
+    },
+    {
+      "id": "single-sea",
+      "category": "single_term",
+      "params": { "q": "sea" }
+    },
+    {
+      "id": "single-night",
+      "category": "single_term",
+      "params": { "q": "night" }
+    },
+    {
+      "id": "single-alice",
+      "category": "single_term",
+      "params": { "q": "alice" }
+    },
+    {
+      "id": "single-whale",
+      "category": "single_term",
+      "params": { "q": "whale" }
+    },
+    {
+      "id": "single-monster",
+      "category": "single_term",
+      "params": { "q": "monster" }
+    },
+    {
+      "id": "single-prejudice",
+      "category": "single_term",
+      "params": { "q": "prejudice" }
+    },
+    {
+      "id": "single-histoire-fr",
+      "category": "single_term",
+      "params": { "q": "histoire" }
+    },
+    {
+      "id": "and-white-rabbit",
+      "category": "multi_term_and",
+      "params": { "q": "white rabbit" }
+    },
+    {
+      "id": "and-white-whale",
+      "category": "multi_term_and",
+      "params": { "q": "white whale" }
+    },
+    {
+      "id": "and-pride-prejudice",
+      "category": "multi_term_and",
+      "params": { "q": "pride prejudice" }
+    },
+    {
+      "id": "and-king-war",
+      "category": "multi_term_and",
+      "params": { "q": "king war" }
+    },
+    {
+      "id": "filter-author-carroll",
+      "category": "filter_author",
+      "params": { "q": "alice", "author": "Carroll" }
+    },
+    {
+      "id": "filter-author-shelley",
+      "category": "filter_author",
+      "params": { "q": "monster", "author": "Shelley" }
+    },
+    {
+      "id": "filter-author-melville",
+      "category": "filter_author",
+      "params": { "q": "whale", "author": "Melville" }
+    },
+    {
+      "id": "filter-lang-fr",
+      "category": "filter_language",
+      "params": { "q": "temps", "language": "fr" }
+    },
+    {
+      "id": "filter-lang-en",
+      "category": "filter_language",
+      "params": { "q": "love", "language": "en" }
+    },
+    {
+      "id": "filter-year-1998",
+      "category": "filter_year",
+      "params": { "q": "prejudice", "year": 1998 }
+    },
+    {
+      "id": "filter-year-1993",
+      "category": "filter_year",
+      "params": { "q": "monster", "year": 1993 }
+    },
+    {
+      "id": "page-love-0",
+      "category": "pagination",
+      "params": { "q": "love", "limit": 5, "offset": 0 }
+    },
+    {
+      "id": "page-love-5",
+      "category": "pagination",
+      "params": { "q": "love", "limit": 5, "offset": 5 }
+    },
+    {
+      "id": "zero-match-control",
+      "category": "zero_match",
+      "params": { "q": "xyznonexistenttoken12345" }
+    }
+  ]
+}
