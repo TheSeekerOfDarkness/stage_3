@@ -4,6 +4,7 @@
 import argparse
 import json
 from pathlib import Path
+import subprocess
 import sys
 import time
 from typing import Any, Dict, List, Optional, Tuple
@@ -145,6 +146,8 @@ def main() -> int:
     parser.add_argument("--target-worker", required=True, help="Target worker internal URL (e.g. http://192.168.1.102:7000)")
     parser.add_argument("--service-name", default="search-service")
     parser.add_argument("--mode", default="drain", choices=["drain", "role-toggle"])
+    parser.add_argument("--join-from-stopped", action="store_true", help="Target worker is initially stopped/absent from Consul; wait for startup and measure fresh join propagation")
+    parser.add_argument("--start-cmd", default=None, help="Optional shell command to launch the stopped target worker when --join-from-stopped is set")
     parser.add_argument("--query", default="love")
     parser.add_argument("--burst", type=int, default=12)
     parser.add_argument("--timeout", type=float, default=30.0)
@@ -153,16 +156,22 @@ def main() -> int:
     args = parser.parse_args()
 
     target_url = args.target_worker.rstrip("/")
-    st_info, _, info = http_request(f"{target_url}/internal/info", timeout=10.0)
-    if st_info != 200:
-        print(f"Cannot query target worker {target_url}/internal/info: HTTP {st_info}", file=sys.stderr)
-        return 1
+    worker_id = "pending"
+    host = "pending"
+    original_roles: Optional[List[str]] = None
+    service_id = "pending"
+    expected_served_by = "pending"
 
-    worker_id = info["worker_id"]
-    host = info["host"]
-    original_roles = info.get("roles", ["ingest", "index", "search"])
-    service_id = f"search-{worker_id}"
-    expected_served_by = f"{worker_id}@{host}"
+    if not args.join_from_stopped:
+        st_info, _, info = http_request(f"{target_url}/internal/info", timeout=10.0)
+        if st_info != 200:
+            print(f"Cannot query target worker {target_url}/internal/info: HTTP {st_info}", file=sys.stderr)
+            return 1
+        worker_id = info["worker_id"]
+        host = info["host"]
+        original_roles = info.get("roles", ["ingest", "index", "search"])
+        service_id = f"search-{worker_id}"
+        expected_served_by = f"{worker_id}@{host}"
 
     ts_tag = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
     run_id = args.run_id or f"{ts_tag}_discovery_trace"
@@ -178,6 +187,7 @@ def main() -> int:
         "service_id": service_id,
         "expected_served_by": expected_served_by,
         "mode": args.mode,
+        "join_from_stopped": args.join_from_stopped,
     }
 
     all_passed = True
@@ -189,21 +199,91 @@ def main() -> int:
             if not isolation["all_blocked"]:
                 all_passed = False
 
-            # Ensure target starts healthy with search role active
-            if "search" not in original_roles:
-                http_request(
-                    f"{target_url}/internal/roles",
-                    method="POST",
-                    payload={"roles": sorted(set(original_roles) | {"search"})},
-                )
-            http_request(f"{target_url}/internal/resume", method="POST", payload={})
-
             # Transition 1: Join / Healthy Baseline
-            t_join_start = time.perf_counter()
+            worker_boot_ms = None
+            if args.join_from_stopped:
+                baseline_membership = get_consul_membership(args.consul_url, args.service_name)
+                log_event(events_fh, "baseline_consul_membership", {"membership": baseline_membership})
+                if args.start_cmd:
+                    subprocess.Popen(args.start_cmd, shell=True)
+                    log_event(events_fh, "start_cmd_launched", {"start_cmd": args.start_cmd})
+                else:
+                    input(f"\n>>> Start the new worker at {target_url} now and press ENTER immediately... ")
+
+                t_join_start = time.perf_counter()
+                deadline = t_join_start + args.timeout
+                while time.perf_counter() < deadline:
+                    try:
+                        st_info, _, info = http_request(f"{target_url}/internal/info", timeout=3.0)
+                        if st_info == 200 and "worker_id" in info:
+                            worker_boot_ms = round((time.perf_counter() - t_join_start) * 1000.0, 1)
+                            worker_id = info["worker_id"]
+                            host = info["host"]
+                            original_roles = info.get("roles", ["ingest", "index", "search"])
+                            service_id = f"search-{worker_id}"
+                            expected_served_by = f"{worker_id}@{host}"
+                            trace["worker_id"] = worker_id
+                            trace["service_id"] = service_id
+                            trace["expected_served_by"] = expected_served_by
+                            log_event(
+                                events_fh,
+                                "worker_booted",
+                                {"worker_boot_ms": worker_boot_ms, "worker_id": worker_id, "host": host},
+                            )
+                            break
+                    except Exception:
+                        pass
+                    time.sleep(0.25)
+
+                if original_roles is None:
+                    trace["join"] = {
+                        "passed": False,
+                        "worker_boot_ms": None,
+                        "consul_join_ms": None,
+                        "gateway_join_ms": None,
+                        "error": "Target worker /internal/info did not become reachable before timeout",
+                    }
+                    all_passed = False
+                    trace["all_passed"] = False
+                    (run_dir / "discovery_trace.json").write_text(json.dumps(trace, indent=2), encoding="utf-8")
+                    print(json.dumps({"run_id": run_id, "all_passed": False, "error": trace["join"]["error"]}, indent=2))
+                    return 1
+            else:
+                # Ensure target is detached before Transition 1 so join measures a real propagation delay
+                pre_membership = get_consul_membership(args.consul_url, args.service_name)
+                pre_entry = pre_membership.get(service_id)
+                if pre_entry and pre_entry.get("passing"):
+                    if args.mode == "drain":
+                        http_request(f"{target_url}/internal/drain", method="POST", payload={})
+                    else:
+                        reduced = [r for r in original_roles if r != "search"]
+                        http_request(f"{target_url}/internal/roles", method="POST", payload={"roles": reduced})
+                    log_event(events_fh, "pre_join_detached", {"mode": args.mode})
+                    detach_deadline = time.perf_counter() + args.timeout
+                    while time.perf_counter() < detach_deadline:
+                        m = get_consul_membership(args.consul_url, args.service_name)
+                        e = m.get(service_id)
+                        if e is None or not e.get("passing"):
+                            burst = send_gateway_burst(args.gateway_url, args.query, args.burst, run_id, "prejoin-detach")
+                            if not any(r.get("served_by") == expected_served_by for r in burst):
+                                break
+                        time.sleep(0.25)
+
+                t_join_start = time.perf_counter()
+                if "search" not in original_roles or args.mode == "role-toggle":
+                    http_request(
+                        f"{target_url}/internal/roles",
+                        method="POST",
+                        payload={"roles": sorted(set(original_roles) | {"search"})},
+                    )
+                if args.mode == "drain":
+                    http_request(f"{target_url}/internal/resume", method="POST", payload={})
+                log_event(events_fh, "join_triggered", {"mode": args.mode})
+                deadline = t_join_start + args.timeout
+
             consul_join_ms = None
             gw_join_ms = None
             join_burst: List[Dict[str, Any]] = []
-            deadline = t_join_start + args.timeout
             while time.perf_counter() < deadline:
                 membership = get_consul_membership(args.consul_url, args.service_name)
                 entry = membership.get(service_id)
@@ -220,6 +300,7 @@ def main() -> int:
 
             trace["join"] = {
                 "passed": consul_join_ms is not None and gw_join_ms is not None,
+                "worker_boot_ms": worker_boot_ms,
                 "consul_join_ms": consul_join_ms,
                 "gateway_join_ms": gw_join_ms,
                 "consul_membership": get_consul_membership(args.consul_url, args.service_name),
@@ -304,8 +385,9 @@ def main() -> int:
                 all_passed = False
     finally:
         try:
-            http_request(f"{target_url}/internal/roles", method="POST", payload={"roles": original_roles}, timeout=5.0)
-            http_request(f"{target_url}/internal/resume", method="POST", payload={}, timeout=5.0)
+            if original_roles is not None:
+                http_request(f"{target_url}/internal/roles", method="POST", payload={"roles": original_roles}, timeout=5.0)
+                http_request(f"{target_url}/internal/resume", method="POST", payload={}, timeout=5.0)
         except Exception:
             pass
 

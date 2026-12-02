@@ -70,8 +70,58 @@ def wait_until_ready(worker_url: str, timeout_s: float = 15.0) -> Tuple[bool, Di
     return False, last_body
 
 
-def render_markdown_table(rows: List[Dict[str, Any]]) -> str:
+def build_supporting_infrastructure(
+    rows: List[Dict[str, Any]],
+    gateway_url: Optional[str],
+    consul_url: Optional[str],
+) -> List[Dict[str, str]]:
+    designs = sorted({str(r.get("design_mode", "")) for r in rows if r.get("design_mode")})
+    infra: List[Dict[str, str]] = [
+        {
+            "component": "NGINX + Consul Template",
+            "role": "Public Search Gateway (GET /api/v1/search -> /search; blocks /internal/*)",
+            "endpoint": gateway_url.rstrip("/") if gateway_url else "gateway:8080 (not passed)",
+        },
+        {
+            "component": "Consul",
+            "role": "Service registry, 2s /internal/ready checks"
+            + (" & KV/session publisher lock" if "design-a" in designs else ""),
+            "endpoint": consul_url.rstrip("/") if consul_url else "consul:8500 (not passed)",
+        },
+    ]
+    if "design-a" in designs:
+        infra.extend(
+            [
+                {
+                    "component": "RabbitMQ",
+                    "role": "Durable work queues (crawl.tasks, index.tasks) & index.published fanout",
+                    "endpoint": "amqp://infra-host:5672",
+                },
+                {
+                    "component": "MinIO",
+                    "role": "Object store for books (datalake), index-deltas, and SQLite snapshots",
+                    "endpoint": "http://infra-host:9000",
+                },
+            ]
+        )
+    if "design-b" in designs:
+        infra.append(
+            {
+                "component": "Embedded Hazelcast 5.5.0",
+                "role": "In-process cluster mesh inside workers (no external broker/object store required)",
+                "endpoint": "cluster TCP/IP :5701",
+            }
+        )
+    return infra
+
+
+def render_markdown_table(
+    rows: List[Dict[str, Any]],
+    supporting_infra: Optional[List[Dict[str, str]]] = None,
+) -> str:
     lines = [
+        "### Application Workers (Node-by-Task Matrix)",
+        "",
         "| Worker ID | Host | Design | Ingest Evidence (`task_id` / `book_id`) | Index Evidence (`task_id` / `book_id`) | Search Evidence (`request_id` / `X-Served-By`) |",
         "|---|---|---|---|---|---|",
     ]
@@ -97,6 +147,20 @@ def render_markdown_table(rows: List[Dict[str, Any]]) -> str:
         lines.append(
             f"| `{row.get('worker_id', '?')}` | `{row.get('host', '?')}` ({row.get('host_ip', '?')}) | `{row.get('design_mode', '?')}` | {ing_cell} | {idx_cell} | {srch_cell} |"
         )
+    if supporting_infra:
+        lines.extend(
+            [
+                "",
+                "### Supporting Infrastructure (Non-Worker Components)",
+                "",
+                "| Component | Role | Endpoint / Transport |",
+                "|---|---|---|",
+            ]
+        )
+        for item in supporting_infra:
+            lines.append(
+                f"| `{item['component']}` | {item['role']} | `{item['endpoint']}` |"
+            )
     return "\n".join(lines) + "\n"
 
 
@@ -104,6 +168,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Verify and document interchangeable worker roles across cluster nodes.")
     parser.add_argument("--workers", required=True, help="Comma-separated internal worker URLs")
     parser.add_argument("--gateway-url", default=None, help="Optional public gateway URL for routed sanity check")
+    parser.add_argument("--consul-url", default=None, help="Optional Consul HTTP URL recorded in supporting infrastructure")
     parser.add_argument("--book-ids", default=None, help="Optional comma-separated book IDs (one per worker)")
     parser.add_argument("--book-ids-file", type=Path, default=DEFAULT_BOOK_IDS)
     parser.add_argument("--source-url-template", default=None, help="Optional book mirror template (e.g. http://<ip>:8900/books/%%d)")
@@ -279,12 +344,14 @@ def main() -> int:
         except Exception as exc:
             gateway_check = {"ok": False, "error": str(exc)}
 
-    markdown = render_markdown_table(matrix_rows)
+    supporting_infra = build_supporting_infrastructure(matrix_rows, args.gateway_url, args.consul_url)
+    markdown = render_markdown_table(matrix_rows, supporting_infra)
     output_json = {
         "run_id": run_id,
         "timestamp_utc": ts_tag,
         "all_passed": all_passed,
         "workers": matrix_rows,
+        "supporting_infrastructure": supporting_infra,
         "gateway_check": gateway_check,
     }
     (run_dir / "node_task_matrix.json").write_text(json.dumps(output_json, indent=2), encoding="utf-8")

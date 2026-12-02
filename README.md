@@ -175,6 +175,7 @@ docker compose -f deployments/design-b/docker-compose.local.yml up -d --build
    python3 scripts/node_task_matrix.py \
      --workers http://<PC1-IP>:7000,http://<PC2-IP>:7000,http://<PC3-IP>:7000 \
      --gateway-url http://<PC1-IP>:8080 \
+     --consul-url http://<PC1-IP>:8500 \
      --source-url-template http://<PC1-IP>:8900/books/%d
    ```
 
@@ -185,9 +186,22 @@ docker compose -f deployments/design-b/docker-compose.local.yml up -d --build
      --gateway-url http://<PC1-IP>:8080 \
      --consul-url http://<PC1-IP>:8500 \
      --target-worker http://<PC2-IP>:7000
+
+   # Or start PC3's worker fresh to capture cold boot + Consul join propagation:
+   python3 scripts/trace_discovery.py \
+     --gateway-url http://<PC1-IP>:8080 \
+     --consul-url http://<PC1-IP>:8500 \
+     --target-worker http://<PC3-IP>:7000 \
+     --join-from-stopped
    ```
 
 3. **Paired Benchmark & Per-Node Resource Sampling (`sample_resources.py` + `benchmark_runner.py`):**
+
+   Comparable scaling matrix (matched baseline + 3 scaling configurations):
+   - `2hosts-baseline` (`--scaling-type baseline --physical-hosts 2`)
+   - `3hosts-host-scaling` (`--scaling-type host --physical-hosts 3`)
+   - `2hosts-2procs-process-scaling` (`--scaling-type process --physical-hosts 2`)
+   - `3hosts-2procs-process-scaling` (`--scaling-type process --physical-hosts 3`)
 
    ```bash
    # On each lab PC during the run:
@@ -195,22 +209,30 @@ docker compose -f deployments/design-b/docker-compose.local.yml up -d --build
 
    # From client/coordinator machine:
    python3 scripts/benchmark_runner.py \
-     --design design-a --config-label 3hosts-baseline --scaling-type baseline --physical-hosts 3 \
+     --design design-a --config-label 2hosts-baseline --scaling-type baseline --physical-hosts 2 \
      --gateway-url http://<PC1-IP>:8080 \
-     --workers http://<PC1-IP>:7000,http://<PC2-IP>:7000,http://<PC3-IP>:7000 \
+     --workers http://<PC1-IP>:7000,http://<PC2-IP>:7000 \
      --corpus-size 100 --freshness-trials 3 \
      --source-url-template http://<PC1-IP>:8900/books/%d \
      --run-id <RUN_ID>
    ```
 
-4. **Query Equivalence Gate (`verify_equivalence.py`):**
+4. **Design B Partition Placement & Distributed Executor Evidence (Sec. 3.2):**
+
+   ```bash
+   curl -s http://<PC1-IP>:7000/internal/cluster/partitions | python3 -m json.tool
+   curl -s -X POST http://<PC1-IP>:7000/internal/cluster/exec-demo \
+     -H 'Content-Type: application/json' -d '{"payload":"stage3-demo"}' | python3 -m json.tool
+   ```
+
+5. **Query Equivalence Gate (`verify_equivalence.py`):**
 
    ```bash
    python3 scripts/verify_equivalence.py capture --url http://<PC1-IP>:8080 --label design-a --out benchmarks/runs/golden_design_a.json
    python3 scripts/verify_equivalence.py compare --url http://<PC1-IP>:8080 --label design-b --golden benchmarks/runs/golden_design_a.json
    ```
 
-5. **Chaos / Node-Loss & Data Integrity (`chaos_runner.py` + `verify_integrity.py`):**
+6. **Chaos / Node-Loss & Data Integrity (`chaos_runner.py` + `verify_integrity.py`):**
 
    ```bash
    python3 scripts/chaos_runner.py \

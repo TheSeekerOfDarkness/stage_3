@@ -572,6 +572,7 @@ public class DesignABackend implements ClusterBackend {
         diag.put("local_index_version", searcher.version);
         diag.put("local_indexed_books", searcher.bookCount);
         diag.put("local_snapshot_sha256", searcher.sha256);
+        diag.put("local_snapshot_bytes", searcher.sizeBytes());
         diag.put("is_publisher_leader", snapshotPublisher.isLeader());
         diag.put("publisher_leader", leaderElector.currentPublisherLeader());
         return diag;

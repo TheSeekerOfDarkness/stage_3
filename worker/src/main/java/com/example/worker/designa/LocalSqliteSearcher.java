@@ -57,6 +57,17 @@ public class LocalSqliteSearcher {
         }
     }
 
+    public long sizeBytes() {
+        if (dbPath == null || !Files.exists(dbPath)) {
+            return 0L;
+        }
+        try {
+            return Files.size(dbPath);
+        } catch (Exception e) {
+            return 0L;
+        }
+    }
+
     public SearchResponseData search(List<String> terms,
                                      String author,
                                      String language,

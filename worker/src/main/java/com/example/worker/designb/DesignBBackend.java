@@ -28,6 +28,7 @@ import com.hazelcast.core.Hazelcast;
 import com.hazelcast.core.HazelcastInstance;
 import com.hazelcast.core.IExecutorService;
 import com.hazelcast.map.IMap;
+import com.hazelcast.map.LocalMapStats;
 import com.hazelcast.partition.Partition;
 import com.hazelcast.partition.PartitionService;
 import java.io.IOException;
@@ -692,9 +693,24 @@ public class DesignBBackend implements ClusterBackend {
         diag.put("documents", documents.size());
         diag.put("indexed_books", books.size());
         diag.put("terms", invertedIndex.size());
+        Map<String, Object> localMapStats = new LinkedHashMap<>();
+        localMapStats.put("documents", mapStatsSummary(documents));
+        localMapStats.put("books", mapStatsSummary(books));
+        localMapStats.put("inverted_index", mapStatsSummary(invertedIndex));
+        diag.put("local_map_stats", localMapStats);
         diag.put("index_version", currentPublishedVersion());
         diag.put("in_flight_tasks", inFlightTasks.size());
         return diag;
+    }
+
+    private static Map<String, Object> mapStatsSummary(IMap<?, ?> map) {
+        LocalMapStats stats = map.getLocalMapStats();
+        Map<String, Object> entry = new LinkedHashMap<>();
+        entry.put("owned_entry_count", stats.getOwnedEntryCount());
+        entry.put("backup_entry_count", stats.getBackupEntryCount());
+        entry.put("owned_entry_memory_cost_bytes", stats.getOwnedEntryMemoryCost());
+        entry.put("backup_entry_memory_cost_bytes", stats.getBackupEntryMemoryCost());
+        return entry;
     }
 
     @Override
