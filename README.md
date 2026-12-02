@@ -1,175 +1,239 @@
-# Stage 2: Building a Service-Oriented Architecture - Search Engine Project
+# Stage 3: Building and Evaluating a Distributed Search Cluster
 
-**Big Data — Grado en Ciencia e Ingeniería de Datos (ULPGC)**
+**Big Data — Grado en Ciencia e Ingeniería de Datos (ULPGC)**  
+**Group:** TheSeekerOfDarkness
 
-## Overview
+## Demonstration Video
 
-This repository implements **Stage 2 (Building a Service-Oriented Architecture)** of the Big Data Search Engine project. The monolithic data pipeline from Stage 1 has been re-engineered into a distributed, service-oriented architecture (SOA). The system now consists of independent, cooperative microservices built with Java 17 and Javalin, communicating via RESTful APIs and coordinated through a time-based orchestration mechanism.
+- **Title:** `[Stage 3] Search Engine Project – TheSeekerOfDarkness (ULPGC)`
+- **YouTube Link (Unlisted):** `<ADD_YOUTUBE_UNLISTED_URL_HERE>`
 
 ---
 
-## Architecture
+## Overview & Compared Architectures
+
+Stage 3 evolves our Stage 2 single-host microservices into a **single unified interchangeable Java 17 worker** (`worker-1.0.0.jar`) deployed across physical cluster machines behind **Consul + Consul Template + NGINX**, comparing two distinct distributed index architectures under identical workloads and controlled node failures:
+
+| Dimension | Design A (`design-a`): Complete Local SQLite Copies | Design B (`design-b`): Hazelcast Distributed In-Memory Index |
+| --- | --- | --- |
+| **Index Storage** | Versioned complete local SQLite snapshot (`index-v{N}.db`) per `search` worker | Partitioned Hazelcast 5.5.0 `IMap`s (`documents`, `books`, `inverted_index`) across cluster RAM (`backupCount=1` or `2`) |
+| **Coordination & Queueing** | RabbitMQ durable queues (`crawl.tasks`, `index.tasks`) + Consul KV crawl claims + Consul Session Lock for Snapshot Publisher | Hazelcast `IQueue` (`crawl_queue`, `index_queue`), `IMap.putIfAbsent` claims, `TaskLease` + `MembershipListener` failover reaper |
+| **Document / Snapshot Store** | MinIO object store (`datalake`, `index-deltas`, `snapshots`) | In-memory Hazelcast `IMap`s (no external broker or object store) |
+| **Update Visibility Rule** | Indexers write `deltas/{id}.json`; elected Snapshot Publisher merges via transaction + `VACUUM INTO`, uploads `index-v{N}.db`, notifies `index.published`; Search replicas verify SHA-256 and swap atomically | Indexer updates `inverted_index` via atomic `AddBookToPostingProcessor` (`EntryProcessor`), increments `published_version`, and writes `books.put(bookId, meta)` **last** |
+| **Search Execution** | 100% local SQLite read on serving worker (`0` cross-node hops) | Distributed `IMap.getAll(terms)` + local intersection + `books.getAll(ids)` |
+| **Remaining Dependencies** | RabbitMQ, MinIO, Consul, NGINX | Consul, NGINX |
+
+### Interchangeable Workers
+
+Every node runs the identical `worker` binary/image (`DESIGN_MODE=design-a|design-b`) and can assume any subset of `ingest`, `index`, and `search` via `WORKER_ROLES` or live HTTP reassignment (`POST /internal/roles`), without source changes.
+
+### Discovery, Readiness & Public API Isolation
+
+- Workers with `search` enabled self-register `search-service` in Consul with a `2s` readiness probe against `GET /internal/ready` (`200` only when `search` is active, not draining, and the local SQLite snapshot or Hazelcast cluster state is verified healthy).
+- **Consul Template** watches passing instances and reloads **NGINX** automatically.
+- **Public Route:** `GET /api/v1/search` → translated internally to `GET /search`, propagating `X-Request-Id` and returning `X-Served-By`, `X-Index-Version`, and `X-Gateway-Upstream`.
+- **Internal Isolation:** All `/internal/*` and direct `/search` endpoints return `404` on the public gateway. Full contract is in [`openapi.yaml`](openapi.yaml).
+
+---
+
+## Prerequisites & Tool Versions
+
+| Component | Version | Purpose |
+| --- | --- | --- |
+| Java JDK | `17` (`eclipse-temurin:17`) | Build & run `common` and `worker` modules |
+| Apache Maven | `3.9+` | Multi-module build & `maven-shade-plugin` `3.5.1` |
+| Python | `3.10+` (stdlib only) | Corpus mirror, benchmark, discovery, matrix, chaos, integrity scripts |
+| Javalin / Gson / SQLite JDBC | `6.1.3` / `2.11.0` / `3.46.0.0` | Worker HTTP server, JSON, local SQLite engine |
+| Hazelcast | `5.5.0` (optional `management-center:5.5`) | Design B distributed memory, `EntryProcessor`, `IExecutorService` |
+| RabbitMQ / `amqp-client` | `3.13-management` / `5.21.0` | Design A durable work queues & fanout notifications |
+| MinIO / `minio` SDK | `RELEASE.2024-10-02T17-50-41Z` / `8.5.12` | Design A object storage for books, deltas, and SQLite snapshots |
+| Consul / Consul Template / NGINX | `1.19` / `0.39.1` / `1.27-alpine` | Service discovery, readiness checks, dynamic reverse proxy |
+| Docker & Docker Compose | Engine `24+` / Compose v2 (optional) | Containerized lab deployment (native JAR scripts also provided) |
+
+---
+
+## Repository Structure
 
 ```text
-┌───────────────┐       ┌───────────────────────────┐
-│ P. Gutenberg  │ ───>  │     Ingestion Service     │ (Port 7001)
-└───────────────┘       │  (Downloads & splitting)  │
-                        └─────────────┬─────────────┘
-                                      │
-                                      ▼
-                        ┌───────────────────────────┐
-                        │         Datalake          │
-                        │     (Unstructured)        │
-                        │     YYYYMMDD/HH/*.txt     │
-                        └─────────────┬─────────────┘
-                                      │
-                         [Time-based Coordination]
-                         (Background polling sync)
-                                      │
-                                      ▼
-                        ┌───────────────────────────┐
-                        │     Indexing Service      │ (Port 7002)
-                        │ (Tokenizer & extraction)  │
-                        └─────────────┬─────────────┘
-                                      │
-                                      ▼
-                        ┌───────────────────────────┐
-                        │         Datamarts         │
-                        │       (datamart.db)       │
-                        │  books & inverted_index   │
-                        └─────────────┬─────────────┘
-                                      │
-                                      ▼
-┌───────────────┐       ┌───────────────────────────┐
-│   Front-End   │ <───  │      Search Service       │ (Port 7003)
-│    (User)     │       │ (REST API with filters)   │
-└───────────────┘       └───────────────────────────┘
-```
-
-### 1. Microservices
-
-The architecture decomposes the monolithic pipeline into three standalone Java/Javalin microservices, each packaged as an executable fat-JAR:
-
-- **Ingestion Service**: Exposes internal HTTP endpoints to download books from Project Gutenberg. It processes the raw text into `header` and `body` files and writes them atomically to the datalake.
-- **Indexing Service**: Coordinates the pipeline by polling the datalake for new, unindexed books. It parses metadata, tokenizes the text (filtering 127 stop words), and safely updates the datamart using SQLite transactions and WAL mode.
-- **Search Service**: Exposes the Front-End-facing API. It allows keyword searching and supports combinatorial filtering (by `author`, `language`, and `year`) and result pagination.
-
-### 2. Coordination Mechanism
-
-The system implements a **Time-based Coordination (Hybrid)** mechanism. 
-The `Indexing Service` runs a background `ScheduledExecutorService` that periodically polls the datalake directory structure. It detects newly fully-downloaded books, compares them against the indexed records in the SQLite database, and automatically indexes any pending books. This removes the need for manual indexing triggers while keeping services decoupled.
-
-### 3. Storage Layer
-
-- **Datalake (`datalake/`)**: Preserves the time-based hierarchical structure (`YYYYMMDD/HH/`) selected as the optimal physical design during Stage 1. 
-- **Datamart (`datamarts/datamart.db`)**: Unified SQLite database operating in `WAL` (Write-Ahead Logging) mode to allow concurrent reads from the Search Service while the Indexing Service writes. It contains two tables: `books` (metadata) and `inverted_index` (terms and book references).
-
----
-
-## Directory Structure
-
-```text
-.
-├── datalake/                       # Unstructured raw text storage (Time-based)
-├── datamarts/                      # Structured SQL storage (datamart.db)
-├── ingestion-service/              # Maven project for Ingestion
-│   ├── pom.xml
-│   └── src/main/java/.../ingestion/App.java
-├── indexing-service/               # Maven project for Indexing
-│   ├── pom.xml
-│   ├── src/main/java/.../indexing/App.java
-│   └── src/test/java/.../indexing/IndexerBenchmark.java
-├── search-service/                 # Maven project for Search
-│   ├── pom.xml
-│   ├── src/main/java/.../search/App.java
-│   └── src/test/java/.../search/SearchBenchmark.java
-├── openapi.yaml                    # API Specification for all services
-├── docker-compose.yml              # Optional containerization config
-└── README.md
+stage_3/
+├── pom.xml                               # Parent Maven POM (Java 17)
+├── common/                               # Shared models, Tokenizer, HeaderParser, BookSplitter, Checksums, StructuredLogger
+├── worker/                               # Unified interchangeable worker (Design A & Design B) + Dockerfile
+├── deployments/
+│   ├── gateway/                          # Consul, Consul Template, NGINX configs (Docker & run_gateway.sh)
+│   ├── design-a/                         # Local smoke compose, lab infra/worker compose, .env.lab.example, run_worker.sh
+│   └── design-b/                         # Local smoke compose, lab worker compose, .env.lab.example, run_worker.sh
+├── scripts/
+│   ├── corpus_server.py                  # Deterministic HTTP mirror of the 106-book datalake/
+│   ├── verify_equivalence.py             # Golden query capture & Design A vs. Design B equivalence gate
+│   ├── sample_resources.py               # Per-node CPU, RAM, network & process sampler
+│   ├── benchmark_runner.py               # Paired ingest/index/freshness/search benchmark runner with run IDs
+│   ├── node_task_matrix.py               # Role-rotation interchangeability test & Markdown matrix generator
+│   ├── trace_discovery.py                # Join / unready / recover propagation & isolation tracer
+│   ├── chaos_runner.py                   # Controlled 1/2/3-node fault injector & availability timeline
+│   └── verify_integrity.py               # Document SHA-256, index version, and query integrity auditor
+├── benchmarks/
+│   ├── queries.json                      # 24 paired benchmark & equivalence queries
+│   ├── runs/                             # Generated per-run raw logs, summaries, and manifest.csv
+│   └── stage3/                           # Lightweight quick-check search/corpus scripts
+├── control/downloaded_books_time_based.txt
+├── datalake/                             # 106-book corpus (YYYYMMDD/HH/*.txt)
+├── openapi.yaml                          # Stage 3 public & internal API specification
+└── ingestion-service/, indexing-service/, search-service/  # Still Stage 2 reference
 ```
 
 ---
 
-## Setup & Installation
-
-### Requirements
-- Java 17+ (JDK)
-- Apache Maven (3.8+)
-
-### Build the Microservices
-Navigate to the root directory and package the three independent fat-JARs using Maven:
+## Build & Unit/Integration Tests
 
 ```bash
-mvn -f ingestion-service/pom.xml clean package
-mvn -f indexing-service/pom.xml clean package
-mvn -f search-service/pom.xml clean package
+mvn package
+```
+
+This builds `worker/target/worker-1.0.0.jar` and runs all unit and integration tests across `common` (text processing, query matching, checksums, downloader retries) and `worker` (dynamic role switching, Consul registration, Design A snapshot failover, and 3-node Design B Hazelcast crash takeover).
+
+---
+
+## Deploying on 3 Physical Lab Machines (`PC1`, `PC2`, `PC3`)
+
+> **Required LAN Ports:**
+>
+> - **Gateway / Infra (`PC1`):** `8080` (public NGINX Search API), `8500` (Consul), `8900` (`corpus_server.py`), plus for Design A: `5672` (RabbitMQ), `9000` (MinIO).
+> - **Workers (`PC1`, `PC2`, `PC3`):** `7000` (worker HTTP + `/internal/ready`), plus for Design B: `5701` (Hazelcast TCP/IP; add `5702` if running a second worker process on one machine).
+
+### 0. Start Deterministic Corpus Mirror (on `PC1`)
+
+```bash
+python3 scripts/corpus_server.py --host 0.0.0.0 --port 8900
+```
+
+### Option 1: Docker Compose on Lab Machines
+
+**Design A:**
+
+1. On `PC1` (Infra + Gateway):
+
+   ```bash
+   INFRA_IP=<PC1-IP> docker compose -f deployments/design-a/docker-compose.lab-infra.yml up -d
+   ```
+
+2. On `PC1`, `PC2`, and `PC3` (Workers — copy `deployments/design-a/.env.lab.example` to `.env`, set unique `WORKER_ID`, `HOST_NAME`, `HOST_IP`, and `<PC1-IP>`):
+
+   ```bash
+   docker compose -f deployments/design-a/docker-compose.lab-worker.yml --env-file .env up -d --build
+   ```
+
+**Design B:**
+
+1. On `PC1` (Gateway + Consul):
+
+   ```bash
+   CONSUL_BIND_IP=<PC1-IP> CONSUL_HTTP_ADDR=<PC1-IP>:8500 docker compose -f deployments/gateway/docker-compose.lab.yml up -d
+   ```
+
+2. On `PC1`, `PC2`, and `PC3` (Workers — copy `deployments/design-b/.env.lab.example` to `.env`, set `HAZELCAST_MEMBERS=<PC1-IP>:5701,<PC2-IP>:5701,<PC3-IP>:5701` and `HAZELCAST_BACKUP_COUNT=1` or `2`):
+
+   ```bash
+   docker compose -f deployments/design-b/docker-compose.lab-worker.yml --env-file .env up -d --build
+   ```
+
+### Option 2: Native Java 17 Scripts (without Docker)
+
+```bash
+# On PC1 (Consul + Consul Template + NGINX):
+CONSUL_BIND_IP=<PC1-IP> CONSUL_HTTP_ADDR=<PC1-IP>:8500 NGINX_PORT=8080 ./deployments/gateway/run_gateway.sh
+
+# On each worker host (Design A or Design B):
+WORKER_ID=pc1-w1 HOST_NAME=pc1 HOST_IP=<PC1-IP> PORT=7000 \
+  CONSUL_URL=http://<PC1-IP>:8500 GUTENBERG_URL_TEMPLATE=http://<PC1-IP>:8900/books/%d \
+  ./deployments/design-b/run_worker.sh
+```
+
+> **Clean Baseline Between Runs:**
+>
+> - **Design A:** `docker compose -f deployments/design-a/docker-compose.lab-infra.yml down -v` and clear `data/` on workers before restarting.
+> - **Design B:** restart worker processes/containers so in-memory `IMap`s and `IQueue`s start empty.
+
+### Local Single-Machine Smoke Test (Functional Verification Only)
+
+For quick local testing on one computer (not valid as multi-host evaluation):
+
+```bash
+python3 scripts/corpus_server.py --host 0.0.0.0 --port 8900 &
+docker compose -f deployments/design-a/docker-compose.local.yml up -d --build
+# or:
+docker compose -f deployments/design-b/docker-compose.local.yml up -d --build
 ```
 
 ---
 
-## Usage (Running the SOA)
+## Reproducing Stage 3 Experiments & Verification
 
-Because the services share the `datalake` and `datamarts` folders, **all services must be executed from the repository's root directory** in separate terminal windows.
+1. **Interchangeable Workers (`node_task_matrix.py`):**
 
-### 1. Start the Services
+   ```bash
+   python3 scripts/node_task_matrix.py \
+     --workers http://<PC1-IP>:7000,http://<PC2-IP>:7000,http://<PC3-IP>:7000 \
+     --gateway-url http://<PC1-IP>:8080 \
+     --source-url-template http://<PC1-IP>:8900/books/%d
+   ```
 
-**Terminal 1 (Ingestion Service - Port 7001):**
-```bash
-java -jar ingestion-service/target/ingestion-service-1.0.0.jar
-```
+2. **Discovery, Readiness & Public API Isolation (`trace_discovery.py`):**
 
-**Terminal 2 (Indexing Service & Coordinator - Port 7002):**
-```bash
-java -jar indexing-service/target/indexing-service-1.0.0.jar
-```
+   ```bash
+   python3 scripts/trace_discovery.py \
+     --gateway-url http://<PC1-IP>:8080 \
+     --consul-url http://<PC1-IP>:8500 \
+     --target-worker http://<PC2-IP>:7000
+   ```
 
-**Terminal 3 (Search Service - Port 7003):**
-```bash
-java -jar search-service/target/search-service-1.0.0.jar
-```
+3. **Paired Benchmark & Per-Node Resource Sampling (`sample_resources.py` + `benchmark_runner.py`):**
 
-### 2. Pipeline Execution Example
+   ```bash
+   # On each lab PC during the run:
+   python3 scripts/sample_resources.py --run-id <RUN_ID> --host-label pc1
 
-**A. Ingest a new book:**
-Trigger the ingestion service to download a book (e.g., *Alice in Wonderland*, ID: 11):
-```bash
-curl -X POST http://localhost:7001/ingest/11
-```
+   # From client/coordinator machine:
+   python3 scripts/benchmark_runner.py \
+     --design design-a --config-label 3hosts-baseline --scaling-type baseline --physical-hosts 3 \
+     --gateway-url http://<PC1-IP>:8080 \
+     --workers http://<PC1-IP>:7000,http://<PC2-IP>:7000,http://<PC3-IP>:7000 \
+     --corpus-size 100 --freshness-trials 3 \
+     --source-url-template http://<PC1-IP>:8900/books/%d \
+     --run-id <RUN_ID>
+   ```
 
-**B. Automatic Coordination:**
-Wait up to 30 seconds. The background coordinator in the Indexing Service will automatically detect the new book in the datalake, extract its metadata, build the inverted index, and safely commit it to `datamart.db`. Check the status:
-```bash
-curl http://localhost:7002/index/status/11
-```
+4. **Query Equivalence Gate (`verify_equivalence.py`):**
 
-**C. Search via Front-End API:**
-Query the search service using keywords and optional filters (pagination, language, author, year):
-```bash
-curl "http://localhost:7003/search?q=alice&language=en&limit=5"
-```
+   ```bash
+   python3 scripts/verify_equivalence.py capture --url http://<PC1-IP>:8080 --label design-a --out benchmarks/runs/golden_design_a.json
+   python3 scripts/verify_equivalence.py compare --url http://<PC1-IP>:8080 --label design-b --golden benchmarks/runs/golden_design_a.json
+   ```
+
+5. **Chaos / Node-Loss & Data Integrity (`chaos_runner.py` + `verify_integrity.py`):**
+
+   ```bash
+   python3 scripts/chaos_runner.py \
+     --design design-b --scenario 1node-loss --concurrent-losses 1 --fault-type container-kill \
+     --affected-hosts "PC2 (worker-2)" \
+     --gateway-url http://<PC1-IP>:8080 --consul-url http://<PC1-IP>:8500 \
+     --surviving-workers http://<PC1-IP>:7000,http://<PC3-IP>:7000 \
+     --all-workers http://<PC1-IP>:7000,http://<PC2-IP>:7000,http://<PC3-IP>:7000 \
+     --golden benchmarks/runs/golden_design_a.json \
+     --active-book-ids 15092,18200 --source-url-template http://<PC1-IP>:8900/books/%d
+   ```
 
 ---
 
-## API Specification
+## Run ID to Report Figures Mapping
 
-The full API contract for both internal (Service-to-Service) and external (Front-End) interactions is documented in the **`openapi.yaml`** file included in the root of the repository. It can be visualized using Swagger UI or any OpenAPI-compatible viewer.
+All benchmark, discovery, matrix, and chaos runs store raw evidence under `benchmarks/runs/<run_id>/` and are indexed in `benchmarks/runs/manifest.csv`. Populate the mapping below after completing the lab runs:
 
----
-
-## Benchmarking & Tests (JMH)
-
-Stage 2 replaces Python benchmarks with standard Java testing and the **Java Microbenchmark Harness (JMH)** to evaluate isolated computational efficiency and concurrency behavior.
-
-### 1. Running Unit Tests
-Execute standard JUnit tests for metadata parsing, tokenization, and SQL engine logic:
-```bash
-mvn -f indexing-service/pom.xml test
-mvn -f search-service/pom.xml test
-```
-
-### 2. Running JMH Microbenchmarks
-Microbenchmarks measure pure algorithmic throughput (e.g., indexing speed, query latency). You can run them directly from VSCode (by clicking "Run Benchmark" over the class declaration) or via Maven:
-```bash
-mvn -f indexing-service/pom.xml test -Dtest=IndexerBenchmark
-mvn -f search-service/pom.xml test -Dtest=SearchBenchmark
-```
+| Report Section / Figure | Run ID(s) | Artifact Path(s) |
+| --- | --- | --- |
+| Node-by-Task Matrix (Sec. 2.2) | `<run_id>` | `benchmarks/runs/<run_id>/node_task_matrix.md` |
+| Discovery & Routing Trace (Sec. 3.3) | `<run_id_a>`, `<run_id_b>` | `benchmarks/runs/<run_id>/discovery_trace.json` |
+| Query Equivalence Check (Sec. 4.1) | `golden_design_a` vs. `design_b` | `benchmarks/runs/golden_design_a.json` |
+| Paired Throughput, Latency & Freshness (Sec. 4.2) | `<run_id_a_*>` vs. `<run_id_b_*>` | `benchmarks/runs/<run_id>/summary.json`, `benchmarks/runs/manifest.csv` |
+| Per-Node Resource Usage (Sec. 4.2) | `<run_id>` | `benchmarks/runs/<run_id>/resources_*_summary.json` |
+| Chaos & Data Integrity (Sec. 5) | `<chaos_run_id_*>` | `benchmarks/runs/<run_id>/chaos_summary.json` |

@@ -1,103 +1,46 @@
 openapi: 3.0.3
 info:
-  title: Search Engine Service-Oriented Architecture API
-  description: Stage 2 API specification for Ingestion, Indexing, and Search services.
-  version: 1.0.0
+  title: Distributed Search Cluster API (Stage 3)
+  description: >
+    API specification for the Stage 3 unified interchangeable worker and public NGINX gateway.
+    Public traffic enters only through GET /api/v1/search on the gateway (which translates to
+    GET /search on ready backends discovered via Consul). All /internal/* endpoints and direct
+    worker /search routes are blocked (HTTP 404) on the public gateway.
+  version: 3.0.0
+
+servers:
+  - url: http://{gateway_host}:8080
+    description: Public NGINX Search Gateway (exposes only /api/v1/search)
+    variables:
+      gateway_host:
+        default: localhost
+  - url: http://{worker_host}:7000
+    description: Internal Application Worker Node (cluster-internal network only)
+    variables:
+      worker_host:
+        default: localhost
+
+tags:
+  - name: Public
+    description: Publicly exposed Search API routed by NGINX + Consul Template
+  - name: Internal
+    description: Cluster-internal worker endpoints (blocked on public NGINX gateway)
+
 paths:
-  /ingest/list:
+  /api/v1/search:
     get:
-      summary: (Internal) List all downloaded books in the datalake
-      responses:
-        '200':
-          description: A list of book IDs
-  /ingest/status/{book_id}:
-    get:
-      summary: (Internal) Check if a specific book is available in the datalake
+      tags: [Public]
+      summary: (Public Gateway) Search indexed books with optional metadata filters and pagination
+      description: >
+        Exposed on the NGINX gateway. Consul checks GET /internal/ready every 2s and Consul Template
+        updates the NGINX upstream pool automatically. NGINX translates /api/v1/search to /search on
+        a ready backend and propagates X-Request-Id.
       parameters:
-        - name: book_id
-          in: path
-          required: true
+        - name: X-Request-Id
+          in: header
+          required: false
           schema:
-            type: integer
-      responses:
-        '200':
-          description: Status of the book
-        '404':
-          description: Book not found
-  /ingest/{book_id}:
-    post:
-      summary: (Internal) Download a book from Project Gutenberg and save it
-      parameters:
-        - name: book_id
-          in: path
-          required: true
-          schema:
-            type: integer
-      responses:
-        '200':
-          description: Book successfully downloaded or already exists
-        '422':
-          description: Missing Gutenberg markers
-        '502':
-          description: Download failed
-  /index/status/{book_id}:
-    get:
-      summary: (Internal) Check if a specific book is indexed
-      parameters:
-        - name: book_id
-          in: path
-          required: true
-          schema:
-            type: integer
-      responses:
-        '200':
-          description: Book is indexed
-        '404':
-          description: Book is not indexed
-  /index/{book_id}:
-    post:
-      summary: (Internal) Index a specific book from the datalake
-      parameters:
-        - name: book_id
-          in: path
-          required: true
-          schema:
-            type: integer
-      responses:
-        '200':
-          description: Book successfully indexed
-        '404':
-          description: Book not found in datalake
-  /index/list:
-    get:
-      summary: (Internal) List all indexed book IDs
-      responses:
-        '200':
-          description: A list of indexed book IDs
-  /index/book/{book_id}:
-    get:
-      summary: (Internal) Retrieve metadata of an indexed book
-      parameters:
-        - name: book_id
-          in: path
-          required: true
-          schema:
-            type: integer
-      responses:
-        '200':
-          description: Book metadata
-        '404':
-          description: Book not indexed
-  /index/all:
-    post:
-      summary: (Internal) Index all available books in the datalake
-      responses:
-        '200':
-          description: Summary of the indexing process
-  /search:
-    get:
-      summary: (Front-End) Search for books by keyword with optional filters
-      parameters:
+            type: string
         - name: q
           in: query
           required: true
@@ -136,5 +79,295 @@ paths:
       responses:
         '200':
           description: Search results
+          headers:
+            X-Request-Id:
+              schema: { type: string }
+            X-Served-By:
+              schema: { type: string }
+            X-Index-Version:
+              schema: { type: string }
+            X-Gateway-Upstream:
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResponse'
         '400':
-          description: Missing query parameter or invalid format
+          description: Missing or invalid query parameter
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: No ready search backends available
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /search:
+    get:
+      tags: [Internal]
+      summary: (Internal Worker) Direct search endpoint invoked by NGINX upstream
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: { type: string }
+        - name: author
+          in: query
+          required: false
+          schema: { type: string }
+        - name: language
+          in: query
+          required: false
+          schema: { type: string }
+        - name: year
+          in: query
+          required: false
+          schema: { type: integer }
+        - name: limit
+          in: query
+          required: false
+          schema: { type: integer, default: 20, minimum: 1, maximum: 100 }
+        - name: offset
+          in: query
+          required: false
+          schema: { type: integer, default: 0, minimum: 0 }
+      responses:
+        '200':
+          description: Search results
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResponse'
+        '400':
+          description: Invalid query parameters
+        '503':
+          description: Worker search role disabled or draining
+
+  /internal/ready:
+    get:
+      tags: [Internal]
+      summary: (Internal) Consul readiness probe reflecting search role and index state
+      responses:
+        '200':
+          description: Worker is ready to serve search requests
+        '503':
+          description: Worker is draining, search role disabled, or index unavailable
+
+  /internal/health:
+    get:
+      tags: [Internal]
+      summary: (Internal) Worker process liveness probe
+      responses:
+        '200':
+          description: Process alive
+
+  /internal/info:
+    get:
+      tags: [Internal]
+      summary: (Internal) Worker identity, host, active roles, thread counts, and index version
+      responses:
+        '200':
+          description: Worker metadata
+
+  /internal/roles:
+    post:
+      tags: [Internal]
+      summary: (Internal) Dynamically reassign worker roles without source changes
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RolesRequest'
+      responses:
+        '200':
+          description: Updated worker roles
+        '400':
+          description: Invalid role payload
+    put:
+      tags: [Internal]
+      summary: (Internal) Replace worker roles
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RolesRequest'
+      responses:
+        '200':
+          description: Updated worker roles
+        '400':
+          description: Invalid role payload
+
+  /internal/drain:
+    post:
+      tags: [Internal]
+      summary: (Internal) Drain search readiness and deregister from Consul
+      responses:
+        '200':
+          description: Worker draining
+
+  /internal/resume:
+    post:
+      tags: [Internal]
+      summary: (Internal) Resume search readiness and re-register with Consul
+      responses:
+        '200':
+          description: Worker resumed
+
+  /internal/tasks/crawl:
+    post:
+      tags: [Internal]
+      summary: (Internal) Enqueue a single crawl task onto the distributed queue
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CrawlTaskRequest'
+      responses:
+        '202':
+          description: Task queued
+        '400':
+          description: Invalid book_id
+
+  /internal/tasks/crawl/batch:
+    post:
+      tags: [Internal]
+      summary: (Internal) Enqueue a batch of crawl tasks onto the distributed queue
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CrawlBatchRequest'
+      responses:
+        '202':
+          description: Batch queued
+        '400':
+          description: Invalid book_ids
+
+  /internal/ingest/{book_id}:
+    post:
+      tags: [Internal]
+      summary: (Internal) Directly execute ingestion on this worker (requires ingest role)
+      parameters:
+        - name: book_id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Book ingested or already available
+        '404':
+          description: Book not found upstream
+        '422':
+          description: Missing Gutenberg markers
+        '503':
+          description: Ingest role disabled on this worker
+
+  /internal/index/{book_id}:
+    post:
+      tags: [Internal]
+      summary: (Internal) Directly execute indexing on this worker (requires index role)
+      parameters:
+        - name: book_id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Book indexed
+        '404':
+          description: Document not found in distributed store
+        '503':
+          description: Index role disabled on this worker
+
+  /internal/integrity:
+    get:
+      tags: [Internal]
+      summary: (Internal) Document checksums, indexed book IDs, and index version summary
+      responses:
+        '200':
+          description: Integrity summary
+
+  /internal/cluster/partitions:
+    get:
+      tags: [Internal]
+      summary: (Internal) Partition ownership and cluster diagnostics
+      responses:
+        '200':
+          description: Cluster diagnostics
+
+  /internal/cluster/exec-demo:
+    post:
+      tags: [Internal]
+      summary: (Internal) Execute a distributed callable across cluster members
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                payload:
+                  type: string
+      responses:
+        '200':
+          description: Execution results per member
+
+components:
+  schemas:
+    SearchResult:
+      type: object
+      properties:
+        book_id: { type: integer }
+        title: { type: string }
+        author: { type: string }
+        language: { type: string }
+        year: { type: integer }
+        path: { type: string }
+    SearchResponse:
+      type: object
+      properties:
+        query: { type: string }
+        filters: { type: object }
+        total_matches: { type: integer }
+        offset: { type: integer }
+        limit: { type: integer }
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/SearchResult'
+    RolesRequest:
+      type: object
+      required: [roles]
+      properties:
+        roles:
+          type: array
+          items:
+            type: string
+            enum: [ingest, index, search]
+    CrawlTaskRequest:
+      type: object
+      required: [book_id]
+      properties:
+        book_id: { type: integer }
+        run_id: { type: string }
+        source_url: { type: string }
+    CrawlBatchRequest:
+      type: object
+      required: [book_ids]
+      properties:
+        book_ids:
+          type: array
+          items: { type: integer }
+        run_id: { type: string }
+        source_url_template: { type: string }
+    ErrorResponse:
+      type: object
+      properties:
+        error: { type: string }
