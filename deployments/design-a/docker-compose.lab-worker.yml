@@ -1,12 +1,14 @@
 # Physical lab machine worker deployment for Design A (configured via .env).
 services:
   worker:
+    image: stage3-worker:latest
     build:
       context: ../..
       dockerfile: worker/Dockerfile
     container_name: ${WORKER_ID:-designa-worker}
     restart: unless-stopped
-    network_mode: host
+    ports:
+      - "${PORT:-7000}:${PORT:-7000}"
     environment:
       WORKER_ID: ${WORKER_ID:?Set WORKER_ID in .env}
       HOST_NAME: ${HOST_NAME:?Set HOST_NAME in .env}

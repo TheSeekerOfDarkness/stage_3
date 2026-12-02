@@ -1,26 +1,32 @@
 # Dedicated lab infrastructure node for Design A:
 # Runs Consul, NGINX Gateway, RabbitMQ, and MinIO on the coordinator/infra machine.
+name: designa-lab-infra
+
 services:
   consul:
     image: hashicorp/consul:1.19
     container_name: designa_lab_consul
     restart: unless-stopped
-    network_mode: host
+    ports:
+      - "8500:8500"
+      - "8300:8300"
     command: >
       agent -server -bootstrap-expect=1 -ui
       -client=0.0.0.0
-      -bind=${INFRA_IP:-127.0.0.1}
+      -bind=0.0.0.0
       -advertise=${INFRA_IP:-127.0.0.1}
 
   nginx-gateway:
+    image: stage3-gateway:latest
     build:
       context: ../gateway
       dockerfile: Dockerfile
     container_name: designa_lab_gateway
     restart: unless-stopped
-    network_mode: host
+    ports:
+      - "${NGINX_PORT:-8080}:${NGINX_PORT:-8080}"
     environment:
-      CONSUL_HTTP_ADDR: ${INFRA_IP:-127.0.0.1}:8500
+      CONSUL_HTTP_ADDR: consul:8500
       NGINX_PORT: ${NGINX_PORT:-8080}
     depends_on:
       - consul
@@ -34,9 +40,10 @@ services:
       - "15672:15672"
 
   minio:
-    image: minio/minio:RELEASE.2024-10-02T17-50-41Z
+    image: cgr.dev/chainguard/minio:latest
     container_name: designa_lab_minio
     restart: unless-stopped
+    user: "0:0"
     ports:
       - "9000:9000"
       - "9001:9001"

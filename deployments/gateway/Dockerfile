@@ -13,7 +13,8 @@ RUN apk add --no-cache curl unzip ca-certificates \
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY search-gateway.ctmpl /etc/consul-template/search-gateway.ctmpl
 COPY entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
+RUN sed -i 's/\r$//' /entrypoint.sh /etc/nginx/nginx.conf /etc/consul-template/search-gateway.ctmpl \
+    && chmod +x /entrypoint.sh
 
 EXPOSE 80
 ENTRYPOINT ["/entrypoint.sh"]

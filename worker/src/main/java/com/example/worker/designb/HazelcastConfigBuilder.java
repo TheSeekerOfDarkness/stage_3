@@ -29,7 +29,11 @@ public final class HazelcastConfigBuilder {
     public static Config build(WorkerConfig workerConfig) {
         Config config = new Config();
         config.setClusterName(workerConfig.hazelcastClusterName);
-        config.setProperty("hazelcast.local.localAddress", workerConfig.hostIp);
+        boolean hasPublicAddress = workerConfig.hazelcastPublicAddress != null
+            && !workerConfig.hazelcastPublicAddress.isBlank();
+        if (!hasPublicAddress) {
+            config.setProperty("hazelcast.local.localAddress", workerConfig.hostIp);
+        }
         config.setProperty("hazelcast.phone.home.enabled", "false");
         config.setProperty("hazelcast.logging.type", "slf4j");
 
@@ -37,8 +41,8 @@ public final class HazelcastConfigBuilder {
         config.getMemberAttributeConfig().setAttribute("host_name", workerConfig.hostName);
 
         NetworkConfig network = config.getNetworkConfig();
-        network.setPort(workerConfig.hazelcastPort).setPortAutoIncrement(true);
-        if (workerConfig.hazelcastPublicAddress != null && !workerConfig.hazelcastPublicAddress.isBlank()) {
+        network.setPort(workerConfig.hazelcastPort).setPortAutoIncrement(!hasPublicAddress);
+        if (hasPublicAddress) {
             network.setPublicAddress(workerConfig.hazelcastPublicAddress.trim());
         }
 

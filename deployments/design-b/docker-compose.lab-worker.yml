@@ -1,12 +1,15 @@
 # Physical lab machine worker deployment for Design B (configured via .env).
 services:
   worker:
+    image: stage3-worker:latest
     build:
       context: ../..
       dockerfile: worker/Dockerfile
     container_name: ${WORKER_ID:-designb-worker}
     restart: unless-stopped
-    network_mode: host
+    ports:
+      - "${PORT:-7000}:${PORT:-7000}"
+      - "${HAZELCAST_PORT:-5701}:${HAZELCAST_PORT:-5701}"
     environment:
       WORKER_ID: ${WORKER_ID:?Set WORKER_ID in .env}
       HOST_NAME: ${HOST_NAME:?Set HOST_NAME in .env}
@@ -23,7 +26,7 @@ services:
       HAZELCAST_PORT: ${HAZELCAST_PORT:-5701}
       HAZELCAST_JOIN_MODE: ${HAZELCAST_JOIN_MODE:-tcpip}
       HAZELCAST_MEMBERS: ${HAZELCAST_MEMBERS:?Set HAZELCAST_MEMBERS in .env}
-      HAZELCAST_PUBLIC_ADDRESS: ${HAZELCAST_PUBLIC_ADDRESS:-}
+      HAZELCAST_PUBLIC_ADDRESS: ${HAZELCAST_PUBLIC_ADDRESS:-${HOST_IP}:${HAZELCAST_PORT:-5701}}
       HAZELCAST_BACKUP_COUNT: ${HAZELCAST_BACKUP_COUNT:-1}
       MIN_REQUIRED_INDEX_VERSION: ${MIN_REQUIRED_INDEX_VERSION:-0}
       GUTENBERG_URL_TEMPLATE: ${GUTENBERG_URL_TEMPLATE:-https://www.gutenberg.org/cache/epub/%d/pg%d.txt}
@@ -39,8 +42,8 @@ services:
     container_name: designb_lab_mc
     profiles: ["mc"]
     restart: unless-stopped
-    network_mode: host
+    ports:
+      - "${MC_HTTP_PORT:-8081}:8080"
     environment:
-      MC_HTTP_PORT: ${MC_HTTP_PORT:-8081}
       MC_DEFAULT_CLUSTER: ${HAZELCAST_CLUSTER_NAME:-search-cluster}
       MC_DEFAULT_CLUSTER_MEMBERS: ${HAZELCAST_MEMBERS:-127.0.0.1:5701}

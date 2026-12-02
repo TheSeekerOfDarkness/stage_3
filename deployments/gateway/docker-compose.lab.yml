@@ -1,25 +1,31 @@
 # Dedicated gateway host deployment (Consul + Consul Template + NGINX)
+name: search-lab-gateway
+
 services:
   consul:
     image: hashicorp/consul:1.19
     container_name: search_consul
     restart: unless-stopped
-    network_mode: host
+    ports:
+      - "8500:8500"
+      - "8300:8300"
     command: >
       agent -server -bootstrap-expect=1 -ui
       -client=0.0.0.0
-      -bind=${CONSUL_BIND_IP:-127.0.0.1}
+      -bind=0.0.0.0
       -advertise=${CONSUL_BIND_IP:-127.0.0.1}
 
   nginx-gateway:
+    image: stage3-gateway:latest
     build:
       context: .
       dockerfile: Dockerfile
     container_name: search_nginx_gateway
     restart: unless-stopped
-    network_mode: host
+    ports:
+      - "${NGINX_PORT:-8080}:${NGINX_PORT:-8080}"
     environment:
-      CONSUL_HTTP_ADDR: ${CONSUL_HTTP_ADDR:-127.0.0.1:8500}
+      CONSUL_HTTP_ADDR: consul:8500
       NGINX_PORT: ${NGINX_PORT:-8080}
     depends_on:
       - consul
