@@ -17,7 +17,7 @@ Stage 3 evolves our Stage 2 single-host microservices into a **single unified in
 | Dimension | Design A (`design-a`): Complete Local SQLite Copies | Design B (`design-b`): Hazelcast Distributed In-Memory Index |
 | --- | --- | --- |
 | **Index Storage** | Versioned complete local SQLite snapshot (`index-v{N}.db`) per `search` worker | Partitioned Hazelcast 5.5.0 `IMap`s (`documents`, `books`, `inverted_index`) across cluster RAM (`backupCount=1` or `2`) |
-| **Coordination & Queueing** | RabbitMQ durable queues (`crawl.tasks`, `index.tasks`) + Consul KV crawl claims + Consul Session Lock for Snapshot Publisher | Hazelcast `IQueue` (`crawl_queue`, `index_queue`), `IMap.putIfAbsent` claims, `TaskLease` + `MembershipListener` failover reaper |
+| **Coordination & Queueing** | RabbitMQ durable queues (`crawl.tasks`, `index.tasks`) + ephemeral Consul Session crawl claims (`10s` TTL, auto-deleted on crash) + Consul Session Lock for Snapshot Publisher | Hazelcast `IQueue` (`crawl_queue`, `index_queue`), `IMap.putIfAbsent` claims (released on error/crash), `TaskLease` + `MembershipListener` failover reaper |
 | **Document / Snapshot Store** | MinIO object store (`datalake`, `index-deltas`, `snapshots`) | In-memory Hazelcast `IMap`s (no external broker or object store) |
 | **Update Visibility Rule** | Indexers write `deltas/{id}.json`; elected Snapshot Publisher merges via transaction + `VACUUM INTO`, uploads `index-v{N}.db`, notifies `index.published`; Search replicas verify SHA-256 and swap atomically | Indexer updates `inverted_index` via atomic `AddBookToPostingProcessor` (`EntryProcessor`), increments `published_version`, and writes `books.put(bookId, meta)` **last** |
 | **Search Execution** | 100% local SQLite read on serving worker (`0` cross-node hops) | Distributed `IMap.getAll(terms)` + local intersection + `books.getAll(ids)` |
@@ -27,9 +27,19 @@ Stage 3 evolves our Stage 2 single-host microservices into a **single unified in
 
 Every node runs the identical `worker` binary/image (`DESIGN_MODE=design-a|design-b`) and can assume any subset of `ingest`, `index`, and `search` via `WORKER_ROLES` or live HTTP reassignment (`POST /internal/roles`), without source changes.
 
+### Tokenization, Query Semantics & Incremental Indexing
+
+- **Tokenization (`com.example.common.text.Tokenizer`):** Splits text on contiguous Unicode alphanumeric characters (`Character.isLetterOrDigit`) and lowercases each token. No stop-word removal or stemming is applied. Both indexing and search share this exact tokenizer.
+- **Query & Filter Semantics:** Multi-term queries (`q`) perform exact **AND** intersection over distinct query terms. Optional `author` (case-insensitive substring), `language` (exact ISO-639-1 code), and `year` (exact integer) filters are applied; results are sorted deterministically by `book_id ASC` and paginated (`limit` 1–100, `offset` ≥ 0). In Design A, `countMatches` and `queryPage` execute within a single SQLite read transaction; in Design B, `QueryMatcher` computes both over one consistent map lookup.
+- **Ingestion Guards:** `BookSplitter` rejects missing/inverted Project Gutenberg markers and empty body content (HTTP `422`), and `GutenbergDownloader` enforces an actively cancelled complete-body HTTP deadline via `sendAsync` + watchdog stream close (HTTP `504` on stalled bodies).
+- **Incremental Indexing vs. Snapshot Publication:** Unlike Stage 2's periodic full-corpus reindexing, Stage 3 workers index each document incrementally:
+  - **Design A** indexers emit per-book `IndexDelta` objects to MinIO (`deltas/{id}.json`). The elected Snapshot Publisher merges only unapplied deltas inside one SQLite transaction, runs `VACUUM INTO` to build a clean versioned snapshot `index-v{N}.db`, and broadcasts `index.published`. Note that while delta merging is incremental, snapshot materialization and distribution still transfer the full SQLite file (measuring how publication delay grows with corpus size is part of the benchmark).
+  - **Design B** indexers update `inverted_index` incrementally via partition-atomic `AddBookToPostingProcessor` (`EntryProcessor`), increment `published_version`, and commit `books.put(bookId, meta)` last so partial writes are never visible. (Posting updates are additive for immutable Gutenberg books; replacing a book's text with fewer terms is a documented Design B limitation.)
+- **Matched Resource Budgets:** Both Design A and Design B workers default to `-Xms512m -Xmx1536m` and configure Jetty's `QueuedThreadPool` from `SEARCH_THREADS`.
+
 ### Discovery, Readiness & Public API Isolation
 
-- Workers with `search` enabled self-register `search-service` in Consul with a `2s` readiness probe against `GET /internal/ready` (`200` only when `search` is active, not draining, and the local SQLite snapshot or Hazelcast cluster state is verified healthy).
+- Workers with `search` enabled self-register `search-service` in Consul with a `2s` readiness probe against `GET /internal/ready` (`200` only when `search` is active, not draining, and the local SQLite snapshot—including initial catch-up if remote snapshots exist—or Hazelcast cluster state is verified healthy).
 - **Consul Template** watches passing instances and reloads **NGINX** automatically.
 - **Public Route:** `GET /api/v1/search` → translated internally to `GET /search`, propagating `X-Request-Id` and returning `X-Served-By`, `X-Index-Version`, and `X-Gateway-Upstream`.
 - **Internal Isolation:** All `/internal/*` and direct `/search` endpoints return `404` on the public gateway. Full contract is in [`openapi.yaml`](openapi.yaml).
@@ -46,7 +56,7 @@ Every node runs the identical `worker` binary/image (`DESIGN_MODE=design-a|desig
 | Javalin / Gson / SQLite JDBC | `6.1.3` / `2.11.0` / `3.46.0.0` | Worker HTTP server, JSON, local SQLite engine |
 | Hazelcast | `5.5.0` (optional `management-center:5.5`) | Design B distributed memory, `EntryProcessor`, `IExecutorService` |
 | RabbitMQ / `amqp-client` | `3.13-management` / `5.21.0` | Design A durable work queues & fanout notifications |
-| MinIO / `minio` SDK | `RELEASE.2024-10-02T17-50-41Z` / `8.5.12` | Design A object storage for books, deltas, and SQLite snapshots |
+| MinIO / `minio` SDK | `cgr.dev/chainguard/minio:latest` / `8.5.12` | Design A object storage for books, deltas, and SQLite snapshots |
 | Consul / Consul Template / NGINX | `1.19` / `0.39.1` / `1.27-alpine` | Service discovery, readiness checks, dynamic reverse proxy |
 | Docker & Docker Compose | Engine `24+` / Compose v2 (optional) | Containerized lab deployment (native JAR scripts also provided) |
 
@@ -199,12 +209,12 @@ docker compose -f deployments/design-b/docker-compose.local.yml up -d --build
 
    Comparable scaling matrix (matched baseline + 3 scaling configurations):
    - `2hosts-baseline` (`--scaling-type baseline --physical-hosts 2`)
-   - `3hosts-host-scaling` (`--scaling-type host --physical-hosts 3`)
-   - `2hosts-2procs-process-scaling` (`--scaling-type process --physical-hosts 2`)
-   - `3hosts-2procs-process-scaling` (`--scaling-type process --physical-hosts 3`)
+   - `3hosts-host-scaling` (`--scaling-type host-scaling --physical-hosts 3`)
+   - `2hosts-2procs-process-scaling` (`--scaling-type process-scaling --physical-hosts 2`)
+   - `3hosts-2procs-process-scaling` (`--scaling-type process-scaling --physical-hosts 3`)
 
    ```bash
-   # On each lab PC during the run:
+   # On each lab PC during the run (automatically uses /proc+ps on Linux or docker stats on Windows):
    python3 scripts/sample_resources.py --run-id <RUN_ID> --host-label pc1
 
    # From client/coordinator machine:
@@ -215,6 +225,15 @@ docker compose -f deployments/design-b/docker-compose.local.yml up -d --build
      --corpus-size 100 --freshness-trials 3 \
      --source-url-template http://<PC1-IP>:8900/books/%d \
      --run-id <RUN_ID>
+
+   # Corpus-size scaling sweep (same query mix & freshness trials at 25, 50, and 100 books):
+   python3 scripts/benchmark_runner.py \
+     --design design-a --config-label 3hosts-corpus-sweep --scaling-type host-scaling --physical-hosts 3 \
+     --gateway-url http://<PC1-IP>:8080 \
+     --workers http://<PC1-IP>:7000,http://<PC2-IP>:7000,http://<PC3-IP>:7000 \
+     --corpus-sweep 25,50,100 --freshness-trials 2 \
+     --source-url-template http://<PC1-IP>:8900/books/%d \
+     --run-id <RUN_ID>_sweep
    ```
 
 4. **Design B Partition Placement & Distributed Executor Evidence (Sec. 3.2):**

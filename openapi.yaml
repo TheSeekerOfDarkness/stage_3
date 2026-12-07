@@ -6,7 +6,9 @@ info:
     Public traffic enters only through GET /api/v1/search on the gateway (which translates to
     GET /search on ready backends discovered via Consul). All /internal/* endpoints and direct
     worker /search routes are blocked (HTTP 404) on the public gateway.
-  version: 3.0.0
+    Tokenization splits on Unicode alphanumeric sequences (`Character.isLetterOrDigit`) lowercased
+    without stemming or stop-word removal; multi-term queries use exact AND intersection.
+  version: 3.0.1
 
 servers:
   - url: http://{gateway_host}:8080
@@ -98,6 +100,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal backend query error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '503':
           description: No ready search backends available
           content:
@@ -110,6 +118,10 @@ paths:
       tags: [Internal]
       summary: (Internal Worker) Direct search endpoint invoked by NGINX upstream
       parameters:
+        - name: X-Request-Id
+          in: header
+          required: false
+          schema: { type: string }
         - name: q
           in: query
           required: true
@@ -137,14 +149,35 @@ paths:
       responses:
         '200':
           description: Search results
+          headers:
+            X-Request-Id:
+              schema: { type: string }
+            X-Served-By:
+              schema: { type: string }
+            X-Index-Version:
+              schema: { type: string }
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/SearchResponse'
         '400':
           description: Invalid query parameters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal search error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '503':
           description: Worker search role disabled or draining
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
 
   /internal/ready:
     get:
@@ -153,8 +186,16 @@ paths:
       responses:
         '200':
           description: Worker is ready to serve search requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadinessResponse'
         '503':
-          description: Worker is draining, search role disabled, or index unavailable
+          description: Worker is draining, search role disabled, syncing initial snapshot, or index unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadinessResponse'
 
   /internal/health:
     get:
@@ -163,6 +204,10 @@ paths:
       responses:
         '200':
           description: Process alive
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
 
   /internal/info:
     get:
@@ -171,6 +216,10 @@ paths:
       responses:
         '200':
           description: Worker metadata
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkerInfoResponse'
 
   /internal/roles:
     post:
@@ -185,8 +234,16 @@ paths:
       responses:
         '200':
           description: Updated worker roles
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RolesResponse'
         '400':
           description: Invalid role payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
     put:
       tags: [Internal]
       summary: (Internal) Replace worker roles
@@ -199,8 +256,16 @@ paths:
       responses:
         '200':
           description: Updated worker roles
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RolesResponse'
         '400':
           description: Invalid role payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
 
   /internal/drain:
     post:
@@ -209,6 +274,10 @@ paths:
       responses:
         '200':
           description: Worker draining
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DrainResponse'
 
   /internal/resume:
     post:
@@ -217,6 +286,10 @@ paths:
       responses:
         '200':
           description: Worker resumed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResumeResponse'
 
   /internal/tasks/crawl:
     post:
@@ -231,8 +304,22 @@ paths:
       responses:
         '202':
           description: Task queued
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CrawlTaskQueuedResponse'
         '400':
           description: Invalid book_id
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Failed to enqueue task
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
 
   /internal/tasks/crawl/batch:
     post:
@@ -247,8 +334,22 @@ paths:
       responses:
         '202':
           description: Batch queued
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CrawlBatchQueuedResponse'
         '400':
           description: Invalid book_ids
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Failed to enqueue batch
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
 
   /internal/ingest/{book_id}:
     post:
@@ -259,15 +360,55 @@ paths:
           in: path
           required: true
           schema: { type: integer }
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DirectIngestRequest'
       responses:
         '200':
-          description: Book ingested or already available
+          description: Book ingested, already available, or claimed by peer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DirectIngestResponse'
+        '400':
+          description: Invalid book_id
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '404':
           description: Book not found upstream
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '422':
-          description: Missing Gutenberg markers
+          description: Missing Gutenberg markers or empty body content
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '502':
+          description: Upstream download error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '503':
           description: Ingest role disabled on this worker
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '504':
+          description: Complete-body HTTP download deadline exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
 
   /internal/index/{book_id}:
     post:
@@ -278,13 +419,43 @@ paths:
           in: path
           required: true
           schema: { type: integer }
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DirectIndexRequest'
       responses:
         '200':
-          description: Book indexed
+          description: Book indexed (Design B) or delta written for snapshot merge (Design A)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DirectIndexResponse'
+        '400':
+          description: Invalid book_id
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '404':
           description: Document not found in distributed store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Indexing error or checksum mismatch
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '503':
           description: Index role disabled on this worker
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
 
   /internal/integrity:
     get:
@@ -293,14 +464,22 @@ paths:
       responses:
         '200':
           description: Integrity summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IntegrityResponse'
 
   /internal/cluster/partitions:
     get:
       tags: [Internal]
-      summary: (Internal) Partition ownership and cluster diagnostics
+      summary: (Internal) Partition ownership, local map memory stats, and publisher/cluster diagnostics
       responses:
         '200':
           description: Cluster diagnostics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClusterDiagnosticsResponse'
 
   /internal/cluster/exec-demo:
     post:
@@ -318,11 +497,22 @@ paths:
       responses:
         '200':
           description: Execution results per member
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExecDemoResponse'
+        '500':
+          description: Distributed execution failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
 
 components:
   schemas:
     SearchResult:
       type: object
+      required: [book_id, title, author, language, year, path]
       properties:
         book_id: { type: integer }
         title: { type: string }
@@ -332,9 +522,12 @@ components:
         path: { type: string }
     SearchResponse:
       type: object
+      required: [query, filters, total_matches, offset, limit, results]
       properties:
         query: { type: string }
-        filters: { type: object }
+        filters:
+          type: object
+          additionalProperties: true
         total_matches: { type: integer }
         offset: { type: integer }
         limit: { type: integer }
@@ -342,6 +535,49 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/SearchResult'
+    ReadinessResponse:
+      type: object
+      required: [ready, reason, worker_id, host, design_mode, index_version, indexed_books]
+      properties:
+        ready: { type: boolean }
+        reason: { type: string }
+        worker_id: { type: string }
+        host: { type: string }
+        design_mode: { type: string, enum: [design-a, design-b, in-memory] }
+        index_version: { type: integer, format: int64 }
+        indexed_books: { type: integer }
+    HealthResponse:
+      type: object
+      required: [status, worker_id, host, pid]
+      properties:
+        status: { type: string, example: alive }
+        worker_id: { type: string }
+        host: { type: string }
+        pid: { type: integer, format: int64 }
+    WorkerInfoResponse:
+      type: object
+      required: [worker_id, host, host_ip, port, pid, design_mode, roles, draining, consul_registered, threads, ready, index_version, indexed_books]
+      properties:
+        worker_id: { type: string }
+        host: { type: string }
+        host_ip: { type: string }
+        port: { type: integer }
+        pid: { type: integer, format: int64 }
+        design_mode: { type: string }
+        roles:
+          type: array
+          items: { type: string, enum: [ingest, index, search] }
+        draining: { type: boolean }
+        consul_registered: { type: boolean }
+        threads:
+          type: object
+          properties:
+            crawl: { type: integer }
+            index: { type: integer }
+            search: { type: integer }
+        ready: { type: boolean }
+        index_version: { type: integer, format: int64 }
+        indexed_books: { type: integer }
     RolesRequest:
       type: object
       required: [roles]
@@ -351,6 +587,30 @@ components:
           items:
             type: string
             enum: [ingest, index, search]
+    RolesResponse:
+      type: object
+      required: [worker_id, roles, ready]
+      properties:
+        worker_id: { type: string }
+        roles:
+          type: array
+          items: { type: string, enum: [ingest, index, search] }
+        ready: { type: boolean }
+    DrainResponse:
+      type: object
+      required: [worker_id, draining]
+      properties:
+        worker_id: { type: string }
+        draining: { type: boolean }
+    ResumeResponse:
+      type: object
+      required: [worker_id, draining, roles]
+      properties:
+        worker_id: { type: string }
+        draining: { type: boolean }
+        roles:
+          type: array
+          items: { type: string, enum: [ingest, index, search] }
     CrawlTaskRequest:
       type: object
       required: [book_id]
@@ -358,6 +618,14 @@ components:
         book_id: { type: integer }
         run_id: { type: string }
         source_url: { type: string }
+    CrawlTaskQueuedResponse:
+      type: object
+      required: [task_id, book_id, run_id, status]
+      properties:
+        task_id: { type: string }
+        book_id: { type: integer }
+        run_id: { type: string }
+        status: { type: string, example: queued }
     CrawlBatchRequest:
       type: object
       required: [book_ids]
@@ -367,7 +635,121 @@ components:
           items: { type: integer }
         run_id: { type: string }
         source_url_template: { type: string }
+    CrawlBatchQueuedResponse:
+      type: object
+      required: [count, run_id, tasks]
+      properties:
+        count: { type: integer }
+        run_id: { type: string }
+        tasks:
+          type: array
+          items:
+            type: object
+            properties:
+              book_id: { type: integer }
+              task_id: { type: string }
+    DirectIngestRequest:
+      type: object
+      properties:
+        run_id: { type: string }
+        source_url: { type: string }
+    DirectIngestResponse:
+      type: object
+      required: [book_id, status, worker_id, task_id]
+      properties:
+        book_id: { type: integer }
+        status: { type: string, enum: [downloaded, already_available, claimed_by_peer] }
+        doc_sha256: { type: string }
+        path: { type: string }
+        worker_id: { type: string }
+        task_id: { type: string }
+    DirectIndexRequest:
+      type: object
+      properties:
+        run_id: { type: string }
+    DirectIndexResponse:
+      type: object
+      required: [book_id, status, term_count, worker_id, task_id]
+      properties:
+        book_id: { type: integer }
+        status: { type: string, enum: [indexed, delta_written] }
+        doc_sha256: { type: string }
+        index_version: { type: integer, format: int64 }
+        term_count: { type: integer }
+        worker_id: { type: string }
+        task_id: { type: string }
+    IntegrityResponse:
+      type: object
+      required: [design_mode, worker_id, index_version, document_count, indexed_book_count, document_checksums, indexed_book_ids]
+      properties:
+        design_mode: { type: string }
+        worker_id: { type: string }
+        member_count: { type: integer }
+        backup_count: { type: integer }
+        index_version: { type: integer, format: int64 }
+        snapshot_sha256: { type: string }
+        document_count: { type: integer }
+        indexed_book_count: { type: integer }
+        document_checksums:
+          type: object
+          additionalProperties: { type: string }
+        indexed_book_versions:
+          type: object
+          additionalProperties: { type: integer, format: int64 }
+        indexed_book_ids:
+          type: array
+          items: { type: integer }
+    ClusterDiagnosticsResponse:
+      type: object
+      required: [design_mode, worker_id]
+      properties:
+        design_mode: { type: string }
+        worker_id: { type: string }
+        local_index_version: { type: integer, format: int64 }
+        local_indexed_books: { type: integer }
+        local_snapshot_sha256: { type: string }
+        local_snapshot_bytes: { type: integer, format: int64 }
+        is_publisher_leader: { type: boolean }
+        publisher_leader: { type: string, nullable: true }
+        cluster_name: { type: string }
+        backup_count: { type: integer }
+        running: { type: boolean }
+        member_count: { type: integer }
+        partition_count: { type: integer }
+        cluster_safe: { type: boolean }
+        local_member_uuid: { type: string }
+        members:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        sample_term_owners:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        local_map_stats:
+          type: object
+          additionalProperties: true
+        index_version: { type: integer, format: int64 }
+        in_flight_tasks: { type: integer }
+    ExecDemoResponse:
+      type: object
+      required: [design_mode]
+      properties:
+        design_mode: { type: string }
+        executed_on: { type: string }
+        host: { type: string }
+        payload: { type: string }
+        initiator_worker_id: { type: string }
+        member_count: { type: integer }
+        executions:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
     ErrorResponse:
       type: object
+      required: [error]
       properties:
         error: { type: string }

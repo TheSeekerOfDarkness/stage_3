@@ -72,6 +72,8 @@ public class DesignABackend implements ClusterBackend {
     private final AtomicReference<LocalSqliteSearcher> currentSearcher =
         new AtomicReference<>(LocalSqliteSearcher.empty());
     private final Object snapshotSyncLock = new Object();
+    private volatile long remoteSnapshotVersion = 0L;
+    private volatile long lastRemoteSnapshotCheckMs = 0L;
 
     private final AtomicBoolean started = new AtomicBoolean(false);
     private volatile Set<WorkerRole> currentRoles = Collections.emptySet();
@@ -142,6 +144,7 @@ public class DesignABackend implements ClusterBackend {
         snapshotSubHandle = null;
         shutdownPollExecutor();
         currentSearcher.set(LocalSqliteSearcher.empty());
+        leaderElector.close();
         broker.close();
     }
 
@@ -277,11 +280,36 @@ public class DesignABackend implements ClusterBackend {
         }
 
         boolean claimed = leaderElector.tryClaimCrawl(bookId, config.workerId);
+        if (!claimed && emitIndexTask) {
+            long waitDeadline = System.currentTimeMillis() + 12_000L;
+            while (!claimed && started.get() && System.currentTimeMillis() < waitDeadline) {
+                if (storage.exists(DATALAKE_BUCKET, metaKey)) {
+                    StoredDocumentMeta existing = GSON.fromJson(
+                        storage.getString(DATALAKE_BUCKET, metaKey), StoredDocumentMeta.class
+                    );
+                    if (existing != null) {
+                        publishIndexWork(existing, runId);
+                    }
+                    Map<String, Object> resp = new LinkedHashMap<>();
+                    resp.put("book_id", bookId);
+                    resp.put("status", "already_available");
+                    resp.put("doc_sha256", existing != null ? existing.docSha256 : "");
+                    resp.put("worker_id", config.workerId);
+                    resp.put("task_id", taskId);
+                    return resp;
+                }
+                Thread.sleep(250L);
+                claimed = leaderElector.tryClaimCrawl(bookId, config.workerId);
+            }
+        }
         if (!claimed) {
             if (storage.exists(DATALAKE_BUCKET, metaKey)) {
                 StoredDocumentMeta existing = GSON.fromJson(
                     storage.getString(DATALAKE_BUCKET, metaKey), StoredDocumentMeta.class
                 );
+                if (emitIndexTask && existing != null) {
+                    publishIndexWork(existing, runId);
+                }
                 Map<String, Object> resp = new LinkedHashMap<>();
                 resp.put("book_id", bookId);
                 resp.put("status", "already_available");
@@ -289,6 +317,9 @@ public class DesignABackend implements ClusterBackend {
                 resp.put("worker_id", config.workerId);
                 resp.put("task_id", taskId);
                 return resp;
+            }
+            if (emitIndexTask) {
+                throw new IOException("Crawl claim for book " + bookId + " held by peer and document not yet stored");
             }
             // Another worker claimed this book ID concurrently and is in-flight
             Map<String, Object> resp = new LinkedHashMap<>();
@@ -299,28 +330,35 @@ public class DesignABackend implements ClusterBackend {
             return resp;
         }
 
-        String rawText = (sourceUrl != null && !sourceUrl.isBlank())
-            ? downloader.downloadFromUrl(sourceUrl, bookId)
-            : downloader.download(bookId);
+        String sha;
+        String sourcePath;
+        StoredDocumentMeta meta;
+        try {
+            String rawText = (sourceUrl != null && !sourceUrl.isBlank())
+                ? downloader.downloadFromUrl(sourceUrl, bookId)
+                : downloader.download(bookId);
 
-        BookSplitter.SplitResult split = BookSplitter.split(rawText);
-        String sha = Checksums.documentSha256(split.header, split.body);
-        String sourcePath = "minio://" + DATALAKE_BUCKET + "/books/" + bookId;
+            BookSplitter.SplitResult split = BookSplitter.split(rawText);
+            sha = Checksums.documentSha256(split.header, split.body);
+            sourcePath = "minio://" + DATALAKE_BUCKET + "/books/" + bookId;
 
-        storage.putString(DATALAKE_BUCKET, headerKey, split.header, "text/plain; charset=utf-8");
-        storage.putString(DATALAKE_BUCKET, bodyKey, split.body, "text/plain; charset=utf-8");
+            storage.putString(DATALAKE_BUCKET, headerKey, split.header, "text/plain; charset=utf-8");
+            storage.putString(DATALAKE_BUCKET, bodyKey, split.body, "text/plain; charset=utf-8");
 
-        StoredDocumentMeta meta = new StoredDocumentMeta();
-        meta.bookId = bookId;
-        meta.docSha256 = sha;
-        meta.headerKey = headerKey;
-        meta.bodyKey = bodyKey;
-        meta.sourcePath = sourcePath;
-        meta.ingestedBy = config.workerId;
-        meta.taskId = taskId;
-        meta.runId = safe(runId);
-        meta.ingestedAtMs = System.currentTimeMillis();
-        storage.putString(DATALAKE_BUCKET, metaKey, GSON.toJson(meta), "application/json");
+            meta = new StoredDocumentMeta();
+            meta.bookId = bookId;
+            meta.docSha256 = sha;
+            meta.headerKey = headerKey;
+            meta.bodyKey = bodyKey;
+            meta.sourcePath = sourcePath;
+            meta.ingestedBy = config.workerId;
+            meta.taskId = taskId;
+            meta.runId = safe(runId);
+            meta.ingestedAtMs = System.currentTimeMillis();
+            storage.putString(DATALAKE_BUCKET, metaKey, GSON.toJson(meta), "application/json");
+        } finally {
+            leaderElector.releaseCrawlClaim(bookId, config.workerId);
+        }
 
         if (emitIndexTask) {
             publishIndexWork(meta, runId);
@@ -470,6 +508,9 @@ public class DesignABackend implements ClusterBackend {
     }
 
     private void syncToManifest(SnapshotManifest manifest) throws Exception {
+        if (manifest.version > remoteSnapshotVersion) {
+            remoteSnapshotVersion = manifest.version;
+        }
         synchronized (snapshotSyncLock) {
             LocalSqliteSearcher active = currentSearcher.get();
             if (manifest.version <= active.version) {
@@ -557,10 +598,37 @@ public class DesignABackend implements ClusterBackend {
                 searcher.bookCount
             );
         }
+        if (searcher.version == 0L) {
+            long remoteVer = observeRemoteSnapshotVersion();
+            if (remoteVer > 0L) {
+                return new ReadinessStatus(false, "syncing_initial_snapshot", searcher.version, searcher.bookCount);
+            }
+        }
         if (!searcher.isHealthy()) {
             return new ReadinessStatus(false, "sqlite_unhealthy", searcher.version, searcher.bookCount);
         }
         return new ReadinessStatus(true, "ready", searcher.version, searcher.bookCount);
+    }
+
+    private long observeRemoteSnapshotVersion() {
+        long now = System.currentTimeMillis();
+        if (now - lastRemoteSnapshotCheckMs < 500L) {
+            return remoteSnapshotVersion;
+        }
+        lastRemoteSnapshotCheckMs = now;
+        try {
+            if (storage.exists(SnapshotPublisher.SNAPSHOTS_BUCKET, SnapshotPublisher.LATEST_MANIFEST_KEY)) {
+                String json = storage.getString(
+                    SnapshotPublisher.SNAPSHOTS_BUCKET, SnapshotPublisher.LATEST_MANIFEST_KEY
+                );
+                SnapshotManifest manifest = GSON.fromJson(json, SnapshotManifest.class);
+                if (manifest != null && manifest.version > remoteSnapshotVersion) {
+                    remoteSnapshotVersion = manifest.version;
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        return remoteSnapshotVersion;
     }
 
     @Override

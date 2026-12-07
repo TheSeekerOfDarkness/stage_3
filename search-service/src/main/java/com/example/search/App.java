@@ -92,8 +92,9 @@ public class App {
         }
 
         try {
-            int totalMatches = searchEngine.countMatches(tokens, author, language, year);
-            List<SearchResult> results = searchEngine.search(tokens, author, language, year, limit, offset);
+            SearchEngine.SearchPage page = searchEngine.searchWithCount(tokens, author, language, year, limit, offset);
+            int totalMatches = page.totalMatches;
+            List<SearchResult> results = page.results;
 
             Map<String, Object> appliedFilters = new LinkedHashMap<>();
             if (author != null) appliedFilters.put("author", author);

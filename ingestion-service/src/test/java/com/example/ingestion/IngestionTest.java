@@ -85,6 +85,30 @@ public class IngestionTest {
     }
 
     @Test
+    void testBookSplitterEmptyBody() {
+        String raw = "Title: Empty\n"
+                + "*** START OF THE PROJECT GUTENBERG EBOOK EMPTY ***\n"
+                + "   \n\t\n"
+                + "*** END OF THE PROJECT GUTENBERG EBOOK EMPTY ***\n";
+        assertThrows(IllegalArgumentException.class, () -> BookSplitter.split(raw));
+    }
+
+    @Test
+    void testRepairInterruptedHeaderOnlySaveOnRetry() throws IOException {
+        Path folder = tempDir.resolve("20261105").resolve("18");
+        Files.createDirectories(folder);
+        Files.writeString(folder.resolve("202.header.txt"), "Stale Partial Header", StandardCharsets.UTF_8);
+
+        DatalakeStore store = new DatalakeStore(tempDir.toString());
+        assertFalse(store.isAvailable(202));
+
+        DatalakeStore.saveToFolder(folder, 202, "Repaired Header", "Repaired Body");
+        assertTrue(store.isAvailable(202));
+        assertEquals("Repaired Header", Files.readString(folder.resolve("202.header.txt")));
+        assertEquals("Repaired Body", Files.readString(folder.resolve("202.body.txt")));
+    }
+
+    @Test
     void testAtomicSaveBook() throws IOException {
         Path folder = tempDir.resolve("20261105").resolve("18");
         DatalakeStore.saveToFolder(folder, 101, "Test Header", "Test Body");

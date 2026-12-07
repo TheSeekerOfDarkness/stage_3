@@ -420,6 +420,11 @@ class DesignABackendIntegrationTest {
         }
 
         @Override
+        public void releaseCrawlClaim(int bookId, String claimant) {
+            shared.claims.remove(bookId, claimant);
+        }
+
+        @Override
         public boolean tryAcquirePublisherLock() {
             String cur = shared.publisher.get();
             return workerId.equals(cur) || shared.publisher.compareAndSet(null, workerId);

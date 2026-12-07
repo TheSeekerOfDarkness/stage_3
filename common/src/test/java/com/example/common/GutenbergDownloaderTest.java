@@ -74,4 +74,45 @@ class GutenbergDownloaderTest {
             server.stop(0);
         }
     }
+
+    @Test
+    void activelyCancelsStalledHttpBodyWithinDeadline() throws Exception {
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/books/stalled", exchange -> {
+            exchange.sendResponseHeaders(200, 1024);
+            try (OutputStream os = exchange.getResponseBody()) {
+                os.write("partial-body-chunk".getBytes(StandardCharsets.UTF_8));
+                os.flush();
+                try {
+                    Thread.sleep(5000);
+                } catch (InterruptedException ignored) {
+                }
+            } catch (IOException ignored) {
+            }
+        });
+        server.start();
+
+        try {
+            String url = "http://127.0.0.1:" + server.getAddress().getPort() + "/books/stalled";
+            GutenbergDownloader downloader = new GutenbergDownloader(
+                url,
+                HttpClient.newHttpClient(),
+                Duration.ofMillis(250),
+                1,
+                10
+            );
+
+            long startMs = System.currentTimeMillis();
+            GutenbergDownloader.DownloaderException ex = assertThrows(
+                GutenbergDownloader.DownloaderException.class,
+                () -> downloader.downloadFromUrl(url, 777)
+            );
+            long elapsedMs = System.currentTimeMillis() - startMs;
+
+            assertEquals(504, ex.getStatusCode());
+            assertTrue(elapsedMs < 2500, "Expected stalled body to abort quickly, took " + elapsedMs + "ms");
+        } finally {
+            server.stop(0);
+        }
+    }
 }

@@ -7,7 +7,8 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Partition-atomic EntryProcessor that appends a bookId to a term's posting set.
+ * Partition-atomic EntryProcessor that appends a bookId to a term's posting
+ * set.
  */
 public class AddBookToPostingProcessor implements EntryProcessor<String, Set<Integer>, Void>, Serializable {
     private static final long serialVersionUID = 1L;

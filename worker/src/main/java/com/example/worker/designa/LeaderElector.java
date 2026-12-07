@@ -6,6 +6,9 @@ package com.example.worker.designa;
 public interface LeaderElector {
     boolean tryClaimCrawl(int bookId, String workerId);
 
+    default void releaseCrawlClaim(int bookId, String workerId) {
+    }
+
     boolean tryAcquirePublisherLock();
 
     boolean renewPublisherLock();
@@ -13,4 +16,7 @@ public interface LeaderElector {
     void releasePublisherLock();
 
     String currentPublisherLeader();
+
+    default void close() {
+    }
 }

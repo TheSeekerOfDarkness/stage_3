@@ -6,6 +6,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -78,6 +79,7 @@ public class DatalakeStore {
     }
 
     public String save(int bookId, String header, String body) throws IOException {
+        cleanupOrphanedHeaders(bookId);
         LocalDateTime now = LocalDateTime.now();
         String date = now.format(DateTimeFormatter.ofPattern("yyyyMMdd"));
         String hour = now.format(DateTimeFormatter.ofPattern("HH"));
@@ -88,6 +90,34 @@ public class DatalakeStore {
         return datalakePath.replace("\\", "/") + "/" + date + "/" + hour + "/" + bookId;
     }
 
+    private void cleanupOrphanedHeaders(int bookId) {
+        File[] dateDirs = new File(datalakePath).listFiles();
+        if (dateDirs == null) {
+            return;
+        }
+        String headerName = bookId + ".header.txt";
+        String bodyName = bookId + ".body.txt";
+        for (File dateDir : dateDirs) {
+            File[] hourDirs = dateDir.listFiles();
+            if (!dateDir.isDirectory() || hourDirs == null) {
+                continue;
+            }
+            for (File hourDir : hourDirs) {
+                if (!hourDir.isDirectory()) {
+                    continue;
+                }
+                File headerFile = new File(hourDir, headerName);
+                File bodyFile = new File(hourDir, bodyName);
+                if (headerFile.exists() && !bodyFile.exists()) {
+                    try {
+                        Files.deleteIfExists(headerFile.toPath());
+                    } catch (IOException ignored) {
+                    }
+                }
+            }
+        }
+    }
+
     public static void saveToFolder(Path folder, int bookId, String header, String body) throws IOException {
         Files.createDirectories(folder);
 
@@ -96,7 +126,7 @@ public class DatalakeStore {
         Files.writeString(headerTemp, header, StandardCharsets.UTF_8);
         Files.writeString(bodyTemp, body, StandardCharsets.UTF_8);
 
-        Files.move(headerTemp, folder.resolve(bookId + ".header.txt"));
-        Files.move(bodyTemp, folder.resolve(bookId + ".body.txt"));
+        Files.move(headerTemp, folder.resolve(bookId + ".header.txt"), StandardCopyOption.REPLACE_EXISTING);
+        Files.move(bodyTemp, folder.resolve(bookId + ".body.txt"), StandardCopyOption.REPLACE_EXISTING);
     }
 }

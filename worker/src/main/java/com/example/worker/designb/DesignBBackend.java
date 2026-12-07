@@ -440,9 +440,30 @@ public class DesignBBackend implements ClusterBackend {
         }
 
         boolean claimed = crawlClaims.putIfAbsent(bookId, config.workerId) == null;
+        if (!claimed && emitIndexTask) {
+            long waitDeadline = System.currentTimeMillis() + 5_000L;
+            while (!claimed && started.get() && System.currentTimeMillis() < waitDeadline) {
+                DocumentRecord concurrent = documents.get(bookId);
+                if (concurrent != null) {
+                    emitIndexWork(concurrent, runId);
+                    Map<String, Object> resp = new LinkedHashMap<>();
+                    resp.put("book_id", bookId);
+                    resp.put("status", "already_available");
+                    resp.put("doc_sha256", concurrent.docSha256);
+                    resp.put("worker_id", config.workerId);
+                    resp.put("task_id", taskId);
+                    return resp;
+                }
+                Thread.sleep(200L);
+                claimed = crawlClaims.putIfAbsent(bookId, config.workerId) == null;
+            }
+        }
         if (!claimed) {
             DocumentRecord concurrent = documents.get(bookId);
             if (concurrent != null) {
+                if (emitIndexTask) {
+                    emitIndexWork(concurrent, runId);
+                }
                 Map<String, Object> resp = new LinkedHashMap<>();
                 resp.put("book_id", bookId);
                 resp.put("status", "already_available");
@@ -459,25 +480,33 @@ public class DesignBBackend implements ClusterBackend {
             return resp;
         }
 
-        String rawText = (sourceUrl != null && !sourceUrl.isBlank())
-            ? downloader.downloadFromUrl(sourceUrl, bookId)
-            : downloader.download(bookId);
+        String sha;
+        String sourcePath;
+        DocumentRecord record;
+        try {
+            String rawText = (sourceUrl != null && !sourceUrl.isBlank())
+                ? downloader.downloadFromUrl(sourceUrl, bookId)
+                : downloader.download(bookId);
 
-        BookSplitter.SplitResult split = BookSplitter.split(rawText);
-        String sha = Checksums.documentSha256(split.header, split.body);
-        String sourcePath = "hazelcast://documents/" + bookId;
-        DocumentRecord record = new DocumentRecord(
-            bookId,
-            split.header,
-            split.body,
-            sha,
-            sourcePath,
-            config.workerId,
-            taskId,
-            safe(runId),
-            System.currentTimeMillis()
-        );
-        documents.put(bookId, record);
+            BookSplitter.SplitResult split = BookSplitter.split(rawText);
+            sha = Checksums.documentSha256(split.header, split.body);
+            sourcePath = "hazelcast://documents/" + bookId;
+            record = new DocumentRecord(
+                bookId,
+                split.header,
+                split.body,
+                sha,
+                sourcePath,
+                config.workerId,
+                taskId,
+                safe(runId),
+                System.currentTimeMillis()
+            );
+            documents.put(bookId, record);
+        } catch (Exception e) {
+            crawlClaims.remove(bookId, config.workerId);
+            throw e;
+        }
 
         if (emitIndexTask) {
             emitIndexWork(record, runId);

@@ -11,9 +11,13 @@ import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Map;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Consul KV and Session-based distributed coordination for Design A crawl claims and publisher lock.
+ * Crawl claims are backed by an ephemeral TTL session so crashed workers automatically relinquish claims.
  */
 public class ConsulCoordinator implements LeaderElector {
     private static final Gson GSON = new Gson();
@@ -23,6 +27,8 @@ public class ConsulCoordinator implements LeaderElector {
     private final WorkerConfig config;
     private final HttpClient httpClient;
     private volatile String sessionId;
+    private volatile String crawlSessionId;
+    private ScheduledExecutorService crawlRenewExecutor;
 
     public ConsulCoordinator(WorkerConfig config) {
         this(config, HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(3)).build());
@@ -38,7 +44,11 @@ public class ConsulCoordinator implements LeaderElector {
         if (!config.consulEnabled) {
             return true;
         }
-        String url = config.consulUrl + "/v1/kv/claims/crawl/" + bookId + "?cas=0";
+        String sid = ensureCrawlSession();
+        if (sid == null) {
+            return false;
+        }
+        String url = config.consulUrl + "/v1/kv/claims/crawl/" + bookId + "?acquire=" + sid;
         try {
             HttpRequest req = HttpRequest.newBuilder()
                 .uri(URI.create(url))
@@ -46,7 +56,25 @@ public class ConsulCoordinator implements LeaderElector {
                 .PUT(HttpRequest.BodyPublishers.ofString(workerId, StandardCharsets.UTF_8))
                 .build();
             HttpResponse<String> resp = httpClient.send(req, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
-            return resp.statusCode() == 200 && "true".equalsIgnoreCase(resp.body().trim());
+            if (resp.statusCode() == 200) {
+                return "true".equalsIgnoreCase(resp.body().trim());
+            }
+            if (resp.statusCode() >= 400) {
+                invalidateCrawlSession();
+                String retrySid = ensureCrawlSession();
+                if (retrySid != null) {
+                    HttpRequest retryReq = HttpRequest.newBuilder()
+                        .uri(URI.create(config.consulUrl + "/v1/kv/claims/crawl/" + bookId + "?acquire=" + retrySid))
+                        .timeout(Duration.ofSeconds(3))
+                        .PUT(HttpRequest.BodyPublishers.ofString(workerId, StandardCharsets.UTF_8))
+                        .build();
+                    HttpResponse<String> retryResp = httpClient.send(
+                        retryReq, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8)
+                    );
+                    return retryResp.statusCode() == 200 && "true".equalsIgnoreCase(retryResp.body().trim());
+                }
+            }
+            return false;
         } catch (Exception e) {
             if (e instanceof InterruptedException) {
                 Thread.currentThread().interrupt();
@@ -56,11 +84,31 @@ public class ConsulCoordinator implements LeaderElector {
     }
 
     @Override
+    public void releaseCrawlClaim(int bookId, String workerId) {
+        if (!config.consulEnabled) {
+            return;
+        }
+        String url = config.consulUrl + "/v1/kv/claims/crawl/" + bookId;
+        try {
+            HttpRequest req = HttpRequest.newBuilder()
+                .uri(URI.create(url))
+                .timeout(Duration.ofSeconds(3))
+                .DELETE()
+                .build();
+            httpClient.send(req, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+        } catch (Exception e) {
+            if (e instanceof InterruptedException) {
+                Thread.currentThread().interrupt();
+            }
+        }
+    }
+
+    @Override
     public synchronized boolean tryAcquirePublisherLock() {
         if (!config.consulEnabled) {
             return true;
         }
-        if (sessionId == null && !createSession()) {
+        if (sessionId == null && !createPublisherSession()) {
             return false;
         }
         String url = config.consulUrl + "/v1/kv/" + PUBLISHER_LOCK_KEY + "?acquire=" + sessionId;
@@ -94,24 +142,10 @@ public class ConsulCoordinator implements LeaderElector {
         if (sessionId == null) {
             return false;
         }
-        String url = config.consulUrl + "/v1/session/renew/" + sessionId;
-        try {
-            HttpRequest req = HttpRequest.newBuilder()
-                .uri(URI.create(url))
-                .timeout(Duration.ofSeconds(3))
-                .PUT(HttpRequest.BodyPublishers.noBody())
-                .build();
-            HttpResponse<String> resp = httpClient.send(req, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
-            if (resp.statusCode() == 200) {
-                return true;
-            }
-            sessionId = null;
-        } catch (Exception e) {
-            if (e instanceof InterruptedException) {
-                Thread.currentThread().interrupt();
-            }
-            sessionId = null;
+        if (renewSession(sessionId)) {
+            return true;
         }
+        sessionId = null;
         return false;
     }
 
@@ -121,21 +155,8 @@ public class ConsulCoordinator implements LeaderElector {
             sessionId = null;
             return;
         }
-        String url = config.consulUrl + "/v1/session/destroy/" + sessionId;
-        try {
-            HttpRequest req = HttpRequest.newBuilder()
-                .uri(URI.create(url))
-                .timeout(Duration.ofSeconds(3))
-                .PUT(HttpRequest.BodyPublishers.noBody())
-                .build();
-            httpClient.send(req, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
-        } catch (Exception e) {
-            if (e instanceof InterruptedException) {
-                Thread.currentThread().interrupt();
-            }
-        } finally {
-            sessionId = null;
-        }
+        destroySession(sessionId);
+        sessionId = null;
     }
 
     @Override
@@ -162,13 +183,64 @@ public class ConsulCoordinator implements LeaderElector {
         return null;
     }
 
-    private boolean createSession() {
+    @Override
+    public synchronized void close() {
+        if (crawlRenewExecutor != null) {
+            crawlRenewExecutor.shutdownNow();
+            crawlRenewExecutor = null;
+        }
+        if (config.consulEnabled && crawlSessionId != null) {
+            destroySession(crawlSessionId);
+        }
+        crawlSessionId = null;
+        releasePublisherLock();
+    }
+
+    private synchronized String ensureCrawlSession() {
+        if (crawlSessionId != null) {
+            return crawlSessionId;
+        }
+        String sid = createSession("design-a-crawl-" + config.workerId, "10s", "0s", "delete");
+        if (sid == null) {
+            return null;
+        }
+        crawlSessionId = sid;
+        if (crawlRenewExecutor == null || crawlRenewExecutor.isShutdown()) {
+            crawlRenewExecutor = Executors.newSingleThreadScheduledExecutor(r -> {
+                Thread t = new Thread(r, "consul-crawl-session-" + config.workerId);
+                t.setDaemon(true);
+                return t;
+            });
+            crawlRenewExecutor.scheduleAtFixedRate(() -> {
+                String current = crawlSessionId;
+                if (current != null && !renewSession(current)) {
+                    invalidateCrawlSession();
+                }
+            }, 3L, 3L, TimeUnit.SECONDS);
+        }
+        return crawlSessionId;
+    }
+
+    private synchronized void invalidateCrawlSession() {
+        crawlSessionId = null;
+    }
+
+    private boolean createPublisherSession() {
+        String sid = createSession("design-a-publisher-" + config.workerId, "10s", "1s", "release");
+        if (sid != null) {
+            this.sessionId = sid;
+            return true;
+        }
+        return false;
+    }
+
+    private String createSession(String name, String ttl, String lockDelay, String behavior) {
         String url = config.consulUrl + "/v1/session/create";
         String body = GSON.toJson(Map.of(
-            "Name", "design-a-publisher-" + config.workerId,
-            "TTL", "10s",
-            "LockDelay", "1s",
-            "Behavior", "release"
+            "Name", name,
+            "TTL", ttl,
+            "LockDelay", lockDelay,
+            "Behavior", behavior
         ));
         try {
             HttpRequest req = HttpRequest.newBuilder()
@@ -182,8 +254,7 @@ public class ConsulCoordinator implements LeaderElector {
                 Map<String, Object> parsed = GSON.fromJson(resp.body(), MAP_TYPE);
                 Object id = parsed != null ? parsed.get("ID") : null;
                 if (id != null && !id.toString().isBlank()) {
-                    this.sessionId = id.toString();
-                    return true;
+                    return id.toString();
                 }
             }
         } catch (Exception e) {
@@ -191,6 +262,40 @@ public class ConsulCoordinator implements LeaderElector {
                 Thread.currentThread().interrupt();
             }
         }
-        return false;
+        return null;
+    }
+
+    private boolean renewSession(String sid) {
+        String url = config.consulUrl + "/v1/session/renew/" + sid;
+        try {
+            HttpRequest req = HttpRequest.newBuilder()
+                .uri(URI.create(url))
+                .timeout(Duration.ofSeconds(3))
+                .PUT(HttpRequest.BodyPublishers.noBody())
+                .build();
+            HttpResponse<String> resp = httpClient.send(req, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+            return resp.statusCode() == 200;
+        } catch (Exception e) {
+            if (e instanceof InterruptedException) {
+                Thread.currentThread().interrupt();
+            }
+            return false;
+        }
+    }
+
+    private void destroySession(String sid) {
+        String url = config.consulUrl + "/v1/session/destroy/" + sid;
+        try {
+            HttpRequest req = HttpRequest.newBuilder()
+                .uri(URI.create(url))
+                .timeout(Duration.ofSeconds(3))
+                .PUT(HttpRequest.BodyPublishers.noBody())
+                .build();
+            httpClient.send(req, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+        } catch (Exception e) {
+            if (e instanceof InterruptedException) {
+                Thread.currentThread().interrupt();
+            }
+        }
     }
 }

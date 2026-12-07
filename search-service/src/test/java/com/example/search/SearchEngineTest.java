@@ -131,5 +131,11 @@ public class SearchEngineTest {
         List<SearchResult> page2 = engine.search(List.of("classic"), null, null, null, 2, 2);
         assertEquals(1, page2.size());
         assertEquals(3, page2.get(0).book_id);
+
+        SearchEngine.SearchPage txPage = engine.searchWithCount(List.of("classic"), null, null, null, 2, 0);
+        assertEquals(3, txPage.totalMatches);
+        assertEquals(2, txPage.results.size());
+        assertEquals(1, txPage.results.get(0).book_id);
+        assertEquals(2, txPage.results.get(1).book_id);
     }
 }

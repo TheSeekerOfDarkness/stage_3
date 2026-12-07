@@ -125,7 +125,7 @@ docker compose -f deployments/design-a/docker-compose.lab-worker.yml --env-file 
    MIN_REQUIRED_INDEX_VERSION=0
 
    GUTENBERG_URL_TEMPLATE=http://10.22.146.70:8900/books/%d
-   JAVA_OPTS=-Xms256m -Xmx1024m
+   JAVA_OPTS=-Xms512m -Xmx1536m
    ```
 
 2. Build and start the slave worker:
@@ -277,17 +277,17 @@ python scripts/trace_discovery.py `
 ```
 
 ### 3. Paired Benchmarks & Resource Sampling
-Start resource sampling on each participating PC during each benchmark run:
+Start resource sampling on each participating PC during each benchmark run (on Windows it automatically collects per-container CPU, RAM, and Network I/O via `docker stats` and aggregates them in `resources_<host>_summary.json`):
 ```powershell
 python scripts/sample_resources.py --run-id <RUN_ID> --host-label pc1
 ```
 
-Run the benchmark from Master (adjust `--design`, `--config-label`, `--scaling-type`, `--physical-hosts`, and `--workers` for each of the 4 configurations: `2hosts-baseline`, `3hosts-host-scaling`, `2hosts-2procs-process-scaling`, `3hosts-2procs-process-scaling`):
+Run the benchmark from Master (adjust `--design`, `--config-label`, `--scaling-type` [`baseline`, `host-scaling`, `process-scaling`], `--physical-hosts`, and `--workers` for each of the 4 configurations: `2hosts-baseline`, `3hosts-host-scaling`, `2hosts-2procs-process-scaling`, `3hosts-2procs-process-scaling`):
 ```powershell
 python scripts/benchmark_runner.py `
   --design design-a `
   --config-label 3hosts-host-scaling `
-  --scaling-type host `
+  --scaling-type host-scaling `
   --physical-hosts 3 `
   --gateway-url http://10.22.146.70:8080 `
   --workers http://10.22.146.70:7000,http://<PC2-IP>:7000,http://<PC3-IP>:7000 `
@@ -295,6 +295,21 @@ python scripts/benchmark_runner.py `
   --freshness-trials 3 `
   --source-url-template http://10.22.146.70:8900/books/%d `
   --run-id <RUN_ID>
+```
+
+To evaluate Search latency and publication delay across progressively larger indexes (e.g., 25, 50, and 100 books with the exact same query mix), pass `--corpus-sweep`:
+```powershell
+python scripts/benchmark_runner.py `
+  --design design-a `
+  --config-label 3hosts-corpus-sweep `
+  --scaling-type host-scaling `
+  --physical-hosts 3 `
+  --gateway-url http://10.22.146.70:8080 `
+  --workers http://10.22.146.70:7000,http://<PC2-IP>:7000,http://<PC3-IP>:7000 `
+  --corpus-sweep 25,50,100 `
+  --freshness-trials 2 `
+  --source-url-template http://10.22.146.70:8900/books/%d `
+  --run-id <RUN_ID>_sweep
 ```
 
 ### 4. Query Equivalence Gate (Design A vs. Design B)

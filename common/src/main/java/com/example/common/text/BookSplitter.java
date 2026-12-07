@@ -46,6 +46,9 @@ public final class BookSplitter {
 
         String header = text.substring(0, start).trim();
         String body = text.substring(bodyStart, end).trim();
+        if (body.isEmpty()) {
+            throw new IllegalArgumentException("Book body cannot be empty");
+        }
 
         return new SplitResult(header, body);
     }

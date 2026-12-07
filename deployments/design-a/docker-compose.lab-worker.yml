@@ -31,7 +31,7 @@ services:
       PUBLISH_INTERVAL_MS: ${PUBLISH_INTERVAL_MS:-1000}
       MIN_REQUIRED_INDEX_VERSION: ${MIN_REQUIRED_INDEX_VERSION:-0}
       GUTENBERG_URL_TEMPLATE: ${GUTENBERG_URL_TEMPLATE:-https://www.gutenberg.org/cache/epub/%d/pg%d.txt}
-      JAVA_OPTS: ${JAVA_OPTS:--Xms256m -Xmx1024m}
+      JAVA_OPTS: ${JAVA_OPTS:--Xms512m -Xmx1536m}
       LOG_DIR: /app/logs
       DATA_DIR: /app/data
     volumes:

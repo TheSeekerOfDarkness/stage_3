@@ -139,8 +139,10 @@ def run_ingest_and_index(
     run_id: str,
     source_url_template: Optional[str],
     timeout_seconds: int = 600,
+    expected_total_books: Optional[int] = None,
 ) -> Dict[str, Any]:
     total_postings = count_corpus_postings(datalake_dir, book_ids)
+    target_total = expected_total_books if expected_total_books is not None else len(book_ids)
     search_workers = [
         w["url"] for w in worker_infos if "search" in w.get("info", {}).get("roles", [])
     ] or worker_urls
@@ -180,13 +182,13 @@ def run_ingest_and_index(
 
         last_snapshot = per_worker
         now = time.monotonic()
-        if ingest_done_t is None and doc_counts and max(doc_counts) >= len(book_ids):
+        if ingest_done_t is None and doc_counts and max(doc_counts) >= target_total:
             ingest_done_t = now
         if (
             index_done_t is None
             and len(search_indexed_counts) == len(search_workers)
             and search_indexed_counts
-            and min(search_indexed_counts) >= len(book_ids)
+            and min(search_indexed_counts) >= target_total
         ):
             index_done_t = now
             if ingest_done_t is None:
@@ -199,6 +201,7 @@ def run_ingest_and_index(
 
     return {
         "book_count": len(book_ids),
+        "target_total_books": target_total,
         "total_distinct_postings": total_postings,
         "queued_count": batch_resp.get("count", len(book_ids)),
         "completed": index_done_t is not None,
@@ -499,13 +502,22 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Run paired Stage 3 cluster benchmarks with run-ID artifacts.")
     parser.add_argument("--design", required=True, choices=["design-a", "design-b"])
     parser.add_argument("--config-label", required=True, help="Configuration label (e.g. 3hosts-baseline)")
-    parser.add_argument("--scaling-type", default="host-scaling", choices=["baseline", "host-scaling", "process-scaling"])
+    parser.add_argument(
+        "--scaling-type",
+        default="host-scaling",
+        choices=["baseline", "host-scaling", "process-scaling", "host", "process"],
+    )
     parser.add_argument("--physical-hosts", type=int, required=True, help="Number of distinct physical computers")
     parser.add_argument("--gateway-url", required=True, help="Public NGINX gateway base URL (e.g. http://192.168.1.100:8080)")
     parser.add_argument("--workers", required=True, help="Comma-separated internal worker URLs")
     parser.add_argument("--book-ids-file", type=Path, default=DEFAULT_BOOK_IDS)
     parser.add_argument("--datalake", type=Path, default=DEFAULT_DATALAKE)
     parser.add_argument("--corpus-size", type=int, default=50)
+    parser.add_argument(
+        "--corpus-sweep",
+        default=None,
+        help="Optional comma-separated progressive corpus sizes (e.g. 25,50,100) to evaluate Search & Freshness growth",
+    )
     parser.add_argument("--skip-ingest", action="store_true")
     parser.add_argument("--freshness-trials", type=int, default=3)
     parser.add_argument("--source-url-template", default=None)
@@ -518,6 +530,8 @@ def main() -> int:
     parser.add_argument("--run-id", default=None)
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_RUNS_DIR)
     args = parser.parse_args()
+    scaling_aliases = {"host": "host-scaling", "process": "process-scaling"}
+    args.scaling_type = scaling_aliases.get(args.scaling_type, args.scaling_type)
 
     ts_tag = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
     run_id = args.run_id or f"{ts_tag}_{args.design}_{args.config_label}"
@@ -526,10 +540,15 @@ def main() -> int:
 
     worker_urls = [w.strip().rstrip("/") for w in args.workers.split(",") if w.strip()]
     all_book_ids = load_book_ids(args.book_ids_file)
-    corpus_ids = all_book_ids[: args.corpus_size]
-    freshness_ids = all_book_ids[args.corpus_size : args.corpus_size + max(0, args.freshness_trials)]
     queries = json.loads(args.queries.read_text(encoding="utf-8"))["queries"]
     concurrency_levels = [int(c.strip()) for c in args.concurrency.split(",") if c.strip()]
+
+    sweep_targets: List[int] = []
+    if args.corpus_sweep:
+        sweep_targets = sorted({int(x.strip()) for x in args.corpus_sweep.split(",") if x.strip() and int(x.strip()) > 0})
+    corpus_ids = all_book_ids[: (sweep_targets[-1] if sweep_targets else args.corpus_size)]
+    freshness_pool = all_book_ids[len(corpus_ids) :]
+    freshness_ids = freshness_pool[: max(0, args.freshness_trials)]
 
     worker_infos = collect_worker_metadata(worker_urls)
     cluster_meta = {
@@ -543,6 +562,7 @@ def main() -> int:
         "gateway_url": args.gateway_url.rstrip("/"),
         "controls": {
             "corpus_size": len(corpus_ids),
+            "corpus_sweep": sweep_targets,
             "freshness_trials": len(freshness_ids),
             "query_count": len(queries),
             "concurrency_levels": concurrency_levels,
@@ -555,68 +575,129 @@ def main() -> int:
     }
     (run_dir / "cluster_metadata.json").write_text(json.dumps(cluster_meta, indent=2), encoding="utf-8")
 
-    ingest_index_result = None
-    if not args.skip_ingest:
-        print(f"[{run_id}] Loading and indexing {len(corpus_ids)} books...")
-        ingest_index_result = run_ingest_and_index(
-            worker_urls, worker_infos, corpus_ids, args.datalake, run_id, args.source_url_template
-        )
-        (run_dir / "ingest_index.json").write_text(json.dumps(ingest_index_result, indent=2), encoding="utf-8")
-        print(
-            f"[{run_id}] Ingest={ingest_index_result['ingest_docs_per_s']} docs/s, "
-            f"Index={ingest_index_result['index_docs_per_s']} docs/s ({ingest_index_result['index_postings_per_s']} postings/s)"
-        )
-
-    freshness_result = None
-    if freshness_ids:
-        print(f"[{run_id}] Running {len(freshness_ids)} index freshness trial(s)...")
-        freshness_result = run_freshness_trials(
-            args.gateway_url, worker_infos, args.datalake, freshness_ids, run_id, args.source_url_template
-        )
-        (run_dir / "freshness.json").write_text(json.dumps(freshness_result, indent=2), encoding="utf-8")
-        print(
-            f"[{run_id}] Freshness gateway mean={freshness_result.get('gateway_mean_ms')} ms, "
-            f"all backends mean={freshness_result.get('all_backends_mean_ms')} ms"
-        )
-
-    raw_path = run_dir / "search_raw.jsonl"
-    raw_lock = threading.Lock()
-    rep_records: List[Dict[str, Any]] = []
-    by_concurrency: List[Dict[str, Any]] = []
-
-    with raw_path.open("w", encoding="utf-8") as raw_fh:
-        for c in concurrency_levels:
-            if args.warmup_seconds > 0:
-                print(f"[{run_id}] Warmup c={c} for {args.warmup_seconds}s...")
-                run_search_phase(
-                    args.gateway_url, queries, c, args.warmup_seconds, args.timeout, run_id, 0, None, None, False
+    def execute_search_matrix(phase_run_id: str, raw_file: Path) -> Dict[str, Any]:
+        raw_lock = threading.Lock()
+        rep_records: List[Dict[str, Any]] = []
+        by_concurrency: List[Dict[str, Any]] = []
+        with raw_file.open("w", encoding="utf-8") as raw_fh:
+            for c in concurrency_levels:
+                if args.warmup_seconds > 0:
+                    print(f"[{phase_run_id}] Warmup c={c} for {args.warmup_seconds}s...")
+                    run_search_phase(
+                        args.gateway_url, queries, c, args.warmup_seconds, args.timeout, phase_run_id, 0, None, None, False
+                    )
+                level_reps: List[Dict[str, Any]] = []
+                for rep in range(1, args.repetitions + 1):
+                    stats = run_search_phase(
+                        args.gateway_url, queries, c, args.window_seconds, args.timeout, phase_run_id, rep, raw_fh, raw_lock, True
+                    )
+                    rep_records.append(stats)
+                    level_reps.append(stats)
+                    print(
+                        f"[{phase_run_id}] c={c} rep={rep}: qps={stats['qps']} mean={stats['mean_ms']}ms "
+                        f"p95={stats['p95_ms']}ms max={stats['max_ms']}ms err={stats['http_errors']} to={stats['timeouts']}"
+                    )
+                by_concurrency.append(
+                    {
+                        "concurrency": c,
+                        "repetitions": len(level_reps),
+                        "mean_qps": round(sum(r["qps"] for r in level_reps) / len(level_reps), 2),
+                        "mean_latency_ms": round(sum(r["mean_ms"] for r in level_reps) / len(level_reps), 2),
+                        "mean_p95_ms": round(sum(r["p95_ms"] for r in level_reps) / len(level_reps), 2),
+                        "worst_max_ms": max(r["max_ms"] for r in level_reps),
+                        "total_ok": sum(r["requests_ok"] for r in level_reps),
+                        "total_http_errors": sum(r["http_errors"] for r in level_reps),
+                        "total_timeouts": sum(r["timeouts"] for r in level_reps),
+                    }
                 )
-            level_reps: List[Dict[str, Any]] = []
-            for rep in range(1, args.repetitions + 1):
-                stats = run_search_phase(
-                    args.gateway_url, queries, c, args.window_seconds, args.timeout, run_id, rep, raw_fh, raw_lock, True
-                )
-                rep_records.append(stats)
-                level_reps.append(stats)
+        return {"repetitions": rep_records, "by_concurrency": by_concurrency}
+
+    if sweep_targets:
+        sweep_results: List[Dict[str, Any]] = []
+        loaded_so_far = 0
+        fresh_cursor = 0
+        extra_fresh_books = 0
+        last_ingest_result = None
+        last_freshness_result = None
+        last_search_summary = {"repetitions": [], "by_concurrency": []}
+
+        for target_n in sweep_targets:
+            step_ids = all_book_ids[loaded_so_far:target_n]
+            step_tag = f"{run_id}_n{target_n}"
+            step_ingest = None
+            if step_ids and not args.skip_ingest:
+                expected_total = target_n + extra_fresh_books
                 print(
-                    f"[{run_id}] c={c} rep={rep}: qps={stats['qps']} mean={stats['mean_ms']}ms "
-                    f"p95={stats['p95_ms']}ms max={stats['max_ms']}ms err={stats['http_errors']} to={stats['timeouts']}"
+                    f"[{step_tag}] Incrementally loading books [{loaded_so_far}..{target_n}] "
+                    f"({len(step_ids)} new, total target={expected_total})..."
                 )
-            by_concurrency.append(
+                step_ingest = run_ingest_and_index(
+                    worker_urls,
+                    worker_infos,
+                    step_ids,
+                    args.datalake,
+                    step_tag,
+                    args.source_url_template,
+                    expected_total_books=expected_total,
+                )
+                last_ingest_result = step_ingest
+            loaded_so_far = target_n
+
+            step_freshness = None
+            if args.freshness_trials > 0 and fresh_cursor < len(freshness_pool):
+                trial_slice = freshness_pool[fresh_cursor : fresh_cursor + args.freshness_trials]
+                fresh_cursor += len(trial_slice)
+                if trial_slice:
+                    print(f"[{step_tag}] Freshness trials at corpus N={target_n}: {trial_slice}")
+                    step_freshness = run_freshness_trials(
+                        args.gateway_url, worker_infos, args.datalake, trial_slice, step_tag, args.source_url_template
+                    )
+                    last_freshness_result = step_freshness
+                    extra_fresh_books += len(trial_slice)
+
+            step_search = execute_search_matrix(step_tag, run_dir / f"search_raw_n{target_n}.jsonl")
+            last_search_summary = step_search
+            sweep_results.append(
                 {
-                    "concurrency": c,
-                    "repetitions": len(level_reps),
-                    "mean_qps": round(sum(r["qps"] for r in level_reps) / len(level_reps), 2),
-                    "mean_latency_ms": round(sum(r["mean_ms"] for r in level_reps) / len(level_reps), 2),
-                    "mean_p95_ms": round(sum(r["p95_ms"] for r in level_reps) / len(level_reps), 2),
-                    "worst_max_ms": max(r["max_ms"] for r in level_reps),
-                    "total_ok": sum(r["requests_ok"] for r in level_reps),
-                    "total_http_errors": sum(r["http_errors"] for r in level_reps),
-                    "total_timeouts": sum(r["timeouts"] for r in level_reps),
+                    "corpus_size": target_n,
+                    "incremental_ingest_index": step_ingest,
+                    "freshness": step_freshness,
+                    "search": step_search,
                 }
             )
 
-    search_summary = {"repetitions": rep_records, "by_concurrency": by_concurrency}
+        (run_dir / "corpus_sweep.json").write_text(json.dumps(sweep_results, indent=2), encoding="utf-8")
+        ingest_index_result = last_ingest_result
+        freshness_result = last_freshness_result
+        search_summary = last_search_summary
+    else:
+        sweep_results = []
+        ingest_index_result = None
+        if not args.skip_ingest:
+            print(f"[{run_id}] Loading and indexing {len(corpus_ids)} books...")
+            ingest_index_result = run_ingest_and_index(
+                worker_urls, worker_infos, corpus_ids, args.datalake, run_id, args.source_url_template
+            )
+            (run_dir / "ingest_index.json").write_text(json.dumps(ingest_index_result, indent=2), encoding="utf-8")
+            print(
+                f"[{run_id}] Ingest={ingest_index_result['ingest_docs_per_s']} docs/s, "
+                f"Index={ingest_index_result['index_docs_per_s']} docs/s ({ingest_index_result['index_postings_per_s']} postings/s)"
+            )
+
+        freshness_result = None
+        if freshness_ids:
+            print(f"[{run_id}] Running {len(freshness_ids)} index freshness trial(s)...")
+            freshness_result = run_freshness_trials(
+                args.gateway_url, worker_infos, args.datalake, freshness_ids, run_id, args.source_url_template
+            )
+            (run_dir / "freshness.json").write_text(json.dumps(freshness_result, indent=2), encoding="utf-8")
+            print(
+                f"[{run_id}] Freshness gateway mean={freshness_result.get('gateway_mean_ms')} ms, "
+                f"all backends mean={freshness_result.get('all_backends_mean_ms')} ms"
+            )
+
+        search_summary = execute_search_matrix(run_id, run_dir / "search_raw.jsonl")
+
     (run_dir / "search_summary.json").write_text(json.dumps(search_summary, indent=2), encoding="utf-8")
 
     summary = {
@@ -630,6 +711,7 @@ def main() -> int:
         "ingest_index": ingest_index_result,
         "freshness": freshness_result,
         "search": search_summary,
+        "corpus_sweep": sweep_results if sweep_results else None,
     }
     summary_path = run_dir / "summary.json"
     summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")

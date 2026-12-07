@@ -84,12 +84,28 @@ public class LocalSqliteSearcher {
         }
 
         try (Connection connection = DriverManager.getConnection(jdbcUrl)) {
-            int totalMatches = countMatches(connection, distinctTerms, author, language, year);
-            if (totalMatches == 0) {
-                return new SearchResponseData(0, Collections.emptyList(), version);
+            connection.setAutoCommit(false);
+            try {
+                int totalMatches = countMatches(connection, distinctTerms, author, language, year);
+                if (totalMatches == 0) {
+                    connection.commit();
+                    return new SearchResponseData(0, Collections.emptyList(), version);
+                }
+                List<SearchResult> results = queryPage(connection, distinctTerms, author, language, year, limit, offset);
+                connection.commit();
+                return new SearchResponseData(totalMatches, results, version);
+            } catch (SQLException e) {
+                try {
+                    connection.rollback();
+                } catch (SQLException ignored) {
+                }
+                throw e;
+            } finally {
+                try {
+                    connection.setAutoCommit(true);
+                } catch (SQLException ignored) {
+                }
             }
-            List<SearchResult> results = queryPage(connection, distinctTerms, author, language, year, limit, offset);
-            return new SearchResponseData(totalMatches, results, version);
         }
     }
 

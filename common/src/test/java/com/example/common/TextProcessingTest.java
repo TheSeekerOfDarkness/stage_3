@@ -55,6 +55,14 @@ class TextProcessingTest {
             IllegalArgumentException.class,
             () -> BookSplitter.split(BookSplitter.END_MARKER + "\n" + BookSplitter.START_MARKER)
         );
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> BookSplitter.split(
+                "Title: Empty Body\n"
+                    + BookSplitter.START_MARKER + " TEST ***\n   \n\t\n"
+                    + BookSplitter.END_MARKER + " TEST ***\n"
+            )
+        );
     }
 
     @Test

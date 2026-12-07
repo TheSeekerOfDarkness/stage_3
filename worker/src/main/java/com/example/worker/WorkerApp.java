@@ -15,6 +15,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 import io.javalin.Javalin;
 import io.javalin.http.Context;
+import org.eclipse.jetty.util.thread.QueuedThreadPool;
 import java.lang.reflect.Type;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -73,6 +74,9 @@ public class WorkerApp implements AutoCloseable {
         app = Javalin.create(javalinConfig -> {
             javalinConfig.http.defaultContentType = "application/json";
             javalinConfig.bundledPlugins.enableCors(cors -> cors.addRule(it -> it.anyHost()));
+            int maxJettyThreads = Math.max(12, config.searchThreads + 4);
+            int minJettyThreads = Math.min(8, maxJettyThreads);
+            javalinConfig.jetty.threadPool = new QueuedThreadPool(maxJettyThreads, minJettyThreads, 60_000);
         });
 
         registerRoutes(app);
@@ -171,9 +175,19 @@ public class WorkerApp implements AutoCloseable {
         if (distinctTerms.isEmpty()) {
             long version = backend.checkSearchReadiness().indexVersion;
             ctx.header("X-Index-Version", String.valueOf(version));
+            Map<String, Object> appliedFilters = new LinkedHashMap<>();
+            if (author != null)
+                appliedFilters.put("author", author);
+            if (language != null)
+                appliedFilters.put("language", language);
+            if (year != null)
+                appliedFilters.put("year", year);
             Map<String, Object> response = new LinkedHashMap<>();
             response.put("query", query);
+            response.put("filters", appliedFilters);
             response.put("total_matches", 0);
+            response.put("offset", offset);
+            response.put("limit", limit);
             response.put("results", Collections.emptyList());
             ctx.result(GSON.toJson(response));
             logSearch(requestId, query, 0, version, startNs);

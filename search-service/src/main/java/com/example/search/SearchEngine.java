@@ -48,12 +48,69 @@ public class SearchEngine {
         }
     }
 
+    public static class SearchPage {
+        public final int totalMatches;
+        public final List<SearchResult> results;
+
+        public SearchPage(int totalMatches, List<SearchResult> results) {
+            this.totalMatches = totalMatches;
+            this.results = results;
+        }
+    }
+
+    public SearchPage searchWithCount(List<String> terms, String author, String language, Integer year, int limit, int offset) throws SQLException {
+        List<String> distinctTerms = new ArrayList<>(new LinkedHashSet<>(terms));
+        if (distinctTerms.isEmpty()) {
+            return new SearchPage(0, Collections.emptyList());
+        }
+
+        try (Connection connection = DriverManager.getConnection(url)) {
+            connection.setAutoCommit(false);
+            try {
+                int totalMatches = countMatches(connection, distinctTerms, author, language, year);
+                if (totalMatches == 0) {
+                    connection.commit();
+                    return new SearchPage(0, Collections.emptyList());
+                }
+                List<SearchResult> results = queryPage(connection, distinctTerms, author, language, year, limit, offset);
+                connection.commit();
+                return new SearchPage(totalMatches, results);
+            } catch (SQLException e) {
+                try {
+                    connection.rollback();
+                } catch (SQLException ignored) {
+                }
+                throw e;
+            } finally {
+                try {
+                    connection.setAutoCommit(true);
+                } catch (SQLException ignored) {
+                }
+            }
+        }
+    }
+
     public List<SearchResult> search(List<String> terms, String author, String language, Integer year, int limit, int offset) throws SQLException {
         List<String> distinctTerms = new ArrayList<>(new LinkedHashSet<>(terms));
         if (distinctTerms.isEmpty()) {
             return Collections.emptyList();
         }
+        try (Connection connection = DriverManager.getConnection(url)) {
+            return queryPage(connection, distinctTerms, author, language, year, limit, offset);
+        }
+    }
 
+    public int countMatches(List<String> terms, String author, String language, Integer year) throws SQLException {
+        List<String> distinctTerms = new ArrayList<>(new LinkedHashSet<>(terms));
+        if (distinctTerms.isEmpty()) {
+            return 0;
+        }
+        try (Connection connection = DriverManager.getConnection(url)) {
+            return countMatches(connection, distinctTerms, author, language, year);
+        }
+    }
+
+    private List<SearchResult> queryPage(Connection connection, List<String> distinctTerms, String author, String language, Integer year, int limit, int offset) throws SQLException {
         int k = distinctTerms.size();
         StringBuilder placeholders = new StringBuilder();
         for (int i = 0; i < k; i++) {
@@ -88,9 +145,7 @@ public class SearchEngine {
         }
 
         List<SearchResult> results = new ArrayList<>();
-        try (Connection connection = DriverManager.getConnection(url);
-             PreparedStatement stmt = connection.prepareStatement(sql.toString())) {
-            
+        try (PreparedStatement stmt = connection.prepareStatement(sql.toString())) {
             int paramIndex = 1;
             for (String term : distinctTerms) {
                 stmt.setString(paramIndex++, term);
@@ -127,12 +182,7 @@ public class SearchEngine {
         return results;
     }
 
-    public int countMatches(List<String> terms, String author, String language, Integer year) throws SQLException {
-        List<String> distinctTerms = new ArrayList<>(new LinkedHashSet<>(terms));
-        if (distinctTerms.isEmpty()) {
-            return 0;
-        }
-
+    private int countMatches(Connection connection, List<String> distinctTerms, String author, String language, Integer year) throws SQLException {
         int k = distinctTerms.size();
         StringBuilder placeholders = new StringBuilder();
         for (int i = 0; i < k; i++) {
@@ -152,9 +202,7 @@ public class SearchEngine {
         if (language != null && !language.isBlank()) sql.append("AND b.language = ? ");
         if (year != null) sql.append("AND b.year = ? ");
 
-        try (Connection connection = DriverManager.getConnection(url);
-             PreparedStatement stmt = connection.prepareStatement(sql.toString())) {
-            
+        try (PreparedStatement stmt = connection.prepareStatement(sql.toString())) {
             int paramIndex = 1;
             for (String term : distinctTerms) {
                 stmt.setString(paramIndex++, term);
