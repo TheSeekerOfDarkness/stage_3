@@ -27,4 +27,5 @@ benchmarks/tmp/
 **/target/
 dependency-reduced-pom.xml
 logs/
+data/
 *.log
