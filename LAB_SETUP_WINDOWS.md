@@ -337,3 +337,159 @@ python scripts/chaos_runner.py `
   --active-book-ids 15092,18200 `
   --source-url-template http://10.22.146.70:8900/books/%d
 ```
+
+
+
+
+Analyzed .env.infra:L1-5
+Analyzed .env.master:L1-4
+
+Aquí tienes la guía directa para hacer **todo en clase paso a paso** con los 3 ordenadores (`PC1` = Master, `PC2` = Esclavo 1, `PC3` = Esclavo 2).
+
+---
+
+### PASO 0 — Preparación (en los 3 PCs)
+
+1. Abre **Docker Desktop** en los 3 ordenadores y espera a que esté en verde.
+2. Asegúrate de tener el **mismo código** en los 3 (`git pull` o copiar la carpeta `stage_3`).
+3. En cada PC abre una terminal PowerShell dentro de la carpeta `stage_3` y mira su IP de Ethernet/LAN:
+   ```powershell
+   ipconfig | findstr /i "IPv4"
+   ```
+   - Apunta las 3 IPs: `IP_PC1` (en la config actual es `10.22.146.70`), `IP_PC2` e `IP_PC3`.
+   - *(Si la IP de `PC1` hoy ya NO es `10.22.146.70`, reemplaza `10.22.146.70` por la nueva `IP_PC1` en `deployments\design-a\.env.infra`, `.env.master`, `.env.master-w2` y `deployments\gateway\.env.master`).*
+
+---
+
+### PASO 1 — Arrancar el servidor de libros (solo en `PC1`)
+
+En una terminal de `PC1` (déjala abierta todo el rato):
+```powershell
+python scripts/corpus_server.py --host 0.0.0.0 --port 8900
+```
+*(Si `python` no funciona, prueba `py scripts/corpus_server.py --host 0.0.0.0 --port 8900`).*
+
+---
+
+### PASO 2 — Levantar **Design A** (en los 3 PCs)
+
+#### En `PC1` (otra terminal):
+```powershell
+# 1. Arrancar Consul, NGINX, RabbitMQ y MinIO
+docker compose -f deployments/design-a/docker-compose.lab-infra.yml --env-file deployments/design-a/.env.infra up -d --build
+
+# 2. Arrancar Worker 1 de PC1
+docker compose -f deployments/design-a/docker-compose.lab-worker.yml --env-file deployments/design-a/.env.master up -d --build
+```
+
+#### En `PC2` (copia `deployments/design-a/.env.master` a `deployments/design-a/.env.slave` y cambia solo las 4 primeras líneas):
+```env
+COMPOSE_PROJECT_NAME=designa-pc2-w1
+WORKER_ID=pc2-w1
+HOST_NAME=pc2
+HOST_IP=<IP_PC2>
+```
+*(El resto del archivo déjalo igual apuntando a `PC1`)* y ejecuta:
+```powershell
+docker compose -f deployments/design-a/docker-compose.lab-worker.yml --env-file deployments/design-a/.env.slave up -d --build
+```
+
+#### En `PC3` (igual que `PC2`, poniendo `pc3` e `<IP_PC3>` en `.env.slave`):
+```powershell
+docker compose -f deployments/design-a/docker-compose.lab-worker.yml --env-file deployments/design-a/.env.slave up -d --build
+```
+
+#### Comprobar desde `PC1` que los 3 nodos se ven:
+```powershell
+Invoke-RestMethod "http://<IP_PC1>:8500/v1/health/service/search-service?passing=true" | ForEach-Object { "$($_.Service.ID) -> $($_.Service.Address):$($_.Service.Port)" }
+```
+Debes ver `search-pc1-w1`, `search-pc2-w1` y `search-pc3-w1`.
+
+---
+
+### PASO 3 — Ejecutar experimentos de **Design A** (desde `PC1`)
+
+**1. Matriz de workers intercambiables:**
+```powershell
+python scripts/node_task_matrix.py --workers http://<IP_PC1>:7000,http://<IP_PC2>:7000,http://<IP_PC3>:7000 --gateway-url http://<IP_PC1>:8080 --consul-url http://<IP_PC1>:8500 --source-url-template http://<IP_PC1>:8900/books/%d
+```
+
+**2. Traza de discovery y aislamiento de API:**
+```powershell
+python scripts/trace_discovery.py --gateway-url http://<IP_PC1>:8080 --consul-url http://<IP_PC1>:8500 --target-worker http://<IP_PC2>:7000
+```
+
+**3. Benchmark (3 hosts):**
+- *(Opcional/recomendado)* En una terminal aparte de cada PC, lanza `python scripts/sample_resources.py --run-id da-3hosts --host-label pc1` (y `pc2`, `pc3`) antes, y páralo con `Ctrl+C` cuando acabe el benchmark.
+```powershell
+python scripts/benchmark_runner.py --design design-a --config-label 3hosts-host-scaling --scaling-type host-scaling --physical-hosts 3 --gateway-url http://<IP_PC1>:8080 --workers http://<IP_PC1>:7000,http://<IP_PC2>:7000,http://<IP_PC3>:7000 --corpus-size 100 --freshness-trials 3 --source-url-template http://<IP_PC1>:8900/books/%d --run-id da-3hosts
+```
+
+**4. Guardar respuestas doradas (golden) para comparar luego con Design B:**
+```powershell
+python scripts/verify_equivalence.py capture --url http://<IP_PC1>:8080 --label design-a --out benchmarks/runs/golden_design_a.json
+```
+
+**5. Prueba de Caos (1 nodo caído):**
+Cuando el script te lo pida en pantalla, mata el contenedor en `PC2` con `docker kill pc2-w1` y pulsa ENTER; luego cuando te pida restaurarlo, en `PC2` haz `docker start pc2-w1` y pulsa ENTER:
+```powershell
+python scripts/chaos_runner.py --design design-a --scenario 1node-loss --concurrent-losses 1 --fault-type container-kill --affected-hosts "PC2 (pc2-w1)" --gateway-url http://<IP_PC1>:8080 --consul-url http://<IP_PC1>:8500 --surviving-workers http://<IP_PC1>:7000,http://<IP_PC3>:7000 --all-workers http://<IP_PC1>:7000,http://<IP_PC2>:7000,http://<IP_PC3>:7000 --golden benchmarks/runs/golden_design_a.json --active-book-ids 15092,18200 --source-url-template http://<IP_PC1>:8900/books/%d --run-id da-chaos-1node
+```
+
+> **Tip para las otras configuraciones de escalado (Design A):**
+> - **2 hosts baseline**: apaga el worker de `PC3` (`down`), resetea `PC1`/`PC2`, y lanza `benchmark_runner.py` con `--physical-hosts 2 --config-label 2hosts-baseline --scaling-type baseline` y solo `PC1,PC2`.
+> - **2 procesos por host**: levanta un 2º worker en cada PC (usando `.env.master-w2` en `PC1` y copiándolo a `.env.slave-w2` en `PC2`/`PC3` con `PORT=7001`), y añade `,http://<IP_PC1>:7001,...` en `--workers` con `--scaling-type process-scaling`.
+> - **Barrido de tamaño de corpus** (para ver cómo crece la latencia y publicación): usa `--corpus-sweep 25,50,100` en un clúster limpio.
+
+---
+
+### PASO 4 — Cambiar a **Design B** (apagar A y encender B)
+
+#### Apagar Design A:
+- **En `PC2` y `PC3`:**
+  ```powershell
+  docker compose -f deployments/design-a/docker-compose.lab-worker.yml --env-file deployments/design-a/.env.slave down
+  Remove-Item -Recurse -Force data\* -ErrorAction SilentlyContinue
+  ```
+- **En `PC1`:**
+  ```powershell
+  docker compose -f deployments/design-a/docker-compose.lab-worker.yml --env-file deployments/design-a/.env.master down
+  docker compose -f deployments/design-a/docker-compose.lab-infra.yml --env-file deployments/design-a/.env.infra down -v
+  Remove-Item -Recurse -Force data\* -ErrorAction SilentlyContinue
+  ```
+
+#### Arrancar Design B:
+1. **Edita `HAZELCAST_MEMBERS`** en `deployments/design-b/.env.master` (y en los `.env.slave` de `PC2`/`PC3`) poniendo las 3 IPs reales:
+   ```env
+   HAZELCAST_MEMBERS=<IP_PC1>:5701,<IP_PC2>:5701,<IP_PC3>:5701
+   ```
+2. **En `PC1`:**
+   ```powershell
+   docker compose -f deployments/gateway/docker-compose.lab.yml --env-file deployments/gateway/.env.master up -d --build
+   docker compose -f deployments/design-b/docker-compose.lab-worker.yml --env-file deployments/design-b/.env.master up -d
+   ```
+3. **En `PC2` y `PC3`** (crea `deployments/design-b/.env.slave` copiando `.env.master`, cambiando `COMPOSE_PROJECT_NAME`, `WORKER_ID`, `HOST_NAME`, `HOST_IP`, `HAZELCAST_PUBLIC_ADDRESS=<IP_PC2>:5701`):
+   ```powershell
+   docker compose -f deployments/design-b/docker-compose.lab-worker.yml --env-file deployments/design-b/.env.slave up -d
+   ```
+   *(No hace falta `--build` porque ya reutiliza la imagen `stage3-worker:latest`).*
+
+---
+
+### PASO 5 — Ejecutar experimentos de **Design B** (desde `PC1`)
+
+1. **Comprobar particiones y ejecución distribuida de Hazelcast:**
+   ```powershell
+   Invoke-RestMethod http://<IP_PC1>:7000/internal/cluster/partitions | ConvertTo-Json -Depth 4
+   Invoke-RestMethod -Method Post -Uri http://<IP_PC1>:7000/internal/cluster/exec-demo -ContentType "application/json" -Body '{"payload":"stage3-demo"}' | ConvertTo-Json -Depth 4
+   ```
+2. **Repetir Benchmark (`--design design-b --run-id db-3hosts`), Equivalencia y Caos:**
+   ```powershell
+   python scripts/benchmark_runner.py --design design-b --config-label 3hosts-host-scaling --scaling-type host-scaling --physical-hosts 3 --gateway-url http://<IP_PC1>:8080 --workers http://<IP_PC1>:7000,http://<IP_PC2>:7000,http://<IP_PC3>:7000 --corpus-size 100 --freshness-trials 3 --source-url-template http://<IP_PC1>:8900/books/%d --run-id db-3hosts
+
+   python scripts/verify_equivalence.py compare --url http://<IP_PC1>:8080 --label design-b --golden benchmarks/runs/golden_design_a.json
+
+   python scripts/chaos_runner.py --design design-b --scenario 1node-loss --concurrent-losses 1 --fault-type container-kill --affected-hosts "PC2 (pc2-w1)" --gateway-url http://<IP_PC1>:8080 --consul-url http://<IP_PC1>:8500 --surviving-workers http://<IP_PC1>:7000,http://<IP_PC3>:7000 --all-workers http://<IP_PC1>:7000,http://<IP_PC2>:7000,http://<IP_PC3>:7000 --golden benchmarks/runs/golden_design_a.json --active-book-ids 15092,18200 --source-url-template http://<IP_PC1>:8900/books/%d --run-id db-chaos-1node
+   ```
+
+*(Todos los resultados se guardan automáticamente en `benchmarks\runs\` en `PC1`. Si en algún momento queréis reiniciar Design B desde cero, solo tenéis que hacer `docker compose -f deployments/design-b/docker-compose.lab-worker.yml --env-file ... restart` en los 3 PCs).*
