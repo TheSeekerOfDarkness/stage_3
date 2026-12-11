@@ -1,0 +1,250 @@
+{"ts_ms": 1796997740495, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997741000, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997741517, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997742037, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997742562, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997743086, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997743598, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997744109, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997744629, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997745152, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997745665, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997746174, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997746681, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997747191, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997747701, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997748227, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997748736, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997749247, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997749758, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997750267, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997750777, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997751290, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997751796, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997752304, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997752816, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997753323, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997753832, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997754342, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997754852, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997755357, "stage": "baseline", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997755873, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997756397, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997756901, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997757409, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997757934, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997758455, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997758966, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997759479, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997759987, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997760489, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997761001, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997761519, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997762036, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997762550, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997763062, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997763586, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997764099, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997764610, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997765118, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997765628, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997766137, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997766651, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997767162, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997767673, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997768184, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997768699, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997769205, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997769715, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997770222, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997770736, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997771253, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997771784, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997772292, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997772805, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997773325, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997773845, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997774360, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997774888, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997775399, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997775912, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997776427, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997776958, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997777481, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997777994, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997778504, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997779030, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997779534, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997780049, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997780553, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997781082, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997781610, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997782122, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997782635, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997783147, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997783666, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997784182, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997784700, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997785232, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997785752, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997786284, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997786794, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997787302, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997787814, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997788319, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997788845, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997789366, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997789878, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997790385, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997790904, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997791423, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997791938, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997792451, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997792972, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997793479, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997793986, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997794511, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997795042, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997795559, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997796071, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997796590, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997797111, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997797623, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997798138, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997798660, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997799172, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997799685, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997800218, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997800737, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997801253, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997801761, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997802294, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997802817, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997803330, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997803858, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997804365, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997804869, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997805383, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997805894, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997806414, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997806929, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997807458, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997807983, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997808503, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997809016, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997809531, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997810056, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997810558, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997811069, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997811601, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997812132, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997812645, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997813151, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997813655, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997814185, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997814696, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997815228, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997815757, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997816288, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997816800, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997817319, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997817836, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997818346, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997818856, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997819376, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997819894, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997820405, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997820925, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997821447, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997821964, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997822478, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997823005, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997823524, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997824036, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997824545, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997825067, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997825579, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997826088, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997826599, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997827108, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997827614, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997828124, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997828647, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997829157, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997829666, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997830179, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997830701, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997831206, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997831722, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997832225, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997832744, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997833246, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997833758, "stage": "fault", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997834270, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997834798, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997835311, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997835819, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997836329, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997836838, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997837347, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997837870, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997838392, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997838907, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997839419, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997839928, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997840449, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997840960, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997841489, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997842011, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997842516, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997843035, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997843546, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 3}
+{"ts_ms": 1796997844070, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997844580, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997845093, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997845616, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997846125, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997846636, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997847161, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997847669, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997848178, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997848688, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997849195, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997849729, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997850244, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997850769, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997851295, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997851798, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997852312, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997852830, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997853349, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997853863, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997854368, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997854901, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997855422, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997855933, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997856444, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997856965, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997857484, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997857994, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997858521, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997859044, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997859550, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997860060, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997860592, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997861098, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997861613, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997862116, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997862638, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997863147, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997863654, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997864182, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997864693, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997865210, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997865718, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997866247, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997866767, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997867273, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997867788, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997868305, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}
+{"ts_ms": 1796997868832, "stage": "recovery", "passing_service_ids": ["search-pc1-w1", "search-pc2-w1", "search-pc3-w1", "search-pc3-w2"], "total_registered": 4}

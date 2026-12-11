@@ -1,0 +1,4894 @@
+{
+  "label": "design-a",
+  "url": "http://10.22.146.67:8080",
+  "search_path": "/api/v1/search",
+  "captured_at_ms": 1796997012773,
+  "query_count": 24,
+  "error_count": 0,
+  "responses": {
+    "single-love": {
+      "id": "single-love",
+      "category": "single_term",
+      "params": {
+        "q": "love"
+      },
+      "status": 200,
+      "index_version": "6",
+      "served_by": "pc2-w1@pc2",
+      "total_matches": 75,
+      "results": [
+        {
+          "book_id": 11,
+          "title": "Alice's Adventures in Wonderland",
+          "author": "Lewis Carroll",
+          "language": "en",
+          "year": 2008,
+          "path": "minio://datalake/books/11"
+        },
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993,
+          "path": "minio://datalake/books/84"
+        },
+        {
+          "book_id": 1283,
+          "title": "Tom Swift and His Wizard Camera; Or, Thrilling Adventures While Taking Moving Pictures",
+          "author": "Victor Appleton",
+          "language": "en",
+          "year": 1998,
+          "path": "minio://datalake/books/1283"
+        },
+        {
+          "book_id": 1315,
+          "title": "Autobiography and Selected Essays",
+          "author": "Thomas Henry Huxley",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/1315"
+        },
+        {
+          "book_id": 1342,
+          "title": "Pride and Prejudice",
+          "author": "Jane Austen",
+          "language": "en",
+          "year": 1998,
+          "path": "minio://datalake/books/1342"
+        },
+        {
+          "book_id": 2334,
+          "title": "The Works of Rudyard Kipling: One Volume Edition",
+          "author": "Rudyard Kipling",
+          "language": "en",
+          "year": 2000,
+          "path": "minio://datalake/books/2334"
+        },
+        {
+          "book_id": 2701,
+          "title": "Moby Dick; Or, The Whale",
+          "author": "Herman Melville",
+          "language": "en",
+          "year": 2001,
+          "path": "minio://datalake/books/2701"
+        },
+        {
+          "book_id": 3254,
+          "title": "Complete Project Gutenberg John Galsworthy Works",
+          "author": "John Galsworthy",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/3254"
+        },
+        {
+          "book_id": 5257,
+          "title": "The Broad Highway",
+          "author": "Jeffery Farnol",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/5257"
+        },
+        {
+          "book_id": 5910,
+          "title": "The History of Don Quixote, Volume 1, Part 08",
+          "author": "Miguel de Cervantes Saavedra",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/5910"
+        },
+        {
+          "book_id": 6314,
+          "title": "Biographical Essays",
+          "author": "Thomas De Quincey",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/6314"
+        },
+        {
+          "book_id": 6511,
+          "title": "The suppressed Gospels and Epistles of the original New Testament of Jesus the Christ, Volume 5, St. Paul",
+          "author": "William Wake",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/6511"
+        },
+        {
+          "book_id": 6836,
+          "title": "Three Men and a Maid",
+          "author": "P. G. Wodehouse",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/6836"
+        },
+        {
+          "book_id": 8770,
+          "title": "Milton",
+          "author": "Mark Pattison",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/8770"
+        },
+        {
+          "book_id": 14613,
+          "title": "The foundations of Japan",
+          "author": "J. W. Robertson Scott",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/14613"
+        },
+        {
+          "book_id": 14853,
+          "title": "The Stowmarket Mystery; Or, A Legacy of Hate",
+          "author": "Louis Tracy",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/14853"
+        },
+        {
+          "book_id": 15092,
+          "title": "The Aldine, Vol. 5, No. 1., January, 1872",
+          "author": "Various",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/15092"
+        },
+        {
+          "book_id": 18646,
+          "title": "Gypsy's Cousin Joy",
+          "author": "Elizabeth Stuart Phelps",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/18646"
+        },
+        {
+          "book_id": 18787,
+          "title": "Life of St. Francis of Assisi",
+          "author": "Paul Sabatier",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/18787"
+        },
+        {
+          "book_id": 20116,
+          "title": "The Belief in Immortality and the Worship of the Dead, Volume 1 (of 3)",
+          "author": "James George Frazer",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/20116"
+        }
+      ],
+      "normalized_results": [
+        {
+          "book_id": 11,
+          "title": "Alice's Adventures in Wonderland",
+          "author": "Lewis Carroll",
+          "language": "en",
+          "year": 2008
+        },
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993
+        },
+        {
+          "book_id": 1283,
+          "title": "Tom Swift and His Wizard Camera; Or, Thrilling Adventures While Taking Moving Pictures",
+          "author": "Victor Appleton",
+          "language": "en",
+          "year": 1998
+        },
+        {
+          "book_id": 1315,
+          "title": "Autobiography and Selected Essays",
+          "author": "Thomas Henry Huxley",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 1342,
+          "title": "Pride and Prejudice",
+          "author": "Jane Austen",
+          "language": "en",
+          "year": 1998
+        },
+        {
+          "book_id": 2334,
+          "title": "The Works of Rudyard Kipling: One Volume Edition",
+          "author": "Rudyard Kipling",
+          "language": "en",
+          "year": 2000
+        },
+        {
+          "book_id": 2701,
+          "title": "Moby Dick; Or, The Whale",
+          "author": "Herman Melville",
+          "language": "en",
+          "year": 2001
+        },
+        {
+          "book_id": 3254,
+          "title": "Complete Project Gutenberg John Galsworthy Works",
+          "author": "John Galsworthy",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 5257,
+          "title": "The Broad Highway",
+          "author": "Jeffery Farnol",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 5910,
+          "title": "The History of Don Quixote, Volume 1, Part 08",
+          "author": "Miguel de Cervantes Saavedra",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 6314,
+          "title": "Biographical Essays",
+          "author": "Thomas De Quincey",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 6511,
+          "title": "The suppressed Gospels and Epistles of the original New Testament of Jesus the Christ, Volume 5, St. Paul",
+          "author": "William Wake",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 6836,
+          "title": "Three Men and a Maid",
+          "author": "P. G. Wodehouse",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 8770,
+          "title": "Milton",
+          "author": "Mark Pattison",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 14613,
+          "title": "The foundations of Japan",
+          "author": "J. W. Robertson Scott",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 14853,
+          "title": "The Stowmarket Mystery; Or, A Legacy of Hate",
+          "author": "Louis Tracy",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 15092,
+          "title": "The Aldine, Vol. 5, No. 1., January, 1872",
+          "author": "Various",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 18646,
+          "title": "Gypsy's Cousin Joy",
+          "author": "Elizabeth Stuart Phelps",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 18787,
+          "title": "Life of St. Francis of Assisi",
+          "author": "Paul Sabatier",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 20116,
+          "title": "The Belief in Immortality and the Worship of the Dead, Volume 1 (of 3)",
+          "author": "James George Frazer",
+          "language": "en",
+          "year": 2006
+        }
+      ]
+    },
+    "single-war": {
+      "id": "single-war",
+      "category": "single_term",
+      "params": {
+        "q": "war"
+      },
+      "status": 200,
+      "index_version": "6",
+      "served_by": "pc1-w1@pc1",
+      "total_matches": 67,
+      "results": [
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993,
+          "path": "minio://datalake/books/84"
+        },
+        {
+          "book_id": 727,
+          "title": "The Star-Spangled Banner",
+          "author": "John A. Carpenter",
+          "language": "en",
+          "year": 1996,
+          "path": "minio://datalake/books/727"
+        },
+        {
+          "book_id": 1283,
+          "title": "Tom Swift and His Wizard Camera; Or, Thrilling Adventures While Taking Moving Pictures",
+          "author": "Victor Appleton",
+          "language": "en",
+          "year": 1998,
+          "path": "minio://datalake/books/1283"
+        },
+        {
+          "book_id": 1315,
+          "title": "Autobiography and Selected Essays",
+          "author": "Thomas Henry Huxley",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/1315"
+        },
+        {
+          "book_id": 1342,
+          "title": "Pride and Prejudice",
+          "author": "Jane Austen",
+          "language": "en",
+          "year": 1998,
+          "path": "minio://datalake/books/1342"
+        },
+        {
+          "book_id": 2334,
+          "title": "The Works of Rudyard Kipling: One Volume Edition",
+          "author": "Rudyard Kipling",
+          "language": "en",
+          "year": 2000,
+          "path": "minio://datalake/books/2334"
+        },
+        {
+          "book_id": 2701,
+          "title": "Moby Dick; Or, The Whale",
+          "author": "Herman Melville",
+          "language": "en",
+          "year": 2001,
+          "path": "minio://datalake/books/2701"
+        },
+        {
+          "book_id": 3254,
+          "title": "Complete Project Gutenberg John Galsworthy Works",
+          "author": "John Galsworthy",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/3254"
+        },
+        {
+          "book_id": 5257,
+          "title": "The Broad Highway",
+          "author": "Jeffery Farnol",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/5257"
+        },
+        {
+          "book_id": 5910,
+          "title": "The History of Don Quixote, Volume 1, Part 08",
+          "author": "Miguel de Cervantes Saavedra",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/5910"
+        },
+        {
+          "book_id": 6314,
+          "title": "Biographical Essays",
+          "author": "Thomas De Quincey",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/6314"
+        },
+        {
+          "book_id": 6836,
+          "title": "Three Men and a Maid",
+          "author": "P. G. Wodehouse",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/6836"
+        },
+        {
+          "book_id": 8770,
+          "title": "Milton",
+          "author": "Mark Pattison",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/8770"
+        },
+        {
+          "book_id": 14613,
+          "title": "The foundations of Japan",
+          "author": "J. W. Robertson Scott",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/14613"
+        },
+        {
+          "book_id": 14853,
+          "title": "The Stowmarket Mystery; Or, A Legacy of Hate",
+          "author": "Louis Tracy",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/14853"
+        },
+        {
+          "book_id": 15092,
+          "title": "The Aldine, Vol. 5, No. 1., January, 1872",
+          "author": "Various",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/15092"
+        },
+        {
+          "book_id": 18622,
+          "title": "Captain Sam: The Boy Scouts of 1814",
+          "author": "George Cary Eggleston",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/18622"
+        },
+        {
+          "book_id": 18646,
+          "title": "Gypsy's Cousin Joy",
+          "author": "Elizabeth Stuart Phelps",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/18646"
+        },
+        {
+          "book_id": 18787,
+          "title": "Life of St. Francis of Assisi",
+          "author": "Paul Sabatier",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/18787"
+        },
+        {
+          "book_id": 20116,
+          "title": "The Belief in Immortality and the Worship of the Dead, Volume 1 (of 3)",
+          "author": "James George Frazer",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/20116"
+        }
+      ],
+      "normalized_results": [
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993
+        },
+        {
+          "book_id": 727,
+          "title": "The Star-Spangled Banner",
+          "author": "John A. Carpenter",
+          "language": "en",
+          "year": 1996
+        },
+        {
+          "book_id": 1283,
+          "title": "Tom Swift and His Wizard Camera; Or, Thrilling Adventures While Taking Moving Pictures",
+          "author": "Victor Appleton",
+          "language": "en",
+          "year": 1998
+        },
+        {
+          "book_id": 1315,
+          "title": "Autobiography and Selected Essays",
+          "author": "Thomas Henry Huxley",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 1342,
+          "title": "Pride and Prejudice",
+          "author": "Jane Austen",
+          "language": "en",
+          "year": 1998
+        },
+        {
+          "book_id": 2334,
+          "title": "The Works of Rudyard Kipling: One Volume Edition",
+          "author": "Rudyard Kipling",
+          "language": "en",
+          "year": 2000
+        },
+        {
+          "book_id": 2701,
+          "title": "Moby Dick; Or, The Whale",
+          "author": "Herman Melville",
+          "language": "en",
+          "year": 2001
+        },
+        {
+          "book_id": 3254,
+          "title": "Complete Project Gutenberg John Galsworthy Works",
+          "author": "John Galsworthy",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 5257,
+          "title": "The Broad Highway",
+          "author": "Jeffery Farnol",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 5910,
+          "title": "The History of Don Quixote, Volume 1, Part 08",
+          "author": "Miguel de Cervantes Saavedra",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 6314,
+          "title": "Biographical Essays",
+          "author": "Thomas De Quincey",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 6836,
+          "title": "Three Men and a Maid",
+          "author": "P. G. Wodehouse",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 8770,
+          "title": "Milton",
+          "author": "Mark Pattison",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 14613,
+          "title": "The foundations of Japan",
+          "author": "J. W. Robertson Scott",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 14853,
+          "title": "The Stowmarket Mystery; Or, A Legacy of Hate",
+          "author": "Louis Tracy",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 15092,
+          "title": "The Aldine, Vol. 5, No. 1., January, 1872",
+          "author": "Various",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 18622,
+          "title": "Captain Sam: The Boy Scouts of 1814",
+          "author": "George Cary Eggleston",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 18646,
+          "title": "Gypsy's Cousin Joy",
+          "author": "Elizabeth Stuart Phelps",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 18787,
+          "title": "Life of St. Francis of Assisi",
+          "author": "Paul Sabatier",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 20116,
+          "title": "The Belief in Immortality and the Worship of the Dead, Volume 1 (of 3)",
+          "author": "James George Frazer",
+          "language": "en",
+          "year": 2006
+        }
+      ]
+    },
+    "single-king": {
+      "id": "single-king",
+      "category": "single_term",
+      "params": {
+        "q": "king"
+      },
+      "status": 200,
+      "index_version": "6",
+      "served_by": "pc2-w1@pc2",
+      "total_matches": 65,
+      "results": [
+        {
+          "book_id": 11,
+          "title": "Alice's Adventures in Wonderland",
+          "author": "Lewis Carroll",
+          "language": "en",
+          "year": 2008,
+          "path": "minio://datalake/books/11"
+        },
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993,
+          "path": "minio://datalake/books/84"
+        },
+        {
+          "book_id": 1315,
+          "title": "Autobiography and Selected Essays",
+          "author": "Thomas Henry Huxley",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/1315"
+        },
+        {
+          "book_id": 1342,
+          "title": "Pride and Prejudice",
+          "author": "Jane Austen",
+          "language": "en",
+          "year": 1998,
+          "path": "minio://datalake/books/1342"
+        },
+        {
+          "book_id": 2334,
+          "title": "The Works of Rudyard Kipling: One Volume Edition",
+          "author": "Rudyard Kipling",
+          "language": "en",
+          "year": 2000,
+          "path": "minio://datalake/books/2334"
+        },
+        {
+          "book_id": 2701,
+          "title": "Moby Dick; Or, The Whale",
+          "author": "Herman Melville",
+          "language": "en",
+          "year": 2001,
+          "path": "minio://datalake/books/2701"
+        },
+        {
+          "book_id": 3254,
+          "title": "Complete Project Gutenberg John Galsworthy Works",
+          "author": "John Galsworthy",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/3254"
+        },
+        {
+          "book_id": 5257,
+          "title": "The Broad Highway",
+          "author": "Jeffery Farnol",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/5257"
+        },
+        {
+          "book_id": 5910,
+          "title": "The History of Don Quixote, Volume 1, Part 08",
+          "author": "Miguel de Cervantes Saavedra",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/5910"
+        },
+        {
+          "book_id": 6314,
+          "title": "Biographical Essays",
+          "author": "Thomas De Quincey",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/6314"
+        },
+        {
+          "book_id": 6511,
+          "title": "The suppressed Gospels and Epistles of the original New Testament of Jesus the Christ, Volume 5, St. Paul",
+          "author": "William Wake",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/6511"
+        },
+        {
+          "book_id": 6836,
+          "title": "Three Men and a Maid",
+          "author": "P. G. Wodehouse",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/6836"
+        },
+        {
+          "book_id": 8770,
+          "title": "Milton",
+          "author": "Mark Pattison",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/8770"
+        },
+        {
+          "book_id": 14613,
+          "title": "The foundations of Japan",
+          "author": "J. W. Robertson Scott",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/14613"
+        },
+        {
+          "book_id": 14853,
+          "title": "The Stowmarket Mystery; Or, A Legacy of Hate",
+          "author": "Louis Tracy",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/14853"
+        },
+        {
+          "book_id": 15092,
+          "title": "The Aldine, Vol. 5, No. 1., January, 1872",
+          "author": "Various",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/15092"
+        },
+        {
+          "book_id": 18622,
+          "title": "Captain Sam: The Boy Scouts of 1814",
+          "author": "George Cary Eggleston",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/18622"
+        },
+        {
+          "book_id": 18646,
+          "title": "Gypsy's Cousin Joy",
+          "author": "Elizabeth Stuart Phelps",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/18646"
+        },
+        {
+          "book_id": 18787,
+          "title": "Life of St. Francis of Assisi",
+          "author": "Paul Sabatier",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/18787"
+        },
+        {
+          "book_id": 20116,
+          "title": "The Belief in Immortality and the Worship of the Dead, Volume 1 (of 3)",
+          "author": "James George Frazer",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/20116"
+        }
+      ],
+      "normalized_results": [
+        {
+          "book_id": 11,
+          "title": "Alice's Adventures in Wonderland",
+          "author": "Lewis Carroll",
+          "language": "en",
+          "year": 2008
+        },
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993
+        },
+        {
+          "book_id": 1315,
+          "title": "Autobiography and Selected Essays",
+          "author": "Thomas Henry Huxley",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 1342,
+          "title": "Pride and Prejudice",
+          "author": "Jane Austen",
+          "language": "en",
+          "year": 1998
+        },
+        {
+          "book_id": 2334,
+          "title": "The Works of Rudyard Kipling: One Volume Edition",
+          "author": "Rudyard Kipling",
+          "language": "en",
+          "year": 2000
+        },
+        {
+          "book_id": 2701,
+          "title": "Moby Dick; Or, The Whale",
+          "author": "Herman Melville",
+          "language": "en",
+          "year": 2001
+        },
+        {
+          "book_id": 3254,
+          "title": "Complete Project Gutenberg John Galsworthy Works",
+          "author": "John Galsworthy",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 5257,
+          "title": "The Broad Highway",
+          "author": "Jeffery Farnol",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 5910,
+          "title": "The History of Don Quixote, Volume 1, Part 08",
+          "author": "Miguel de Cervantes Saavedra",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 6314,
+          "title": "Biographical Essays",
+          "author": "Thomas De Quincey",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 6511,
+          "title": "The suppressed Gospels and Epistles of the original New Testament of Jesus the Christ, Volume 5, St. Paul",
+          "author": "William Wake",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 6836,
+          "title": "Three Men and a Maid",
+          "author": "P. G. Wodehouse",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 8770,
+          "title": "Milton",
+          "author": "Mark Pattison",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 14613,
+          "title": "The foundations of Japan",
+          "author": "J. W. Robertson Scott",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 14853,
+          "title": "The Stowmarket Mystery; Or, A Legacy of Hate",
+          "author": "Louis Tracy",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 15092,
+          "title": "The Aldine, Vol. 5, No. 1., January, 1872",
+          "author": "Various",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 18622,
+          "title": "Captain Sam: The Boy Scouts of 1814",
+          "author": "George Cary Eggleston",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 18646,
+          "title": "Gypsy's Cousin Joy",
+          "author": "Elizabeth Stuart Phelps",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 18787,
+          "title": "Life of St. Francis of Assisi",
+          "author": "Paul Sabatier",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 20116,
+          "title": "The Belief in Immortality and the Worship of the Dead, Volume 1 (of 3)",
+          "author": "James George Frazer",
+          "language": "en",
+          "year": 2006
+        }
+      ]
+    },
+    "single-sea": {
+      "id": "single-sea",
+      "category": "single_term",
+      "params": {
+        "q": "sea"
+      },
+      "status": 200,
+      "index_version": "6",
+      "served_by": "pc1-w1@pc1",
+      "total_matches": 70,
+      "results": [
+        {
+          "book_id": 11,
+          "title": "Alice's Adventures in Wonderland",
+          "author": "Lewis Carroll",
+          "language": "en",
+          "year": 2008,
+          "path": "minio://datalake/books/11"
+        },
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993,
+          "path": "minio://datalake/books/84"
+        },
+        {
+          "book_id": 727,
+          "title": "The Star-Spangled Banner",
+          "author": "John A. Carpenter",
+          "language": "en",
+          "year": 1996,
+          "path": "minio://datalake/books/727"
+        },
+        {
+          "book_id": 1283,
+          "title": "Tom Swift and His Wizard Camera; Or, Thrilling Adventures While Taking Moving Pictures",
+          "author": "Victor Appleton",
+          "language": "en",
+          "year": 1998,
+          "path": "minio://datalake/books/1283"
+        },
+        {
+          "book_id": 1315,
+          "title": "Autobiography and Selected Essays",
+          "author": "Thomas Henry Huxley",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/1315"
+        },
+        {
+          "book_id": 1342,
+          "title": "Pride and Prejudice",
+          "author": "Jane Austen",
+          "language": "en",
+          "year": 1998,
+          "path": "minio://datalake/books/1342"
+        },
+        {
+          "book_id": 2334,
+          "title": "The Works of Rudyard Kipling: One Volume Edition",
+          "author": "Rudyard Kipling",
+          "language": "en",
+          "year": 2000,
+          "path": "minio://datalake/books/2334"
+        },
+        {
+          "book_id": 2701,
+          "title": "Moby Dick; Or, The Whale",
+          "author": "Herman Melville",
+          "language": "en",
+          "year": 2001,
+          "path": "minio://datalake/books/2701"
+        },
+        {
+          "book_id": 3254,
+          "title": "Complete Project Gutenberg John Galsworthy Works",
+          "author": "John Galsworthy",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/3254"
+        },
+        {
+          "book_id": 5257,
+          "title": "The Broad Highway",
+          "author": "Jeffery Farnol",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/5257"
+        },
+        {
+          "book_id": 5910,
+          "title": "The History of Don Quixote, Volume 1, Part 08",
+          "author": "Miguel de Cervantes Saavedra",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/5910"
+        },
+        {
+          "book_id": 6314,
+          "title": "Biographical Essays",
+          "author": "Thomas De Quincey",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/6314"
+        },
+        {
+          "book_id": 6511,
+          "title": "The suppressed Gospels and Epistles of the original New Testament of Jesus the Christ, Volume 5, St. Paul",
+          "author": "William Wake",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/6511"
+        },
+        {
+          "book_id": 6836,
+          "title": "Three Men and a Maid",
+          "author": "P. G. Wodehouse",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/6836"
+        },
+        {
+          "book_id": 8770,
+          "title": "Milton",
+          "author": "Mark Pattison",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/8770"
+        },
+        {
+          "book_id": 12130,
+          "title": "An Adulteration Act",
+          "author": "W. W. Jacobs",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/12130"
+        },
+        {
+          "book_id": 14613,
+          "title": "The foundations of Japan",
+          "author": "J. W. Robertson Scott",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/14613"
+        },
+        {
+          "book_id": 14853,
+          "title": "The Stowmarket Mystery; Or, A Legacy of Hate",
+          "author": "Louis Tracy",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/14853"
+        },
+        {
+          "book_id": 15092,
+          "title": "The Aldine, Vol. 5, No. 1., January, 1872",
+          "author": "Various",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/15092"
+        },
+        {
+          "book_id": 18622,
+          "title": "Captain Sam: The Boy Scouts of 1814",
+          "author": "George Cary Eggleston",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/18622"
+        }
+      ],
+      "normalized_results": [
+        {
+          "book_id": 11,
+          "title": "Alice's Adventures in Wonderland",
+          "author": "Lewis Carroll",
+          "language": "en",
+          "year": 2008
+        },
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993
+        },
+        {
+          "book_id": 727,
+          "title": "The Star-Spangled Banner",
+          "author": "John A. Carpenter",
+          "language": "en",
+          "year": 1996
+        },
+        {
+          "book_id": 1283,
+          "title": "Tom Swift and His Wizard Camera; Or, Thrilling Adventures While Taking Moving Pictures",
+          "author": "Victor Appleton",
+          "language": "en",
+          "year": 1998
+        },
+        {
+          "book_id": 1315,
+          "title": "Autobiography and Selected Essays",
+          "author": "Thomas Henry Huxley",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 1342,
+          "title": "Pride and Prejudice",
+          "author": "Jane Austen",
+          "language": "en",
+          "year": 1998
+        },
+        {
+          "book_id": 2334,
+          "title": "The Works of Rudyard Kipling: One Volume Edition",
+          "author": "Rudyard Kipling",
+          "language": "en",
+          "year": 2000
+        },
+        {
+          "book_id": 2701,
+          "title": "Moby Dick; Or, The Whale",
+          "author": "Herman Melville",
+          "language": "en",
+          "year": 2001
+        },
+        {
+          "book_id": 3254,
+          "title": "Complete Project Gutenberg John Galsworthy Works",
+          "author": "John Galsworthy",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 5257,
+          "title": "The Broad Highway",
+          "author": "Jeffery Farnol",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 5910,
+          "title": "The History of Don Quixote, Volume 1, Part 08",
+          "author": "Miguel de Cervantes Saavedra",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 6314,
+          "title": "Biographical Essays",
+          "author": "Thomas De Quincey",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 6511,
+          "title": "The suppressed Gospels and Epistles of the original New Testament of Jesus the Christ, Volume 5, St. Paul",
+          "author": "William Wake",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 6836,
+          "title": "Three Men and a Maid",
+          "author": "P. G. Wodehouse",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 8770,
+          "title": "Milton",
+          "author": "Mark Pattison",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 12130,
+          "title": "An Adulteration Act",
+          "author": "W. W. Jacobs",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 14613,
+          "title": "The foundations of Japan",
+          "author": "J. W. Robertson Scott",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 14853,
+          "title": "The Stowmarket Mystery; Or, A Legacy of Hate",
+          "author": "Louis Tracy",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 15092,
+          "title": "The Aldine, Vol. 5, No. 1., January, 1872",
+          "author": "Various",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 18622,
+          "title": "Captain Sam: The Boy Scouts of 1814",
+          "author": "George Cary Eggleston",
+          "language": "en",
+          "year": 2006
+        }
+      ]
+    },
+    "single-night": {
+      "id": "single-night",
+      "category": "single_term",
+      "params": {
+        "q": "night"
+      },
+      "status": 200,
+      "index_version": "6",
+      "served_by": "pc2-w1@pc2",
+      "total_matches": 83,
+      "results": [
+        {
+          "book_id": 11,
+          "title": "Alice's Adventures in Wonderland",
+          "author": "Lewis Carroll",
+          "language": "en",
+          "year": 2008,
+          "path": "minio://datalake/books/11"
+        },
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993,
+          "path": "minio://datalake/books/84"
+        },
+        {
+          "book_id": 727,
+          "title": "The Star-Spangled Banner",
+          "author": "John A. Carpenter",
+          "language": "en",
+          "year": 1996,
+          "path": "minio://datalake/books/727"
+        },
+        {
+          "book_id": 1283,
+          "title": "Tom Swift and His Wizard Camera; Or, Thrilling Adventures While Taking Moving Pictures",
+          "author": "Victor Appleton",
+          "language": "en",
+          "year": 1998,
+          "path": "minio://datalake/books/1283"
+        },
+        {
+          "book_id": 1315,
+          "title": "Autobiography and Selected Essays",
+          "author": "Thomas Henry Huxley",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/1315"
+        },
+        {
+          "book_id": 1342,
+          "title": "Pride and Prejudice",
+          "author": "Jane Austen",
+          "language": "en",
+          "year": 1998,
+          "path": "minio://datalake/books/1342"
+        },
+        {
+          "book_id": 2334,
+          "title": "The Works of Rudyard Kipling: One Volume Edition",
+          "author": "Rudyard Kipling",
+          "language": "en",
+          "year": 2000,
+          "path": "minio://datalake/books/2334"
+        },
+        {
+          "book_id": 2701,
+          "title": "Moby Dick; Or, The Whale",
+          "author": "Herman Melville",
+          "language": "en",
+          "year": 2001,
+          "path": "minio://datalake/books/2701"
+        },
+        {
+          "book_id": 3254,
+          "title": "Complete Project Gutenberg John Galsworthy Works",
+          "author": "John Galsworthy",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/3254"
+        },
+        {
+          "book_id": 5257,
+          "title": "The Broad Highway",
+          "author": "Jeffery Farnol",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/5257"
+        },
+        {
+          "book_id": 5910,
+          "title": "The History of Don Quixote, Volume 1, Part 08",
+          "author": "Miguel de Cervantes Saavedra",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/5910"
+        },
+        {
+          "book_id": 6314,
+          "title": "Biographical Essays",
+          "author": "Thomas De Quincey",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/6314"
+        },
+        {
+          "book_id": 6511,
+          "title": "The suppressed Gospels and Epistles of the original New Testament of Jesus the Christ, Volume 5, St. Paul",
+          "author": "William Wake",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/6511"
+        },
+        {
+          "book_id": 6836,
+          "title": "Three Men and a Maid",
+          "author": "P. G. Wodehouse",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/6836"
+        },
+        {
+          "book_id": 8770,
+          "title": "Milton",
+          "author": "Mark Pattison",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/8770"
+        },
+        {
+          "book_id": 10685,
+          "title": "Curiosit\u00e9s Infernales",
+          "author": "P. L. Jacob",
+          "language": "fr",
+          "year": 2004,
+          "path": "minio://datalake/books/10685"
+        },
+        {
+          "book_id": 12130,
+          "title": "An Adulteration Act",
+          "author": "W. W. Jacobs",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/12130"
+        },
+        {
+          "book_id": 14613,
+          "title": "The foundations of Japan",
+          "author": "J. W. Robertson Scott",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/14613"
+        },
+        {
+          "book_id": 14853,
+          "title": "The Stowmarket Mystery; Or, A Legacy of Hate",
+          "author": "Louis Tracy",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/14853"
+        },
+        {
+          "book_id": 15092,
+          "title": "The Aldine, Vol. 5, No. 1., January, 1872",
+          "author": "Various",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/15092"
+        }
+      ],
+      "normalized_results": [
+        {
+          "book_id": 11,
+          "title": "Alice's Adventures in Wonderland",
+          "author": "Lewis Carroll",
+          "language": "en",
+          "year": 2008
+        },
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993
+        },
+        {
+          "book_id": 727,
+          "title": "The Star-Spangled Banner",
+          "author": "John A. Carpenter",
+          "language": "en",
+          "year": 1996
+        },
+        {
+          "book_id": 1283,
+          "title": "Tom Swift and His Wizard Camera; Or, Thrilling Adventures While Taking Moving Pictures",
+          "author": "Victor Appleton",
+          "language": "en",
+          "year": 1998
+        },
+        {
+          "book_id": 1315,
+          "title": "Autobiography and Selected Essays",
+          "author": "Thomas Henry Huxley",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 1342,
+          "title": "Pride and Prejudice",
+          "author": "Jane Austen",
+          "language": "en",
+          "year": 1998
+        },
+        {
+          "book_id": 2334,
+          "title": "The Works of Rudyard Kipling: One Volume Edition",
+          "author": "Rudyard Kipling",
+          "language": "en",
+          "year": 2000
+        },
+        {
+          "book_id": 2701,
+          "title": "Moby Dick; Or, The Whale",
+          "author": "Herman Melville",
+          "language": "en",
+          "year": 2001
+        },
+        {
+          "book_id": 3254,
+          "title": "Complete Project Gutenberg John Galsworthy Works",
+          "author": "John Galsworthy",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 5257,
+          "title": "The Broad Highway",
+          "author": "Jeffery Farnol",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 5910,
+          "title": "The History of Don Quixote, Volume 1, Part 08",
+          "author": "Miguel de Cervantes Saavedra",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 6314,
+          "title": "Biographical Essays",
+          "author": "Thomas De Quincey",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 6511,
+          "title": "The suppressed Gospels and Epistles of the original New Testament of Jesus the Christ, Volume 5, St. Paul",
+          "author": "William Wake",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 6836,
+          "title": "Three Men and a Maid",
+          "author": "P. G. Wodehouse",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 8770,
+          "title": "Milton",
+          "author": "Mark Pattison",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 10685,
+          "title": "Curiosit\u00e9s Infernales",
+          "author": "P. L. Jacob",
+          "language": "fr",
+          "year": 2004
+        },
+        {
+          "book_id": 12130,
+          "title": "An Adulteration Act",
+          "author": "W. W. Jacobs",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 14613,
+          "title": "The foundations of Japan",
+          "author": "J. W. Robertson Scott",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 14853,
+          "title": "The Stowmarket Mystery; Or, A Legacy of Hate",
+          "author": "Louis Tracy",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 15092,
+          "title": "The Aldine, Vol. 5, No. 1., January, 1872",
+          "author": "Various",
+          "language": "en",
+          "year": 2005
+        }
+      ]
+    },
+    "single-alice": {
+      "id": "single-alice",
+      "category": "single_term",
+      "params": {
+        "q": "alice"
+      },
+      "status": 200,
+      "index_version": "6",
+      "served_by": "pc1-w1@pc1",
+      "total_matches": 12,
+      "results": [
+        {
+          "book_id": 11,
+          "title": "Alice's Adventures in Wonderland",
+          "author": "Lewis Carroll",
+          "language": "en",
+          "year": 2008,
+          "path": "minio://datalake/books/11"
+        },
+        {
+          "book_id": 1283,
+          "title": "Tom Swift and His Wizard Camera; Or, Thrilling Adventures While Taking Moving Pictures",
+          "author": "Victor Appleton",
+          "language": "en",
+          "year": 1998,
+          "path": "minio://datalake/books/1283"
+        },
+        {
+          "book_id": 2334,
+          "title": "The Works of Rudyard Kipling: One Volume Edition",
+          "author": "Rudyard Kipling",
+          "language": "en",
+          "year": 2000,
+          "path": "minio://datalake/books/2334"
+        },
+        {
+          "book_id": 3254,
+          "title": "Complete Project Gutenberg John Galsworthy Works",
+          "author": "John Galsworthy",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/3254"
+        },
+        {
+          "book_id": 20116,
+          "title": "The Belief in Immortality and the Worship of the Dead, Volume 1 (of 3)",
+          "author": "James George Frazer",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/20116"
+        },
+        {
+          "book_id": 21110,
+          "title": "A College Girl",
+          "author": "Mrs. George de Horne Vaizey",
+          "language": "en",
+          "year": 2007,
+          "path": "minio://datalake/books/21110"
+        },
+        {
+          "book_id": 25065,
+          "title": "Blackwood's Edinburgh Magazine, Volume 54, No. 334, August 1843",
+          "author": "Various",
+          "language": "en",
+          "year": 2008,
+          "path": "minio://datalake/books/25065"
+        },
+        {
+          "book_id": 28999,
+          "title": "Daisy's Aunt",
+          "author": "E. F. Benson",
+          "language": "en",
+          "year": 2009,
+          "path": "minio://datalake/books/28999"
+        },
+        {
+          "book_id": 32093,
+          "title": "Loyal to the School",
+          "author": "Angela Brazil",
+          "language": "en",
+          "year": 2010,
+          "path": "minio://datalake/books/32093"
+        },
+        {
+          "book_id": 38850,
+          "title": "The Rogues and Vagabonds of Shakespeare's Youth",
+          "author": "active 1559-1577 John Awdelay",
+          "language": "en",
+          "year": 2012,
+          "path": "minio://datalake/books/38850"
+        },
+        {
+          "book_id": 61496,
+          "title": "Stanley's Story; Or, Through the Wilds of Africa",
+          "author": "Col. A. G. Feather",
+          "language": "en",
+          "year": 2020,
+          "path": "minio://datalake/books/61496"
+        },
+        {
+          "book_id": 65944,
+          "title": "Bread",
+          "author": "Charles G. Norris",
+          "language": "en",
+          "year": 2021,
+          "path": "minio://datalake/books/65944"
+        }
+      ],
+      "normalized_results": [
+        {
+          "book_id": 11,
+          "title": "Alice's Adventures in Wonderland",
+          "author": "Lewis Carroll",
+          "language": "en",
+          "year": 2008
+        },
+        {
+          "book_id": 1283,
+          "title": "Tom Swift and His Wizard Camera; Or, Thrilling Adventures While Taking Moving Pictures",
+          "author": "Victor Appleton",
+          "language": "en",
+          "year": 1998
+        },
+        {
+          "book_id": 2334,
+          "title": "The Works of Rudyard Kipling: One Volume Edition",
+          "author": "Rudyard Kipling",
+          "language": "en",
+          "year": 2000
+        },
+        {
+          "book_id": 3254,
+          "title": "Complete Project Gutenberg John Galsworthy Works",
+          "author": "John Galsworthy",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 20116,
+          "title": "The Belief in Immortality and the Worship of the Dead, Volume 1 (of 3)",
+          "author": "James George Frazer",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 21110,
+          "title": "A College Girl",
+          "author": "Mrs. George de Horne Vaizey",
+          "language": "en",
+          "year": 2007
+        },
+        {
+          "book_id": 25065,
+          "title": "Blackwood's Edinburgh Magazine, Volume 54, No. 334, August 1843",
+          "author": "Various",
+          "language": "en",
+          "year": 2008
+        },
+        {
+          "book_id": 28999,
+          "title": "Daisy's Aunt",
+          "author": "E. F. Benson",
+          "language": "en",
+          "year": 2009
+        },
+        {
+          "book_id": 32093,
+          "title": "Loyal to the School",
+          "author": "Angela Brazil",
+          "language": "en",
+          "year": 2010
+        },
+        {
+          "book_id": 38850,
+          "title": "The Rogues and Vagabonds of Shakespeare's Youth",
+          "author": "active 1559-1577 John Awdelay",
+          "language": "en",
+          "year": 2012
+        },
+        {
+          "book_id": 61496,
+          "title": "Stanley's Story; Or, Through the Wilds of Africa",
+          "author": "Col. A. G. Feather",
+          "language": "en",
+          "year": 2020
+        },
+        {
+          "book_id": 65944,
+          "title": "Bread",
+          "author": "Charles G. Norris",
+          "language": "en",
+          "year": 2021
+        }
+      ]
+    },
+    "single-whale": {
+      "id": "single-whale",
+      "category": "single_term",
+      "params": {
+        "q": "whale"
+      },
+      "status": 200,
+      "index_version": "6",
+      "served_by": "pc2-w1@pc2",
+      "total_matches": 15,
+      "results": [
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993,
+          "path": "minio://datalake/books/84"
+        },
+        {
+          "book_id": 1315,
+          "title": "Autobiography and Selected Essays",
+          "author": "Thomas Henry Huxley",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/1315"
+        },
+        {
+          "book_id": 2334,
+          "title": "The Works of Rudyard Kipling: One Volume Edition",
+          "author": "Rudyard Kipling",
+          "language": "en",
+          "year": 2000,
+          "path": "minio://datalake/books/2334"
+        },
+        {
+          "book_id": 2701,
+          "title": "Moby Dick; Or, The Whale",
+          "author": "Herman Melville",
+          "language": "en",
+          "year": 2001,
+          "path": "minio://datalake/books/2701"
+        },
+        {
+          "book_id": 6836,
+          "title": "Three Men and a Maid",
+          "author": "P. G. Wodehouse",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/6836"
+        },
+        {
+          "book_id": 20116,
+          "title": "The Belief in Immortality and the Worship of the Dead, Volume 1 (of 3)",
+          "author": "James George Frazer",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/20116"
+        },
+        {
+          "book_id": 28657,
+          "title": "A Winter Amid the Ice, and Other Thrilling Stories",
+          "author": "Jules Verne",
+          "language": "en",
+          "year": 2009,
+          "path": "minio://datalake/books/28657"
+        },
+        {
+          "book_id": 33994,
+          "title": "Old Farm Fairies: A Summer Campaign In Brownieland Against King Cobweaver's Pixies",
+          "author": "Henry C. McCook",
+          "language": "en",
+          "year": 2010,
+          "path": "minio://datalake/books/33994"
+        },
+        {
+          "book_id": 40941,
+          "title": "The Wreck of the Red Bird: A Story of the Carolina Coast",
+          "author": "George Cary Eggleston",
+          "language": "en",
+          "year": 2012,
+          "path": "minio://datalake/books/40941"
+        },
+        {
+          "book_id": 44449,
+          "title": "Ruins of Ancient Cities (Vol. 2 of 2)",
+          "author": "Charles Bucke",
+          "language": "en",
+          "year": 2013,
+          "path": "minio://datalake/books/44449"
+        },
+        {
+          "book_id": 54718,
+          "title": "India Impressions, With some notes of Ceylon during a winter tour, 1906-7.",
+          "author": "Walter Crane",
+          "language": "en",
+          "year": 2017,
+          "path": "minio://datalake/books/54718"
+        },
+        {
+          "book_id": 61496,
+          "title": "Stanley's Story; Or, Through the Wilds of Africa",
+          "author": "Col. A. G. Feather",
+          "language": "en",
+          "year": 2020,
+          "path": "minio://datalake/books/61496"
+        },
+        {
+          "book_id": 62149,
+          "title": "A Body of Divinity, Vol. 2 (of 4)",
+          "author": "Thomas Ridgley",
+          "language": "en",
+          "year": 2020,
+          "path": "minio://datalake/books/62149"
+        },
+        {
+          "book_id": 62422,
+          "title": "Captain Billy's Whiz Bang, Vol. 3, No. 30, February, 1922",
+          "author": "Various",
+          "language": "en",
+          "year": 2020,
+          "path": "minio://datalake/books/62422"
+        },
+        {
+          "book_id": 65944,
+          "title": "Bread",
+          "author": "Charles G. Norris",
+          "language": "en",
+          "year": 2021,
+          "path": "minio://datalake/books/65944"
+        }
+      ],
+      "normalized_results": [
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993
+        },
+        {
+          "book_id": 1315,
+          "title": "Autobiography and Selected Essays",
+          "author": "Thomas Henry Huxley",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 2334,
+          "title": "The Works of Rudyard Kipling: One Volume Edition",
+          "author": "Rudyard Kipling",
+          "language": "en",
+          "year": 2000
+        },
+        {
+          "book_id": 2701,
+          "title": "Moby Dick; Or, The Whale",
+          "author": "Herman Melville",
+          "language": "en",
+          "year": 2001
+        },
+        {
+          "book_id": 6836,
+          "title": "Three Men and a Maid",
+          "author": "P. G. Wodehouse",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 20116,
+          "title": "The Belief in Immortality and the Worship of the Dead, Volume 1 (of 3)",
+          "author": "James George Frazer",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 28657,
+          "title": "A Winter Amid the Ice, and Other Thrilling Stories",
+          "author": "Jules Verne",
+          "language": "en",
+          "year": 2009
+        },
+        {
+          "book_id": 33994,
+          "title": "Old Farm Fairies: A Summer Campaign In Brownieland Against King Cobweaver's Pixies",
+          "author": "Henry C. McCook",
+          "language": "en",
+          "year": 2010
+        },
+        {
+          "book_id": 40941,
+          "title": "The Wreck of the Red Bird: A Story of the Carolina Coast",
+          "author": "George Cary Eggleston",
+          "language": "en",
+          "year": 2012
+        },
+        {
+          "book_id": 44449,
+          "title": "Ruins of Ancient Cities (Vol. 2 of 2)",
+          "author": "Charles Bucke",
+          "language": "en",
+          "year": 2013
+        },
+        {
+          "book_id": 54718,
+          "title": "India Impressions, With some notes of Ceylon during a winter tour, 1906-7.",
+          "author": "Walter Crane",
+          "language": "en",
+          "year": 2017
+        },
+        {
+          "book_id": 61496,
+          "title": "Stanley's Story; Or, Through the Wilds of Africa",
+          "author": "Col. A. G. Feather",
+          "language": "en",
+          "year": 2020
+        },
+        {
+          "book_id": 62149,
+          "title": "A Body of Divinity, Vol. 2 (of 4)",
+          "author": "Thomas Ridgley",
+          "language": "en",
+          "year": 2020
+        },
+        {
+          "book_id": 62422,
+          "title": "Captain Billy's Whiz Bang, Vol. 3, No. 30, February, 1922",
+          "author": "Various",
+          "language": "en",
+          "year": 2020
+        },
+        {
+          "book_id": 65944,
+          "title": "Bread",
+          "author": "Charles G. Norris",
+          "language": "en",
+          "year": 2021
+        }
+      ]
+    },
+    "single-monster": {
+      "id": "single-monster",
+      "category": "single_term",
+      "params": {
+        "q": "monster"
+      },
+      "status": 200,
+      "index_version": "6",
+      "served_by": "pc1-w1@pc1",
+      "total_matches": 31,
+      "results": [
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993,
+          "path": "minio://datalake/books/84"
+        },
+        {
+          "book_id": 2701,
+          "title": "Moby Dick; Or, The Whale",
+          "author": "Herman Melville",
+          "language": "en",
+          "year": 2001,
+          "path": "minio://datalake/books/2701"
+        },
+        {
+          "book_id": 3254,
+          "title": "Complete Project Gutenberg John Galsworthy Works",
+          "author": "John Galsworthy",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/3254"
+        },
+        {
+          "book_id": 5257,
+          "title": "The Broad Highway",
+          "author": "Jeffery Farnol",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/5257"
+        },
+        {
+          "book_id": 6314,
+          "title": "Biographical Essays",
+          "author": "Thomas De Quincey",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/6314"
+        },
+        {
+          "book_id": 8770,
+          "title": "Milton",
+          "author": "Mark Pattison",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/8770"
+        },
+        {
+          "book_id": 14853,
+          "title": "The Stowmarket Mystery; Or, A Legacy of Hate",
+          "author": "Louis Tracy",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/14853"
+        },
+        {
+          "book_id": 15092,
+          "title": "The Aldine, Vol. 5, No. 1., January, 1872",
+          "author": "Various",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/15092"
+        },
+        {
+          "book_id": 18787,
+          "title": "Life of St. Francis of Assisi",
+          "author": "Paul Sabatier",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/18787"
+        },
+        {
+          "book_id": 20116,
+          "title": "The Belief in Immortality and the Worship of the Dead, Volume 1 (of 3)",
+          "author": "James George Frazer",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/20116"
+        },
+        {
+          "book_id": 25004,
+          "title": "A Confederate Girl's Diary",
+          "author": "Sarah Morgan Dawson",
+          "language": "en",
+          "year": 2008,
+          "path": "minio://datalake/books/25004"
+        },
+        {
+          "book_id": 25065,
+          "title": "Blackwood's Edinburgh Magazine, Volume 54, No. 334, August 1843",
+          "author": "Various",
+          "language": "en",
+          "year": 2008,
+          "path": "minio://datalake/books/25065"
+        },
+        {
+          "book_id": 25670,
+          "title": "Sea-dogs all!",
+          "author": "Tom Bevan",
+          "language": "en",
+          "year": 2008,
+          "path": "minio://datalake/books/25670"
+        },
+        {
+          "book_id": 28657,
+          "title": "A Winter Amid the Ice, and Other Thrilling Stories",
+          "author": "Jules Verne",
+          "language": "en",
+          "year": 2009,
+          "path": "minio://datalake/books/28657"
+        },
+        {
+          "book_id": 30744,
+          "title": "The Works of Robert Louis Stevenson - Swanston Edition, Vol. 05",
+          "author": "Robert Louis Stevenson",
+          "language": "en",
+          "year": 2009,
+          "path": "minio://datalake/books/30744"
+        },
+        {
+          "book_id": 32042,
+          "title": "Captain Macedoine's Daughter",
+          "author": "William McFee",
+          "language": "en",
+          "year": 2010,
+          "path": "minio://datalake/books/32042"
+        },
+        {
+          "book_id": 33994,
+          "title": "Old Farm Fairies: A Summer Campaign In Brownieland Against King Cobweaver's Pixies",
+          "author": "Henry C. McCook",
+          "language": "en",
+          "year": 2010,
+          "path": "minio://datalake/books/33994"
+        },
+        {
+          "book_id": 35529,
+          "title": "The Charm of Ireland",
+          "author": "Burton Egbert Stevenson",
+          "language": "en",
+          "year": 2011,
+          "path": "minio://datalake/books/35529"
+        },
+        {
+          "book_id": 37448,
+          "title": "Comet's Burial",
+          "author": "Raymond Z. Gallun",
+          "language": "en",
+          "year": 2011,
+          "path": "minio://datalake/books/37448"
+        },
+        {
+          "book_id": 39142,
+          "title": "Astronomy: The Science of the Heavenly Bodies",
+          "author": "David P. Todd",
+          "language": "en",
+          "year": 2012,
+          "path": "minio://datalake/books/39142"
+        }
+      ],
+      "normalized_results": [
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993
+        },
+        {
+          "book_id": 2701,
+          "title": "Moby Dick; Or, The Whale",
+          "author": "Herman Melville",
+          "language": "en",
+          "year": 2001
+        },
+        {
+          "book_id": 3254,
+          "title": "Complete Project Gutenberg John Galsworthy Works",
+          "author": "John Galsworthy",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 5257,
+          "title": "The Broad Highway",
+          "author": "Jeffery Farnol",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 6314,
+          "title": "Biographical Essays",
+          "author": "Thomas De Quincey",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 8770,
+          "title": "Milton",
+          "author": "Mark Pattison",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 14853,
+          "title": "The Stowmarket Mystery; Or, A Legacy of Hate",
+          "author": "Louis Tracy",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 15092,
+          "title": "The Aldine, Vol. 5, No. 1., January, 1872",
+          "author": "Various",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 18787,
+          "title": "Life of St. Francis of Assisi",
+          "author": "Paul Sabatier",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 20116,
+          "title": "The Belief in Immortality and the Worship of the Dead, Volume 1 (of 3)",
+          "author": "James George Frazer",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 25004,
+          "title": "A Confederate Girl's Diary",
+          "author": "Sarah Morgan Dawson",
+          "language": "en",
+          "year": 2008
+        },
+        {
+          "book_id": 25065,
+          "title": "Blackwood's Edinburgh Magazine, Volume 54, No. 334, August 1843",
+          "author": "Various",
+          "language": "en",
+          "year": 2008
+        },
+        {
+          "book_id": 25670,
+          "title": "Sea-dogs all!",
+          "author": "Tom Bevan",
+          "language": "en",
+          "year": 2008
+        },
+        {
+          "book_id": 28657,
+          "title": "A Winter Amid the Ice, and Other Thrilling Stories",
+          "author": "Jules Verne",
+          "language": "en",
+          "year": 2009
+        },
+        {
+          "book_id": 30744,
+          "title": "The Works of Robert Louis Stevenson - Swanston Edition, Vol. 05",
+          "author": "Robert Louis Stevenson",
+          "language": "en",
+          "year": 2009
+        },
+        {
+          "book_id": 32042,
+          "title": "Captain Macedoine's Daughter",
+          "author": "William McFee",
+          "language": "en",
+          "year": 2010
+        },
+        {
+          "book_id": 33994,
+          "title": "Old Farm Fairies: A Summer Campaign In Brownieland Against King Cobweaver's Pixies",
+          "author": "Henry C. McCook",
+          "language": "en",
+          "year": 2010
+        },
+        {
+          "book_id": 35529,
+          "title": "The Charm of Ireland",
+          "author": "Burton Egbert Stevenson",
+          "language": "en",
+          "year": 2011
+        },
+        {
+          "book_id": 37448,
+          "title": "Comet's Burial",
+          "author": "Raymond Z. Gallun",
+          "language": "en",
+          "year": 2011
+        },
+        {
+          "book_id": 39142,
+          "title": "Astronomy: The Science of the Heavenly Bodies",
+          "author": "David P. Todd",
+          "language": "en",
+          "year": 2012
+        }
+      ]
+    },
+    "single-prejudice": {
+      "id": "single-prejudice",
+      "category": "single_term",
+      "params": {
+        "q": "prejudice"
+      },
+      "status": 200,
+      "index_version": "6",
+      "served_by": "pc2-w1@pc2",
+      "total_matches": 32,
+      "results": [
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993,
+          "path": "minio://datalake/books/84"
+        },
+        {
+          "book_id": 1315,
+          "title": "Autobiography and Selected Essays",
+          "author": "Thomas Henry Huxley",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/1315"
+        },
+        {
+          "book_id": 1342,
+          "title": "Pride and Prejudice",
+          "author": "Jane Austen",
+          "language": "en",
+          "year": 1998,
+          "path": "minio://datalake/books/1342"
+        },
+        {
+          "book_id": 2334,
+          "title": "The Works of Rudyard Kipling: One Volume Edition",
+          "author": "Rudyard Kipling",
+          "language": "en",
+          "year": 2000,
+          "path": "minio://datalake/books/2334"
+        },
+        {
+          "book_id": 3254,
+          "title": "Complete Project Gutenberg John Galsworthy Works",
+          "author": "John Galsworthy",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/3254"
+        },
+        {
+          "book_id": 5257,
+          "title": "The Broad Highway",
+          "author": "Jeffery Farnol",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/5257"
+        },
+        {
+          "book_id": 6314,
+          "title": "Biographical Essays",
+          "author": "Thomas De Quincey",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/6314"
+        },
+        {
+          "book_id": 6836,
+          "title": "Three Men and a Maid",
+          "author": "P. G. Wodehouse",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/6836"
+        },
+        {
+          "book_id": 14613,
+          "title": "The foundations of Japan",
+          "author": "J. W. Robertson Scott",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/14613"
+        },
+        {
+          "book_id": 21110,
+          "title": "A College Girl",
+          "author": "Mrs. George de Horne Vaizey",
+          "language": "en",
+          "year": 2007,
+          "path": "minio://datalake/books/21110"
+        },
+        {
+          "book_id": 25004,
+          "title": "A Confederate Girl's Diary",
+          "author": "Sarah Morgan Dawson",
+          "language": "en",
+          "year": 2008,
+          "path": "minio://datalake/books/25004"
+        },
+        {
+          "book_id": 25065,
+          "title": "Blackwood's Edinburgh Magazine, Volume 54, No. 334, August 1843",
+          "author": "Various",
+          "language": "en",
+          "year": 2008,
+          "path": "minio://datalake/books/25065"
+        },
+        {
+          "book_id": 30744,
+          "title": "The Works of Robert Louis Stevenson - Swanston Edition, Vol. 05",
+          "author": "Robert Louis Stevenson",
+          "language": "en",
+          "year": 2009,
+          "path": "minio://datalake/books/30744"
+        },
+        {
+          "book_id": 32042,
+          "title": "Captain Macedoine's Daughter",
+          "author": "William McFee",
+          "language": "en",
+          "year": 2010,
+          "path": "minio://datalake/books/32042"
+        },
+        {
+          "book_id": 33994,
+          "title": "Old Farm Fairies: A Summer Campaign In Brownieland Against King Cobweaver's Pixies",
+          "author": "Henry C. McCook",
+          "language": "en",
+          "year": 2010,
+          "path": "minio://datalake/books/33994"
+        },
+        {
+          "book_id": 38723,
+          "title": "A Prairie Courtship",
+          "author": "Harold Bindloss",
+          "language": "en",
+          "year": 2012,
+          "path": "minio://datalake/books/38723"
+        },
+        {
+          "book_id": 39913,
+          "title": "Expositor's Bible: The Book of Ecclesiastes",
+          "author": "Samuel Cox",
+          "language": "en",
+          "year": 2012,
+          "path": "minio://datalake/books/39913"
+        },
+        {
+          "book_id": 40941,
+          "title": "The Wreck of the Red Bird: A Story of the Carolina Coast",
+          "author": "George Cary Eggleston",
+          "language": "en",
+          "year": 2012,
+          "path": "minio://datalake/books/40941"
+        },
+        {
+          "book_id": 42234,
+          "title": "The Storm",
+          "author": "Daniel Defoe",
+          "language": "en",
+          "year": 2013,
+          "path": "minio://datalake/books/42234"
+        },
+        {
+          "book_id": 44449,
+          "title": "Ruins of Ancient Cities (Vol. 2 of 2)",
+          "author": "Charles Bucke",
+          "language": "en",
+          "year": 2013,
+          "path": "minio://datalake/books/44449"
+        }
+      ],
+      "normalized_results": [
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993
+        },
+        {
+          "book_id": 1315,
+          "title": "Autobiography and Selected Essays",
+          "author": "Thomas Henry Huxley",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 1342,
+          "title": "Pride and Prejudice",
+          "author": "Jane Austen",
+          "language": "en",
+          "year": 1998
+        },
+        {
+          "book_id": 2334,
+          "title": "The Works of Rudyard Kipling: One Volume Edition",
+          "author": "Rudyard Kipling",
+          "language": "en",
+          "year": 2000
+        },
+        {
+          "book_id": 3254,
+          "title": "Complete Project Gutenberg John Galsworthy Works",
+          "author": "John Galsworthy",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 5257,
+          "title": "The Broad Highway",
+          "author": "Jeffery Farnol",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 6314,
+          "title": "Biographical Essays",
+          "author": "Thomas De Quincey",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 6836,
+          "title": "Three Men and a Maid",
+          "author": "P. G. Wodehouse",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 14613,
+          "title": "The foundations of Japan",
+          "author": "J. W. Robertson Scott",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 21110,
+          "title": "A College Girl",
+          "author": "Mrs. George de Horne Vaizey",
+          "language": "en",
+          "year": 2007
+        },
+        {
+          "book_id": 25004,
+          "title": "A Confederate Girl's Diary",
+          "author": "Sarah Morgan Dawson",
+          "language": "en",
+          "year": 2008
+        },
+        {
+          "book_id": 25065,
+          "title": "Blackwood's Edinburgh Magazine, Volume 54, No. 334, August 1843",
+          "author": "Various",
+          "language": "en",
+          "year": 2008
+        },
+        {
+          "book_id": 30744,
+          "title": "The Works of Robert Louis Stevenson - Swanston Edition, Vol. 05",
+          "author": "Robert Louis Stevenson",
+          "language": "en",
+          "year": 2009
+        },
+        {
+          "book_id": 32042,
+          "title": "Captain Macedoine's Daughter",
+          "author": "William McFee",
+          "language": "en",
+          "year": 2010
+        },
+        {
+          "book_id": 33994,
+          "title": "Old Farm Fairies: A Summer Campaign In Brownieland Against King Cobweaver's Pixies",
+          "author": "Henry C. McCook",
+          "language": "en",
+          "year": 2010
+        },
+        {
+          "book_id": 38723,
+          "title": "A Prairie Courtship",
+          "author": "Harold Bindloss",
+          "language": "en",
+          "year": 2012
+        },
+        {
+          "book_id": 39913,
+          "title": "Expositor's Bible: The Book of Ecclesiastes",
+          "author": "Samuel Cox",
+          "language": "en",
+          "year": 2012
+        },
+        {
+          "book_id": 40941,
+          "title": "The Wreck of the Red Bird: A Story of the Carolina Coast",
+          "author": "George Cary Eggleston",
+          "language": "en",
+          "year": 2012
+        },
+        {
+          "book_id": 42234,
+          "title": "The Storm",
+          "author": "Daniel Defoe",
+          "language": "en",
+          "year": 2013
+        },
+        {
+          "book_id": 44449,
+          "title": "Ruins of Ancient Cities (Vol. 2 of 2)",
+          "author": "Charles Bucke",
+          "language": "en",
+          "year": 2013
+        }
+      ]
+    },
+    "single-histoire-fr": {
+      "id": "single-histoire-fr",
+      "category": "single_term",
+      "params": {
+        "q": "histoire"
+      },
+      "status": 200,
+      "index_version": "6",
+      "served_by": "pc1-w1@pc1",
+      "total_matches": 15,
+      "results": [
+        {
+          "book_id": 1315,
+          "title": "Autobiography and Selected Essays",
+          "author": "Thomas Henry Huxley",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/1315"
+        },
+        {
+          "book_id": 10685,
+          "title": "Curiosit\u00e9s Infernales",
+          "author": "P. L. Jacob",
+          "language": "fr",
+          "year": 2004,
+          "path": "minio://datalake/books/10685"
+        },
+        {
+          "book_id": 13258,
+          "title": "Consuelo, Tome 2 (1861)",
+          "author": "George Sand",
+          "language": "fr",
+          "year": 2004,
+          "path": "minio://datalake/books/13258"
+        },
+        {
+          "book_id": 14791,
+          "title": "M\u00e9moires pour servir \u00e0 l'Histoire de mon temps (Tome 1)",
+          "author": "Fran\u00e7ois Guizot",
+          "language": "fr",
+          "year": 2005,
+          "path": "minio://datalake/books/14791"
+        },
+        {
+          "book_id": 18200,
+          "title": "Le Collier de la Reine, Tome II",
+          "author": "Alexandre Dumas",
+          "language": "fr",
+          "year": 2006,
+          "path": "minio://datalake/books/18200"
+        },
+        {
+          "book_id": 18787,
+          "title": "Life of St. Francis of Assisi",
+          "author": "Paul Sabatier",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/18787"
+        },
+        {
+          "book_id": 22971,
+          "title": "Les trois Don Juan",
+          "author": "Guillaume Apollinaire",
+          "language": "fr",
+          "year": 2007,
+          "path": "minio://datalake/books/22971"
+        },
+        {
+          "book_id": 25004,
+          "title": "A Confederate Girl's Diary",
+          "author": "Sarah Morgan Dawson",
+          "language": "en",
+          "year": 2008,
+          "path": "minio://datalake/books/25004"
+        },
+        {
+          "book_id": 27056,
+          "title": "Louis XIV.",
+          "author": "John S. C. Abbott",
+          "language": "en",
+          "year": 2008,
+          "path": "minio://datalake/books/27056"
+        },
+        {
+          "book_id": 29825,
+          "title": "L'\u00e9tincelle",
+          "author": "Delly",
+          "language": "fr",
+          "year": 2009,
+          "path": "minio://datalake/books/29825"
+        },
+        {
+          "book_id": 30696,
+          "title": "Vingt ann\u00e9es de Paris",
+          "author": "Andr\u00e9 Gill",
+          "language": "fr",
+          "year": 2009,
+          "path": "minio://datalake/books/30696"
+        },
+        {
+          "book_id": 35938,
+          "title": "L'Illustration, No. 3265, 23 Septembre 1905",
+          "author": "Various",
+          "language": "fr",
+          "year": 2011,
+          "path": "minio://datalake/books/35938"
+        },
+        {
+          "book_id": 37628,
+          "title": "Servants of the Guns",
+          "author": "Jeffery E. Jeffery",
+          "language": "en",
+          "year": 2011,
+          "path": "minio://datalake/books/37628"
+        },
+        {
+          "book_id": 51876,
+          "title": "Le salon de Madame Truphot: moeurs litt\u00e9raires",
+          "author": "Fernand Kolney",
+          "language": "fr",
+          "year": 2016,
+          "path": "minio://datalake/books/51876"
+        },
+        {
+          "book_id": 52569,
+          "title": "The Bondage and Travels of Johann Schiltberger, a Native of Bavaria, in Europe, Asia, and Africa, 1396-1427",
+          "author": "Johannes Schiltberger",
+          "language": "en",
+          "year": 2016,
+          "path": "minio://datalake/books/52569"
+        }
+      ],
+      "normalized_results": [
+        {
+          "book_id": 1315,
+          "title": "Autobiography and Selected Essays",
+          "author": "Thomas Henry Huxley",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 10685,
+          "title": "Curiosit\u00e9s Infernales",
+          "author": "P. L. Jacob",
+          "language": "fr",
+          "year": 2004
+        },
+        {
+          "book_id": 13258,
+          "title": "Consuelo, Tome 2 (1861)",
+          "author": "George Sand",
+          "language": "fr",
+          "year": 2004
+        },
+        {
+          "book_id": 14791,
+          "title": "M\u00e9moires pour servir \u00e0 l'Histoire de mon temps (Tome 1)",
+          "author": "Fran\u00e7ois Guizot",
+          "language": "fr",
+          "year": 2005
+        },
+        {
+          "book_id": 18200,
+          "title": "Le Collier de la Reine, Tome II",
+          "author": "Alexandre Dumas",
+          "language": "fr",
+          "year": 2006
+        },
+        {
+          "book_id": 18787,
+          "title": "Life of St. Francis of Assisi",
+          "author": "Paul Sabatier",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 22971,
+          "title": "Les trois Don Juan",
+          "author": "Guillaume Apollinaire",
+          "language": "fr",
+          "year": 2007
+        },
+        {
+          "book_id": 25004,
+          "title": "A Confederate Girl's Diary",
+          "author": "Sarah Morgan Dawson",
+          "language": "en",
+          "year": 2008
+        },
+        {
+          "book_id": 27056,
+          "title": "Louis XIV.",
+          "author": "John S. C. Abbott",
+          "language": "en",
+          "year": 2008
+        },
+        {
+          "book_id": 29825,
+          "title": "L'\u00e9tincelle",
+          "author": "Delly",
+          "language": "fr",
+          "year": 2009
+        },
+        {
+          "book_id": 30696,
+          "title": "Vingt ann\u00e9es de Paris",
+          "author": "Andr\u00e9 Gill",
+          "language": "fr",
+          "year": 2009
+        },
+        {
+          "book_id": 35938,
+          "title": "L'Illustration, No. 3265, 23 Septembre 1905",
+          "author": "Various",
+          "language": "fr",
+          "year": 2011
+        },
+        {
+          "book_id": 37628,
+          "title": "Servants of the Guns",
+          "author": "Jeffery E. Jeffery",
+          "language": "en",
+          "year": 2011
+        },
+        {
+          "book_id": 51876,
+          "title": "Le salon de Madame Truphot: moeurs litt\u00e9raires",
+          "author": "Fernand Kolney",
+          "language": "fr",
+          "year": 2016
+        },
+        {
+          "book_id": 52569,
+          "title": "The Bondage and Travels of Johann Schiltberger, a Native of Bavaria, in Europe, Asia, and Africa, 1396-1427",
+          "author": "Johannes Schiltberger",
+          "language": "en",
+          "year": 2016
+        }
+      ]
+    },
+    "and-white-rabbit": {
+      "id": "and-white-rabbit",
+      "category": "multi_term_and",
+      "params": {
+        "q": "white rabbit"
+      },
+      "status": 200,
+      "index_version": "6",
+      "served_by": "pc2-w1@pc2",
+      "total_matches": 25,
+      "results": [
+        {
+          "book_id": 11,
+          "title": "Alice's Adventures in Wonderland",
+          "author": "Lewis Carroll",
+          "language": "en",
+          "year": 2008,
+          "path": "minio://datalake/books/11"
+        },
+        {
+          "book_id": 2334,
+          "title": "The Works of Rudyard Kipling: One Volume Edition",
+          "author": "Rudyard Kipling",
+          "language": "en",
+          "year": 2000,
+          "path": "minio://datalake/books/2334"
+        },
+        {
+          "book_id": 3254,
+          "title": "Complete Project Gutenberg John Galsworthy Works",
+          "author": "John Galsworthy",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/3254"
+        },
+        {
+          "book_id": 5257,
+          "title": "The Broad Highway",
+          "author": "Jeffery Farnol",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/5257"
+        },
+        {
+          "book_id": 6836,
+          "title": "Three Men and a Maid",
+          "author": "P. G. Wodehouse",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/6836"
+        },
+        {
+          "book_id": 14613,
+          "title": "The foundations of Japan",
+          "author": "J. W. Robertson Scott",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/14613"
+        },
+        {
+          "book_id": 14853,
+          "title": "The Stowmarket Mystery; Or, A Legacy of Hate",
+          "author": "Louis Tracy",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/14853"
+        },
+        {
+          "book_id": 18622,
+          "title": "Captain Sam: The Boy Scouts of 1814",
+          "author": "George Cary Eggleston",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/18622"
+        },
+        {
+          "book_id": 20116,
+          "title": "The Belief in Immortality and the Worship of the Dead, Volume 1 (of 3)",
+          "author": "James George Frazer",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/20116"
+        },
+        {
+          "book_id": 21110,
+          "title": "A College Girl",
+          "author": "Mrs. George de Horne Vaizey",
+          "language": "en",
+          "year": 2007,
+          "path": "minio://datalake/books/21110"
+        },
+        {
+          "book_id": 21769,
+          "title": "Songs Of The Road",
+          "author": "Arthur Conan Doyle",
+          "language": "en",
+          "year": 2007,
+          "path": "minio://datalake/books/21769"
+        },
+        {
+          "book_id": 25670,
+          "title": "Sea-dogs all!",
+          "author": "Tom Bevan",
+          "language": "en",
+          "year": 2008,
+          "path": "minio://datalake/books/25670"
+        },
+        {
+          "book_id": 32093,
+          "title": "Loyal to the School",
+          "author": "Angela Brazil",
+          "language": "en",
+          "year": 2010,
+          "path": "minio://datalake/books/32093"
+        },
+        {
+          "book_id": 33379,
+          "title": "Dietetics for Nurses",
+          "author": "Fairfax T. Proudfit",
+          "language": "en",
+          "year": 2010,
+          "path": "minio://datalake/books/33379"
+        },
+        {
+          "book_id": 33994,
+          "title": "Old Farm Fairies: A Summer Campaign In Brownieland Against King Cobweaver's Pixies",
+          "author": "Henry C. McCook",
+          "language": "en",
+          "year": 2010,
+          "path": "minio://datalake/books/33994"
+        },
+        {
+          "book_id": 35529,
+          "title": "The Charm of Ireland",
+          "author": "Burton Egbert Stevenson",
+          "language": "en",
+          "year": 2011,
+          "path": "minio://datalake/books/35529"
+        },
+        {
+          "book_id": 38723,
+          "title": "A Prairie Courtship",
+          "author": "Harold Bindloss",
+          "language": "en",
+          "year": 2012,
+          "path": "minio://datalake/books/38723"
+        },
+        {
+          "book_id": 40941,
+          "title": "The Wreck of the Red Bird: A Story of the Carolina Coast",
+          "author": "George Cary Eggleston",
+          "language": "en",
+          "year": 2012,
+          "path": "minio://datalake/books/40941"
+        },
+        {
+          "book_id": 45708,
+          "title": "Spring notes from Tennessee",
+          "author": "Bradford Torrey",
+          "language": "en",
+          "year": 2014,
+          "path": "minio://datalake/books/45708"
+        },
+        {
+          "book_id": 55923,
+          "title": "Carl the Trailer",
+          "author": "Harry Castlemon",
+          "language": "en",
+          "year": 2017,
+          "path": "minio://datalake/books/55923"
+        }
+      ],
+      "normalized_results": [
+        {
+          "book_id": 11,
+          "title": "Alice's Adventures in Wonderland",
+          "author": "Lewis Carroll",
+          "language": "en",
+          "year": 2008
+        },
+        {
+          "book_id": 2334,
+          "title": "The Works of Rudyard Kipling: One Volume Edition",
+          "author": "Rudyard Kipling",
+          "language": "en",
+          "year": 2000
+        },
+        {
+          "book_id": 3254,
+          "title": "Complete Project Gutenberg John Galsworthy Works",
+          "author": "John Galsworthy",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 5257,
+          "title": "The Broad Highway",
+          "author": "Jeffery Farnol",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 6836,
+          "title": "Three Men and a Maid",
+          "author": "P. G. Wodehouse",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 14613,
+          "title": "The foundations of Japan",
+          "author": "J. W. Robertson Scott",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 14853,
+          "title": "The Stowmarket Mystery; Or, A Legacy of Hate",
+          "author": "Louis Tracy",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 18622,
+          "title": "Captain Sam: The Boy Scouts of 1814",
+          "author": "George Cary Eggleston",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 20116,
+          "title": "The Belief in Immortality and the Worship of the Dead, Volume 1 (of 3)",
+          "author": "James George Frazer",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 21110,
+          "title": "A College Girl",
+          "author": "Mrs. George de Horne Vaizey",
+          "language": "en",
+          "year": 2007
+        },
+        {
+          "book_id": 21769,
+          "title": "Songs Of The Road",
+          "author": "Arthur Conan Doyle",
+          "language": "en",
+          "year": 2007
+        },
+        {
+          "book_id": 25670,
+          "title": "Sea-dogs all!",
+          "author": "Tom Bevan",
+          "language": "en",
+          "year": 2008
+        },
+        {
+          "book_id": 32093,
+          "title": "Loyal to the School",
+          "author": "Angela Brazil",
+          "language": "en",
+          "year": 2010
+        },
+        {
+          "book_id": 33379,
+          "title": "Dietetics for Nurses",
+          "author": "Fairfax T. Proudfit",
+          "language": "en",
+          "year": 2010
+        },
+        {
+          "book_id": 33994,
+          "title": "Old Farm Fairies: A Summer Campaign In Brownieland Against King Cobweaver's Pixies",
+          "author": "Henry C. McCook",
+          "language": "en",
+          "year": 2010
+        },
+        {
+          "book_id": 35529,
+          "title": "The Charm of Ireland",
+          "author": "Burton Egbert Stevenson",
+          "language": "en",
+          "year": 2011
+        },
+        {
+          "book_id": 38723,
+          "title": "A Prairie Courtship",
+          "author": "Harold Bindloss",
+          "language": "en",
+          "year": 2012
+        },
+        {
+          "book_id": 40941,
+          "title": "The Wreck of the Red Bird: A Story of the Carolina Coast",
+          "author": "George Cary Eggleston",
+          "language": "en",
+          "year": 2012
+        },
+        {
+          "book_id": 45708,
+          "title": "Spring notes from Tennessee",
+          "author": "Bradford Torrey",
+          "language": "en",
+          "year": 2014
+        },
+        {
+          "book_id": 55923,
+          "title": "Carl the Trailer",
+          "author": "Harry Castlemon",
+          "language": "en",
+          "year": 2017
+        }
+      ]
+    },
+    "and-white-whale": {
+      "id": "and-white-whale",
+      "category": "multi_term_and",
+      "params": {
+        "q": "white whale"
+      },
+      "status": 200,
+      "index_version": "6",
+      "served_by": "pc1-w1@pc1",
+      "total_matches": 15,
+      "results": [
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993,
+          "path": "minio://datalake/books/84"
+        },
+        {
+          "book_id": 1315,
+          "title": "Autobiography and Selected Essays",
+          "author": "Thomas Henry Huxley",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/1315"
+        },
+        {
+          "book_id": 2334,
+          "title": "The Works of Rudyard Kipling: One Volume Edition",
+          "author": "Rudyard Kipling",
+          "language": "en",
+          "year": 2000,
+          "path": "minio://datalake/books/2334"
+        },
+        {
+          "book_id": 2701,
+          "title": "Moby Dick; Or, The Whale",
+          "author": "Herman Melville",
+          "language": "en",
+          "year": 2001,
+          "path": "minio://datalake/books/2701"
+        },
+        {
+          "book_id": 6836,
+          "title": "Three Men and a Maid",
+          "author": "P. G. Wodehouse",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/6836"
+        },
+        {
+          "book_id": 20116,
+          "title": "The Belief in Immortality and the Worship of the Dead, Volume 1 (of 3)",
+          "author": "James George Frazer",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/20116"
+        },
+        {
+          "book_id": 28657,
+          "title": "A Winter Amid the Ice, and Other Thrilling Stories",
+          "author": "Jules Verne",
+          "language": "en",
+          "year": 2009,
+          "path": "minio://datalake/books/28657"
+        },
+        {
+          "book_id": 33994,
+          "title": "Old Farm Fairies: A Summer Campaign In Brownieland Against King Cobweaver's Pixies",
+          "author": "Henry C. McCook",
+          "language": "en",
+          "year": 2010,
+          "path": "minio://datalake/books/33994"
+        },
+        {
+          "book_id": 40941,
+          "title": "The Wreck of the Red Bird: A Story of the Carolina Coast",
+          "author": "George Cary Eggleston",
+          "language": "en",
+          "year": 2012,
+          "path": "minio://datalake/books/40941"
+        },
+        {
+          "book_id": 44449,
+          "title": "Ruins of Ancient Cities (Vol. 2 of 2)",
+          "author": "Charles Bucke",
+          "language": "en",
+          "year": 2013,
+          "path": "minio://datalake/books/44449"
+        },
+        {
+          "book_id": 54718,
+          "title": "India Impressions, With some notes of Ceylon during a winter tour, 1906-7.",
+          "author": "Walter Crane",
+          "language": "en",
+          "year": 2017,
+          "path": "minio://datalake/books/54718"
+        },
+        {
+          "book_id": 61496,
+          "title": "Stanley's Story; Or, Through the Wilds of Africa",
+          "author": "Col. A. G. Feather",
+          "language": "en",
+          "year": 2020,
+          "path": "minio://datalake/books/61496"
+        },
+        {
+          "book_id": 62149,
+          "title": "A Body of Divinity, Vol. 2 (of 4)",
+          "author": "Thomas Ridgley",
+          "language": "en",
+          "year": 2020,
+          "path": "minio://datalake/books/62149"
+        },
+        {
+          "book_id": 62422,
+          "title": "Captain Billy's Whiz Bang, Vol. 3, No. 30, February, 1922",
+          "author": "Various",
+          "language": "en",
+          "year": 2020,
+          "path": "minio://datalake/books/62422"
+        },
+        {
+          "book_id": 65944,
+          "title": "Bread",
+          "author": "Charles G. Norris",
+          "language": "en",
+          "year": 2021,
+          "path": "minio://datalake/books/65944"
+        }
+      ],
+      "normalized_results": [
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993
+        },
+        {
+          "book_id": 1315,
+          "title": "Autobiography and Selected Essays",
+          "author": "Thomas Henry Huxley",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 2334,
+          "title": "The Works of Rudyard Kipling: One Volume Edition",
+          "author": "Rudyard Kipling",
+          "language": "en",
+          "year": 2000
+        },
+        {
+          "book_id": 2701,
+          "title": "Moby Dick; Or, The Whale",
+          "author": "Herman Melville",
+          "language": "en",
+          "year": 2001
+        },
+        {
+          "book_id": 6836,
+          "title": "Three Men and a Maid",
+          "author": "P. G. Wodehouse",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 20116,
+          "title": "The Belief in Immortality and the Worship of the Dead, Volume 1 (of 3)",
+          "author": "James George Frazer",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 28657,
+          "title": "A Winter Amid the Ice, and Other Thrilling Stories",
+          "author": "Jules Verne",
+          "language": "en",
+          "year": 2009
+        },
+        {
+          "book_id": 33994,
+          "title": "Old Farm Fairies: A Summer Campaign In Brownieland Against King Cobweaver's Pixies",
+          "author": "Henry C. McCook",
+          "language": "en",
+          "year": 2010
+        },
+        {
+          "book_id": 40941,
+          "title": "The Wreck of the Red Bird: A Story of the Carolina Coast",
+          "author": "George Cary Eggleston",
+          "language": "en",
+          "year": 2012
+        },
+        {
+          "book_id": 44449,
+          "title": "Ruins of Ancient Cities (Vol. 2 of 2)",
+          "author": "Charles Bucke",
+          "language": "en",
+          "year": 2013
+        },
+        {
+          "book_id": 54718,
+          "title": "India Impressions, With some notes of Ceylon during a winter tour, 1906-7.",
+          "author": "Walter Crane",
+          "language": "en",
+          "year": 2017
+        },
+        {
+          "book_id": 61496,
+          "title": "Stanley's Story; Or, Through the Wilds of Africa",
+          "author": "Col. A. G. Feather",
+          "language": "en",
+          "year": 2020
+        },
+        {
+          "book_id": 62149,
+          "title": "A Body of Divinity, Vol. 2 (of 4)",
+          "author": "Thomas Ridgley",
+          "language": "en",
+          "year": 2020
+        },
+        {
+          "book_id": 62422,
+          "title": "Captain Billy's Whiz Bang, Vol. 3, No. 30, February, 1922",
+          "author": "Various",
+          "language": "en",
+          "year": 2020
+        },
+        {
+          "book_id": 65944,
+          "title": "Bread",
+          "author": "Charles G. Norris",
+          "language": "en",
+          "year": 2021
+        }
+      ]
+    },
+    "and-pride-prejudice": {
+      "id": "and-pride-prejudice",
+      "category": "multi_term_and",
+      "params": {
+        "q": "pride prejudice"
+      },
+      "status": 200,
+      "index_version": "6",
+      "served_by": "pc2-w1@pc2",
+      "total_matches": 28,
+      "results": [
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993,
+          "path": "minio://datalake/books/84"
+        },
+        {
+          "book_id": 1342,
+          "title": "Pride and Prejudice",
+          "author": "Jane Austen",
+          "language": "en",
+          "year": 1998,
+          "path": "minio://datalake/books/1342"
+        },
+        {
+          "book_id": 2334,
+          "title": "The Works of Rudyard Kipling: One Volume Edition",
+          "author": "Rudyard Kipling",
+          "language": "en",
+          "year": 2000,
+          "path": "minio://datalake/books/2334"
+        },
+        {
+          "book_id": 3254,
+          "title": "Complete Project Gutenberg John Galsworthy Works",
+          "author": "John Galsworthy",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/3254"
+        },
+        {
+          "book_id": 5257,
+          "title": "The Broad Highway",
+          "author": "Jeffery Farnol",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/5257"
+        },
+        {
+          "book_id": 6314,
+          "title": "Biographical Essays",
+          "author": "Thomas De Quincey",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/6314"
+        },
+        {
+          "book_id": 6836,
+          "title": "Three Men and a Maid",
+          "author": "P. G. Wodehouse",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/6836"
+        },
+        {
+          "book_id": 14613,
+          "title": "The foundations of Japan",
+          "author": "J. W. Robertson Scott",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/14613"
+        },
+        {
+          "book_id": 21110,
+          "title": "A College Girl",
+          "author": "Mrs. George de Horne Vaizey",
+          "language": "en",
+          "year": 2007,
+          "path": "minio://datalake/books/21110"
+        },
+        {
+          "book_id": 25004,
+          "title": "A Confederate Girl's Diary",
+          "author": "Sarah Morgan Dawson",
+          "language": "en",
+          "year": 2008,
+          "path": "minio://datalake/books/25004"
+        },
+        {
+          "book_id": 25065,
+          "title": "Blackwood's Edinburgh Magazine, Volume 54, No. 334, August 1843",
+          "author": "Various",
+          "language": "en",
+          "year": 2008,
+          "path": "minio://datalake/books/25065"
+        },
+        {
+          "book_id": 30744,
+          "title": "The Works of Robert Louis Stevenson - Swanston Edition, Vol. 05",
+          "author": "Robert Louis Stevenson",
+          "language": "en",
+          "year": 2009,
+          "path": "minio://datalake/books/30744"
+        },
+        {
+          "book_id": 32042,
+          "title": "Captain Macedoine's Daughter",
+          "author": "William McFee",
+          "language": "en",
+          "year": 2010,
+          "path": "minio://datalake/books/32042"
+        },
+        {
+          "book_id": 33994,
+          "title": "Old Farm Fairies: A Summer Campaign In Brownieland Against King Cobweaver's Pixies",
+          "author": "Henry C. McCook",
+          "language": "en",
+          "year": 2010,
+          "path": "minio://datalake/books/33994"
+        },
+        {
+          "book_id": 38723,
+          "title": "A Prairie Courtship",
+          "author": "Harold Bindloss",
+          "language": "en",
+          "year": 2012,
+          "path": "minio://datalake/books/38723"
+        },
+        {
+          "book_id": 39913,
+          "title": "Expositor's Bible: The Book of Ecclesiastes",
+          "author": "Samuel Cox",
+          "language": "en",
+          "year": 2012,
+          "path": "minio://datalake/books/39913"
+        },
+        {
+          "book_id": 44449,
+          "title": "Ruins of Ancient Cities (Vol. 2 of 2)",
+          "author": "Charles Bucke",
+          "language": "en",
+          "year": 2013,
+          "path": "minio://datalake/books/44449"
+        },
+        {
+          "book_id": 50374,
+          "title": "The Life and Labors of Elias Hicks",
+          "author": "Henry Watson Wilbur",
+          "language": "en",
+          "year": 2015,
+          "path": "minio://datalake/books/50374"
+        },
+        {
+          "book_id": 52014,
+          "title": "Sir William Johnson and the Six Nations",
+          "author": "William Elliot Griffis",
+          "language": "en",
+          "year": 2016,
+          "path": "minio://datalake/books/52014"
+        },
+        {
+          "book_id": 52569,
+          "title": "The Bondage and Travels of Johann Schiltberger, a Native of Bavaria, in Europe, Asia, and Africa, 1396-1427",
+          "author": "Johannes Schiltberger",
+          "language": "en",
+          "year": 2016,
+          "path": "minio://datalake/books/52569"
+        }
+      ],
+      "normalized_results": [
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993
+        },
+        {
+          "book_id": 1342,
+          "title": "Pride and Prejudice",
+          "author": "Jane Austen",
+          "language": "en",
+          "year": 1998
+        },
+        {
+          "book_id": 2334,
+          "title": "The Works of Rudyard Kipling: One Volume Edition",
+          "author": "Rudyard Kipling",
+          "language": "en",
+          "year": 2000
+        },
+        {
+          "book_id": 3254,
+          "title": "Complete Project Gutenberg John Galsworthy Works",
+          "author": "John Galsworthy",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 5257,
+          "title": "The Broad Highway",
+          "author": "Jeffery Farnol",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 6314,
+          "title": "Biographical Essays",
+          "author": "Thomas De Quincey",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 6836,
+          "title": "Three Men and a Maid",
+          "author": "P. G. Wodehouse",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 14613,
+          "title": "The foundations of Japan",
+          "author": "J. W. Robertson Scott",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 21110,
+          "title": "A College Girl",
+          "author": "Mrs. George de Horne Vaizey",
+          "language": "en",
+          "year": 2007
+        },
+        {
+          "book_id": 25004,
+          "title": "A Confederate Girl's Diary",
+          "author": "Sarah Morgan Dawson",
+          "language": "en",
+          "year": 2008
+        },
+        {
+          "book_id": 25065,
+          "title": "Blackwood's Edinburgh Magazine, Volume 54, No. 334, August 1843",
+          "author": "Various",
+          "language": "en",
+          "year": 2008
+        },
+        {
+          "book_id": 30744,
+          "title": "The Works of Robert Louis Stevenson - Swanston Edition, Vol. 05",
+          "author": "Robert Louis Stevenson",
+          "language": "en",
+          "year": 2009
+        },
+        {
+          "book_id": 32042,
+          "title": "Captain Macedoine's Daughter",
+          "author": "William McFee",
+          "language": "en",
+          "year": 2010
+        },
+        {
+          "book_id": 33994,
+          "title": "Old Farm Fairies: A Summer Campaign In Brownieland Against King Cobweaver's Pixies",
+          "author": "Henry C. McCook",
+          "language": "en",
+          "year": 2010
+        },
+        {
+          "book_id": 38723,
+          "title": "A Prairie Courtship",
+          "author": "Harold Bindloss",
+          "language": "en",
+          "year": 2012
+        },
+        {
+          "book_id": 39913,
+          "title": "Expositor's Bible: The Book of Ecclesiastes",
+          "author": "Samuel Cox",
+          "language": "en",
+          "year": 2012
+        },
+        {
+          "book_id": 44449,
+          "title": "Ruins of Ancient Cities (Vol. 2 of 2)",
+          "author": "Charles Bucke",
+          "language": "en",
+          "year": 2013
+        },
+        {
+          "book_id": 50374,
+          "title": "The Life and Labors of Elias Hicks",
+          "author": "Henry Watson Wilbur",
+          "language": "en",
+          "year": 2015
+        },
+        {
+          "book_id": 52014,
+          "title": "Sir William Johnson and the Six Nations",
+          "author": "William Elliot Griffis",
+          "language": "en",
+          "year": 2016
+        },
+        {
+          "book_id": 52569,
+          "title": "The Bondage and Travels of Johann Schiltberger, a Native of Bavaria, in Europe, Asia, and Africa, 1396-1427",
+          "author": "Johannes Schiltberger",
+          "language": "en",
+          "year": 2016
+        }
+      ]
+    },
+    "and-king-war": {
+      "id": "and-king-war",
+      "category": "multi_term_and",
+      "params": {
+        "q": "king war"
+      },
+      "status": 200,
+      "index_version": "6",
+      "served_by": "pc1-w1@pc1",
+      "total_matches": 57,
+      "results": [
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993,
+          "path": "minio://datalake/books/84"
+        },
+        {
+          "book_id": 1315,
+          "title": "Autobiography and Selected Essays",
+          "author": "Thomas Henry Huxley",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/1315"
+        },
+        {
+          "book_id": 1342,
+          "title": "Pride and Prejudice",
+          "author": "Jane Austen",
+          "language": "en",
+          "year": 1998,
+          "path": "minio://datalake/books/1342"
+        },
+        {
+          "book_id": 2334,
+          "title": "The Works of Rudyard Kipling: One Volume Edition",
+          "author": "Rudyard Kipling",
+          "language": "en",
+          "year": 2000,
+          "path": "minio://datalake/books/2334"
+        },
+        {
+          "book_id": 2701,
+          "title": "Moby Dick; Or, The Whale",
+          "author": "Herman Melville",
+          "language": "en",
+          "year": 2001,
+          "path": "minio://datalake/books/2701"
+        },
+        {
+          "book_id": 3254,
+          "title": "Complete Project Gutenberg John Galsworthy Works",
+          "author": "John Galsworthy",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/3254"
+        },
+        {
+          "book_id": 5257,
+          "title": "The Broad Highway",
+          "author": "Jeffery Farnol",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/5257"
+        },
+        {
+          "book_id": 5910,
+          "title": "The History of Don Quixote, Volume 1, Part 08",
+          "author": "Miguel de Cervantes Saavedra",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/5910"
+        },
+        {
+          "book_id": 6314,
+          "title": "Biographical Essays",
+          "author": "Thomas De Quincey",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/6314"
+        },
+        {
+          "book_id": 6836,
+          "title": "Three Men and a Maid",
+          "author": "P. G. Wodehouse",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/6836"
+        },
+        {
+          "book_id": 8770,
+          "title": "Milton",
+          "author": "Mark Pattison",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/8770"
+        },
+        {
+          "book_id": 14613,
+          "title": "The foundations of Japan",
+          "author": "J. W. Robertson Scott",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/14613"
+        },
+        {
+          "book_id": 14853,
+          "title": "The Stowmarket Mystery; Or, A Legacy of Hate",
+          "author": "Louis Tracy",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/14853"
+        },
+        {
+          "book_id": 15092,
+          "title": "The Aldine, Vol. 5, No. 1., January, 1872",
+          "author": "Various",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/15092"
+        },
+        {
+          "book_id": 18622,
+          "title": "Captain Sam: The Boy Scouts of 1814",
+          "author": "George Cary Eggleston",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/18622"
+        },
+        {
+          "book_id": 18646,
+          "title": "Gypsy's Cousin Joy",
+          "author": "Elizabeth Stuart Phelps",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/18646"
+        },
+        {
+          "book_id": 18787,
+          "title": "Life of St. Francis of Assisi",
+          "author": "Paul Sabatier",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/18787"
+        },
+        {
+          "book_id": 20116,
+          "title": "The Belief in Immortality and the Worship of the Dead, Volume 1 (of 3)",
+          "author": "James George Frazer",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/20116"
+        },
+        {
+          "book_id": 20346,
+          "title": "Bell's Cathedrals: The Cathedral Church of Winchester",
+          "author": "Philip Walsingham Sergeant",
+          "language": "en",
+          "year": 2007,
+          "path": "minio://datalake/books/20346"
+        },
+        {
+          "book_id": 20996,
+          "title": "An Epoch in History",
+          "author": "P. H. Eley",
+          "language": "en",
+          "year": 2007,
+          "path": "minio://datalake/books/20996"
+        }
+      ],
+      "normalized_results": [
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993
+        },
+        {
+          "book_id": 1315,
+          "title": "Autobiography and Selected Essays",
+          "author": "Thomas Henry Huxley",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 1342,
+          "title": "Pride and Prejudice",
+          "author": "Jane Austen",
+          "language": "en",
+          "year": 1998
+        },
+        {
+          "book_id": 2334,
+          "title": "The Works of Rudyard Kipling: One Volume Edition",
+          "author": "Rudyard Kipling",
+          "language": "en",
+          "year": 2000
+        },
+        {
+          "book_id": 2701,
+          "title": "Moby Dick; Or, The Whale",
+          "author": "Herman Melville",
+          "language": "en",
+          "year": 2001
+        },
+        {
+          "book_id": 3254,
+          "title": "Complete Project Gutenberg John Galsworthy Works",
+          "author": "John Galsworthy",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 5257,
+          "title": "The Broad Highway",
+          "author": "Jeffery Farnol",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 5910,
+          "title": "The History of Don Quixote, Volume 1, Part 08",
+          "author": "Miguel de Cervantes Saavedra",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 6314,
+          "title": "Biographical Essays",
+          "author": "Thomas De Quincey",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 6836,
+          "title": "Three Men and a Maid",
+          "author": "P. G. Wodehouse",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 8770,
+          "title": "Milton",
+          "author": "Mark Pattison",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 14613,
+          "title": "The foundations of Japan",
+          "author": "J. W. Robertson Scott",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 14853,
+          "title": "The Stowmarket Mystery; Or, A Legacy of Hate",
+          "author": "Louis Tracy",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 15092,
+          "title": "The Aldine, Vol. 5, No. 1., January, 1872",
+          "author": "Various",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 18622,
+          "title": "Captain Sam: The Boy Scouts of 1814",
+          "author": "George Cary Eggleston",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 18646,
+          "title": "Gypsy's Cousin Joy",
+          "author": "Elizabeth Stuart Phelps",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 18787,
+          "title": "Life of St. Francis of Assisi",
+          "author": "Paul Sabatier",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 20116,
+          "title": "The Belief in Immortality and the Worship of the Dead, Volume 1 (of 3)",
+          "author": "James George Frazer",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 20346,
+          "title": "Bell's Cathedrals: The Cathedral Church of Winchester",
+          "author": "Philip Walsingham Sergeant",
+          "language": "en",
+          "year": 2007
+        },
+        {
+          "book_id": 20996,
+          "title": "An Epoch in History",
+          "author": "P. H. Eley",
+          "language": "en",
+          "year": 2007
+        }
+      ]
+    },
+    "filter-author-carroll": {
+      "id": "filter-author-carroll",
+      "category": "filter_author",
+      "params": {
+        "q": "alice",
+        "author": "Carroll"
+      },
+      "status": 200,
+      "index_version": "6",
+      "served_by": "pc2-w1@pc2",
+      "total_matches": 1,
+      "results": [
+        {
+          "book_id": 11,
+          "title": "Alice's Adventures in Wonderland",
+          "author": "Lewis Carroll",
+          "language": "en",
+          "year": 2008,
+          "path": "minio://datalake/books/11"
+        }
+      ],
+      "normalized_results": [
+        {
+          "book_id": 11,
+          "title": "Alice's Adventures in Wonderland",
+          "author": "Lewis Carroll",
+          "language": "en",
+          "year": 2008
+        }
+      ]
+    },
+    "filter-author-shelley": {
+      "id": "filter-author-shelley",
+      "category": "filter_author",
+      "params": {
+        "q": "monster",
+        "author": "Shelley"
+      },
+      "status": 200,
+      "index_version": "6",
+      "served_by": "pc1-w1@pc1",
+      "total_matches": 1,
+      "results": [
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993,
+          "path": "minio://datalake/books/84"
+        }
+      ],
+      "normalized_results": [
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993
+        }
+      ]
+    },
+    "filter-author-melville": {
+      "id": "filter-author-melville",
+      "category": "filter_author",
+      "params": {
+        "q": "whale",
+        "author": "Melville"
+      },
+      "status": 200,
+      "index_version": "6",
+      "served_by": "pc2-w1@pc2",
+      "total_matches": 1,
+      "results": [
+        {
+          "book_id": 2701,
+          "title": "Moby Dick; Or, The Whale",
+          "author": "Herman Melville",
+          "language": "en",
+          "year": 2001,
+          "path": "minio://datalake/books/2701"
+        }
+      ],
+      "normalized_results": [
+        {
+          "book_id": 2701,
+          "title": "Moby Dick; Or, The Whale",
+          "author": "Herman Melville",
+          "language": "en",
+          "year": 2001
+        }
+      ]
+    },
+    "filter-lang-fr": {
+      "id": "filter-lang-fr",
+      "category": "filter_language",
+      "params": {
+        "q": "temps",
+        "language": "fr"
+      },
+      "status": 200,
+      "index_version": "6",
+      "served_by": "pc1-w1@pc1",
+      "total_matches": 9,
+      "results": [
+        {
+          "book_id": 10685,
+          "title": "Curiosit\u00e9s Infernales",
+          "author": "P. L. Jacob",
+          "language": "fr",
+          "year": 2004,
+          "path": "minio://datalake/books/10685"
+        },
+        {
+          "book_id": 13258,
+          "title": "Consuelo, Tome 2 (1861)",
+          "author": "George Sand",
+          "language": "fr",
+          "year": 2004,
+          "path": "minio://datalake/books/13258"
+        },
+        {
+          "book_id": 14791,
+          "title": "M\u00e9moires pour servir \u00e0 l'Histoire de mon temps (Tome 1)",
+          "author": "Fran\u00e7ois Guizot",
+          "language": "fr",
+          "year": 2005,
+          "path": "minio://datalake/books/14791"
+        },
+        {
+          "book_id": 18200,
+          "title": "Le Collier de la Reine, Tome II",
+          "author": "Alexandre Dumas",
+          "language": "fr",
+          "year": 2006,
+          "path": "minio://datalake/books/18200"
+        },
+        {
+          "book_id": 22971,
+          "title": "Les trois Don Juan",
+          "author": "Guillaume Apollinaire",
+          "language": "fr",
+          "year": 2007,
+          "path": "minio://datalake/books/22971"
+        },
+        {
+          "book_id": 29825,
+          "title": "L'\u00e9tincelle",
+          "author": "Delly",
+          "language": "fr",
+          "year": 2009,
+          "path": "minio://datalake/books/29825"
+        },
+        {
+          "book_id": 30696,
+          "title": "Vingt ann\u00e9es de Paris",
+          "author": "Andr\u00e9 Gill",
+          "language": "fr",
+          "year": 2009,
+          "path": "minio://datalake/books/30696"
+        },
+        {
+          "book_id": 35938,
+          "title": "L'Illustration, No. 3265, 23 Septembre 1905",
+          "author": "Various",
+          "language": "fr",
+          "year": 2011,
+          "path": "minio://datalake/books/35938"
+        },
+        {
+          "book_id": 51876,
+          "title": "Le salon de Madame Truphot: moeurs litt\u00e9raires",
+          "author": "Fernand Kolney",
+          "language": "fr",
+          "year": 2016,
+          "path": "minio://datalake/books/51876"
+        }
+      ],
+      "normalized_results": [
+        {
+          "book_id": 10685,
+          "title": "Curiosit\u00e9s Infernales",
+          "author": "P. L. Jacob",
+          "language": "fr",
+          "year": 2004
+        },
+        {
+          "book_id": 13258,
+          "title": "Consuelo, Tome 2 (1861)",
+          "author": "George Sand",
+          "language": "fr",
+          "year": 2004
+        },
+        {
+          "book_id": 14791,
+          "title": "M\u00e9moires pour servir \u00e0 l'Histoire de mon temps (Tome 1)",
+          "author": "Fran\u00e7ois Guizot",
+          "language": "fr",
+          "year": 2005
+        },
+        {
+          "book_id": 18200,
+          "title": "Le Collier de la Reine, Tome II",
+          "author": "Alexandre Dumas",
+          "language": "fr",
+          "year": 2006
+        },
+        {
+          "book_id": 22971,
+          "title": "Les trois Don Juan",
+          "author": "Guillaume Apollinaire",
+          "language": "fr",
+          "year": 2007
+        },
+        {
+          "book_id": 29825,
+          "title": "L'\u00e9tincelle",
+          "author": "Delly",
+          "language": "fr",
+          "year": 2009
+        },
+        {
+          "book_id": 30696,
+          "title": "Vingt ann\u00e9es de Paris",
+          "author": "Andr\u00e9 Gill",
+          "language": "fr",
+          "year": 2009
+        },
+        {
+          "book_id": 35938,
+          "title": "L'Illustration, No. 3265, 23 Septembre 1905",
+          "author": "Various",
+          "language": "fr",
+          "year": 2011
+        },
+        {
+          "book_id": 51876,
+          "title": "Le salon de Madame Truphot: moeurs litt\u00e9raires",
+          "author": "Fernand Kolney",
+          "language": "fr",
+          "year": 2016
+        }
+      ]
+    },
+    "filter-lang-en": {
+      "id": "filter-lang-en",
+      "category": "filter_language",
+      "params": {
+        "q": "love",
+        "language": "en"
+      },
+      "status": 200,
+      "index_version": "6",
+      "served_by": "pc2-w1@pc2",
+      "total_matches": 75,
+      "results": [
+        {
+          "book_id": 11,
+          "title": "Alice's Adventures in Wonderland",
+          "author": "Lewis Carroll",
+          "language": "en",
+          "year": 2008,
+          "path": "minio://datalake/books/11"
+        },
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993,
+          "path": "minio://datalake/books/84"
+        },
+        {
+          "book_id": 1283,
+          "title": "Tom Swift and His Wizard Camera; Or, Thrilling Adventures While Taking Moving Pictures",
+          "author": "Victor Appleton",
+          "language": "en",
+          "year": 1998,
+          "path": "minio://datalake/books/1283"
+        },
+        {
+          "book_id": 1315,
+          "title": "Autobiography and Selected Essays",
+          "author": "Thomas Henry Huxley",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/1315"
+        },
+        {
+          "book_id": 1342,
+          "title": "Pride and Prejudice",
+          "author": "Jane Austen",
+          "language": "en",
+          "year": 1998,
+          "path": "minio://datalake/books/1342"
+        },
+        {
+          "book_id": 2334,
+          "title": "The Works of Rudyard Kipling: One Volume Edition",
+          "author": "Rudyard Kipling",
+          "language": "en",
+          "year": 2000,
+          "path": "minio://datalake/books/2334"
+        },
+        {
+          "book_id": 2701,
+          "title": "Moby Dick; Or, The Whale",
+          "author": "Herman Melville",
+          "language": "en",
+          "year": 2001,
+          "path": "minio://datalake/books/2701"
+        },
+        {
+          "book_id": 3254,
+          "title": "Complete Project Gutenberg John Galsworthy Works",
+          "author": "John Galsworthy",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/3254"
+        },
+        {
+          "book_id": 5257,
+          "title": "The Broad Highway",
+          "author": "Jeffery Farnol",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/5257"
+        },
+        {
+          "book_id": 5910,
+          "title": "The History of Don Quixote, Volume 1, Part 08",
+          "author": "Miguel de Cervantes Saavedra",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/5910"
+        },
+        {
+          "book_id": 6314,
+          "title": "Biographical Essays",
+          "author": "Thomas De Quincey",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/6314"
+        },
+        {
+          "book_id": 6511,
+          "title": "The suppressed Gospels and Epistles of the original New Testament of Jesus the Christ, Volume 5, St. Paul",
+          "author": "William Wake",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/6511"
+        },
+        {
+          "book_id": 6836,
+          "title": "Three Men and a Maid",
+          "author": "P. G. Wodehouse",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/6836"
+        },
+        {
+          "book_id": 8770,
+          "title": "Milton",
+          "author": "Mark Pattison",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/8770"
+        },
+        {
+          "book_id": 14613,
+          "title": "The foundations of Japan",
+          "author": "J. W. Robertson Scott",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/14613"
+        },
+        {
+          "book_id": 14853,
+          "title": "The Stowmarket Mystery; Or, A Legacy of Hate",
+          "author": "Louis Tracy",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/14853"
+        },
+        {
+          "book_id": 15092,
+          "title": "The Aldine, Vol. 5, No. 1., January, 1872",
+          "author": "Various",
+          "language": "en",
+          "year": 2005,
+          "path": "minio://datalake/books/15092"
+        },
+        {
+          "book_id": 18646,
+          "title": "Gypsy's Cousin Joy",
+          "author": "Elizabeth Stuart Phelps",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/18646"
+        },
+        {
+          "book_id": 18787,
+          "title": "Life of St. Francis of Assisi",
+          "author": "Paul Sabatier",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/18787"
+        },
+        {
+          "book_id": 20116,
+          "title": "The Belief in Immortality and the Worship of the Dead, Volume 1 (of 3)",
+          "author": "James George Frazer",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/20116"
+        }
+      ],
+      "normalized_results": [
+        {
+          "book_id": 11,
+          "title": "Alice's Adventures in Wonderland",
+          "author": "Lewis Carroll",
+          "language": "en",
+          "year": 2008
+        },
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993
+        },
+        {
+          "book_id": 1283,
+          "title": "Tom Swift and His Wizard Camera; Or, Thrilling Adventures While Taking Moving Pictures",
+          "author": "Victor Appleton",
+          "language": "en",
+          "year": 1998
+        },
+        {
+          "book_id": 1315,
+          "title": "Autobiography and Selected Essays",
+          "author": "Thomas Henry Huxley",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 1342,
+          "title": "Pride and Prejudice",
+          "author": "Jane Austen",
+          "language": "en",
+          "year": 1998
+        },
+        {
+          "book_id": 2334,
+          "title": "The Works of Rudyard Kipling: One Volume Edition",
+          "author": "Rudyard Kipling",
+          "language": "en",
+          "year": 2000
+        },
+        {
+          "book_id": 2701,
+          "title": "Moby Dick; Or, The Whale",
+          "author": "Herman Melville",
+          "language": "en",
+          "year": 2001
+        },
+        {
+          "book_id": 3254,
+          "title": "Complete Project Gutenberg John Galsworthy Works",
+          "author": "John Galsworthy",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 5257,
+          "title": "The Broad Highway",
+          "author": "Jeffery Farnol",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 5910,
+          "title": "The History of Don Quixote, Volume 1, Part 08",
+          "author": "Miguel de Cervantes Saavedra",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 6314,
+          "title": "Biographical Essays",
+          "author": "Thomas De Quincey",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 6511,
+          "title": "The suppressed Gospels and Epistles of the original New Testament of Jesus the Christ, Volume 5, St. Paul",
+          "author": "William Wake",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 6836,
+          "title": "Three Men and a Maid",
+          "author": "P. G. Wodehouse",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 8770,
+          "title": "Milton",
+          "author": "Mark Pattison",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 14613,
+          "title": "The foundations of Japan",
+          "author": "J. W. Robertson Scott",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 14853,
+          "title": "The Stowmarket Mystery; Or, A Legacy of Hate",
+          "author": "Louis Tracy",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 15092,
+          "title": "The Aldine, Vol. 5, No. 1., January, 1872",
+          "author": "Various",
+          "language": "en",
+          "year": 2005
+        },
+        {
+          "book_id": 18646,
+          "title": "Gypsy's Cousin Joy",
+          "author": "Elizabeth Stuart Phelps",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 18787,
+          "title": "Life of St. Francis of Assisi",
+          "author": "Paul Sabatier",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 20116,
+          "title": "The Belief in Immortality and the Worship of the Dead, Volume 1 (of 3)",
+          "author": "James George Frazer",
+          "language": "en",
+          "year": 2006
+        }
+      ]
+    },
+    "filter-year-1998": {
+      "id": "filter-year-1998",
+      "category": "filter_year",
+      "params": {
+        "q": "prejudice",
+        "year": 1998
+      },
+      "status": 200,
+      "index_version": "6",
+      "served_by": "pc1-w1@pc1",
+      "total_matches": 1,
+      "results": [
+        {
+          "book_id": 1342,
+          "title": "Pride and Prejudice",
+          "author": "Jane Austen",
+          "language": "en",
+          "year": 1998,
+          "path": "minio://datalake/books/1342"
+        }
+      ],
+      "normalized_results": [
+        {
+          "book_id": 1342,
+          "title": "Pride and Prejudice",
+          "author": "Jane Austen",
+          "language": "en",
+          "year": 1998
+        }
+      ]
+    },
+    "filter-year-1993": {
+      "id": "filter-year-1993",
+      "category": "filter_year",
+      "params": {
+        "q": "monster",
+        "year": 1993
+      },
+      "status": 200,
+      "index_version": "6",
+      "served_by": "pc2-w1@pc2",
+      "total_matches": 1,
+      "results": [
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993,
+          "path": "minio://datalake/books/84"
+        }
+      ],
+      "normalized_results": [
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993
+        }
+      ]
+    },
+    "page-love-0": {
+      "id": "page-love-0",
+      "category": "pagination",
+      "params": {
+        "q": "love",
+        "limit": 5,
+        "offset": 0
+      },
+      "status": 200,
+      "index_version": "6",
+      "served_by": "pc1-w1@pc1",
+      "total_matches": 75,
+      "results": [
+        {
+          "book_id": 11,
+          "title": "Alice's Adventures in Wonderland",
+          "author": "Lewis Carroll",
+          "language": "en",
+          "year": 2008,
+          "path": "minio://datalake/books/11"
+        },
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993,
+          "path": "minio://datalake/books/84"
+        },
+        {
+          "book_id": 1283,
+          "title": "Tom Swift and His Wizard Camera; Or, Thrilling Adventures While Taking Moving Pictures",
+          "author": "Victor Appleton",
+          "language": "en",
+          "year": 1998,
+          "path": "minio://datalake/books/1283"
+        },
+        {
+          "book_id": 1315,
+          "title": "Autobiography and Selected Essays",
+          "author": "Thomas Henry Huxley",
+          "language": "en",
+          "year": 2006,
+          "path": "minio://datalake/books/1315"
+        },
+        {
+          "book_id": 1342,
+          "title": "Pride and Prejudice",
+          "author": "Jane Austen",
+          "language": "en",
+          "year": 1998,
+          "path": "minio://datalake/books/1342"
+        }
+      ],
+      "normalized_results": [
+        {
+          "book_id": 11,
+          "title": "Alice's Adventures in Wonderland",
+          "author": "Lewis Carroll",
+          "language": "en",
+          "year": 2008
+        },
+        {
+          "book_id": 84,
+          "title": "Frankenstein; or, the modern prometheus",
+          "author": "Mary Wollstonecraft Shelley",
+          "language": "en",
+          "year": 1993
+        },
+        {
+          "book_id": 1283,
+          "title": "Tom Swift and His Wizard Camera; Or, Thrilling Adventures While Taking Moving Pictures",
+          "author": "Victor Appleton",
+          "language": "en",
+          "year": 1998
+        },
+        {
+          "book_id": 1315,
+          "title": "Autobiography and Selected Essays",
+          "author": "Thomas Henry Huxley",
+          "language": "en",
+          "year": 2006
+        },
+        {
+          "book_id": 1342,
+          "title": "Pride and Prejudice",
+          "author": "Jane Austen",
+          "language": "en",
+          "year": 1998
+        }
+      ]
+    },
+    "page-love-5": {
+      "id": "page-love-5",
+      "category": "pagination",
+      "params": {
+        "q": "love",
+        "limit": 5,
+        "offset": 5
+      },
+      "status": 200,
+      "index_version": "6",
+      "served_by": "pc2-w1@pc2",
+      "total_matches": 75,
+      "results": [
+        {
+          "book_id": 2334,
+          "title": "The Works of Rudyard Kipling: One Volume Edition",
+          "author": "Rudyard Kipling",
+          "language": "en",
+          "year": 2000,
+          "path": "minio://datalake/books/2334"
+        },
+        {
+          "book_id": 2701,
+          "title": "Moby Dick; Or, The Whale",
+          "author": "Herman Melville",
+          "language": "en",
+          "year": 2001,
+          "path": "minio://datalake/books/2701"
+        },
+        {
+          "book_id": 3254,
+          "title": "Complete Project Gutenberg John Galsworthy Works",
+          "author": "John Galsworthy",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/3254"
+        },
+        {
+          "book_id": 5257,
+          "title": "The Broad Highway",
+          "author": "Jeffery Farnol",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/5257"
+        },
+        {
+          "book_id": 5910,
+          "title": "The History of Don Quixote, Volume 1, Part 08",
+          "author": "Miguel de Cervantes Saavedra",
+          "language": "en",
+          "year": 2004,
+          "path": "minio://datalake/books/5910"
+        }
+      ],
+      "normalized_results": [
+        {
+          "book_id": 2334,
+          "title": "The Works of Rudyard Kipling: One Volume Edition",
+          "author": "Rudyard Kipling",
+          "language": "en",
+          "year": 2000
+        },
+        {
+          "book_id": 2701,
+          "title": "Moby Dick; Or, The Whale",
+          "author": "Herman Melville",
+          "language": "en",
+          "year": 2001
+        },
+        {
+          "book_id": 3254,
+          "title": "Complete Project Gutenberg John Galsworthy Works",
+          "author": "John Galsworthy",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 5257,
+          "title": "The Broad Highway",
+          "author": "Jeffery Farnol",
+          "language": "en",
+          "year": 2004
+        },
+        {
+          "book_id": 5910,
+          "title": "The History of Don Quixote, Volume 1, Part 08",
+          "author": "Miguel de Cervantes Saavedra",
+          "language": "en",
+          "year": 2004
+        }
+      ]
+    },
+    "zero-match-control": {
+      "id": "zero-match-control",
+      "category": "zero_match",
+      "params": {
+        "q": "xyznonexistenttoken12345"
+      },
+      "status": 200,
+      "index_version": "6",
+      "served_by": "pc1-w1@pc1",
+      "total_matches": 0,
+      "results": [],
+      "normalized_results": []
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "run_id": "design-b-b2-preload",
+  "timestamp_utc": "20261211T152629Z",
+  "design": "design-b",
+  "config_label": "3hosts-b2-preload",
+  "scaling_type": "host-scaling",
+  "physical_hosts": 3,
+  "worker_count": 3,
+  "ingest_index": {
+    "book_count": 100,
+    "target_total_books": 100,
+    "total_distinct_postings": 740426,
+    "queued_count": 100,
+    "completed": true,
+    "ingest_elapsed_s": 104.041,
+    "ingest_docs_per_s": 0.961,
+    "index_elapsed_s": 109.53,
+    "index_docs_per_s": 0.913,
+    "index_postings_per_s": 6760.0,
+    "final_worker_state": {
+      "http://10.22.146.67:7000": {
+        "document_count": 100,
+        "indexed_book_count": 100,
+        "index_version": 100
+      },
+      "http://10.22.146.86:7000": {
+        "document_count": 100,
+        "indexed_book_count": 100,
+        "index_version": 100
+      },
+      "http://10.22.146.68:7000": {
+        "document_count": 100,
+        "indexed_book_count": 100,
+        "index_version": 100
+      }
+    }
+  },
+  "freshness": null,
+  "search": {
+    "repetitions": [
+      {
+        "concurrency": 1,
+        "repetition": 1,
+        "window_seconds": 2,
+        "requests_ok": 93,
+        "http_errors": 0,
+        "timeouts": 0,
+        "qps": 46.5,
+        "mean_ms": 21.69,
+        "p50_ms": 15.42,
+        "p95_ms": 37.43,
+        "max_ms": 44.93,
+        "served_by": {
+          "pc2-w1@pc2": 35,
+          "pc3-w1@pc3": 29,
+          "pc1-w1@pc1": 29
+        }
+      }
+    ],
+    "by_concurrency": [
+      {
+        "concurrency": 1,
+        "repetitions": 1,
+        "mean_qps": 46.5,
+        "mean_latency_ms": 21.69,
+        "mean_p95_ms": 37.43,
+        "worst_max_ms": 44.93,
+        "total_ok": 93,
+        "total_http_errors": 0,
+        "total_timeouts": 0
+      }
+    ]
+  },
+  "corpus_sweep": null
+}

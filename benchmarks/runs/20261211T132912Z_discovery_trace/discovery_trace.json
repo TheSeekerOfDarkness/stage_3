@@ -1,0 +1,544 @@
+{
+  "run_id": "20261211T132912Z_discovery_trace",
+  "timestamp_utc": "20261211T132912Z",
+  "target_worker": "http://10.22.146.86:7000",
+  "worker_id": "pc2-w1",
+  "service_id": "search-pc2-w1",
+  "expected_served_by": "pc2-w1@pc2",
+  "mode": "drain",
+  "join_from_stopped": false,
+  "public_api_isolation": {
+    "all_blocked": true,
+    "checks": [
+      {
+        "path": "/internal/ready",
+        "status": 404,
+        "blocked_404": true
+      },
+      {
+        "path": "/internal/health",
+        "status": 404,
+        "blocked_404": true
+      },
+      {
+        "path": "/internal/info",
+        "status": 404,
+        "blocked_404": true
+      },
+      {
+        "path": "/search?q=test",
+        "status": 404,
+        "blocked_404": true
+      }
+    ]
+  },
+  "join": {
+    "passed": true,
+    "worker_boot_ms": null,
+    "consul_join_ms": 1638.2,
+    "gateway_join_ms": 2172.4,
+    "consul_membership": {
+      "search-pc1-w1": {
+        "service_id": "search-pc1-w1",
+        "address": "10.22.146.67",
+        "port": 7000,
+        "tags": [
+          "design-a",
+          "worker:pc1-w1",
+          "host:pc1"
+        ],
+        "check_statuses": [
+          "passing",
+          "passing"
+        ],
+        "passing": true
+      },
+      "search-pc2-w1": {
+        "service_id": "search-pc2-w1",
+        "address": "10.22.146.86",
+        "port": 7000,
+        "tags": [
+          "design-a",
+          "worker:pc2-w1",
+          "host:pc2"
+        ],
+        "check_statuses": [
+          "passing",
+          "passing"
+        ],
+        "passing": true
+      },
+      "search-pc3-w1": {
+        "service_id": "search-pc3-w1",
+        "address": "10.22.146.68",
+        "port": 7000,
+        "tags": [
+          "design-a",
+          "worker:pc3-w1",
+          "host:pc3"
+        ],
+        "check_statuses": [
+          "passing",
+          "passing"
+        ],
+        "passing": true
+      }
+    },
+    "sample_requests": [
+      {
+        "ts_ms": 1796995754982,
+        "request_id": "20261211T132912Z_discovery_trace-join-1",
+        "status": 200,
+        "served_by": "pc1-w1@pc1",
+        "upstream": "10.22.146.67:7000",
+        "index_version": "0",
+        "latency_ms": 5.22,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995754987,
+        "request_id": "20261211T132912Z_discovery_trace-join-2",
+        "status": 200,
+        "served_by": "pc1-w1@pc1",
+        "upstream": "10.22.146.67:7000",
+        "index_version": "0",
+        "latency_ms": 4.93,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995754992,
+        "request_id": "20261211T132912Z_discovery_trace-join-3",
+        "status": 200,
+        "served_by": "pc1-w1@pc1",
+        "upstream": "10.22.146.67:7000",
+        "index_version": "0",
+        "latency_ms": 5.19,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995755010,
+        "request_id": "20261211T132912Z_discovery_trace-join-4",
+        "status": 200,
+        "served_by": "pc1-w1@pc1",
+        "upstream": "10.22.146.67:7000",
+        "index_version": "0",
+        "latency_ms": 18.25,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995755015,
+        "request_id": "20261211T132912Z_discovery_trace-join-5",
+        "status": 200,
+        "served_by": "pc1-w1@pc1",
+        "upstream": "10.22.146.67:7000",
+        "index_version": "0",
+        "latency_ms": 5.19,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995755020,
+        "request_id": "20261211T132912Z_discovery_trace-join-6",
+        "status": 200,
+        "served_by": "pc1-w1@pc1",
+        "upstream": "10.22.146.67:7000",
+        "index_version": "0",
+        "latency_ms": 5.0,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995755025,
+        "request_id": "20261211T132912Z_discovery_trace-join-7",
+        "status": 200,
+        "served_by": "pc1-w1@pc1",
+        "upstream": "10.22.146.67:7000",
+        "index_version": "0",
+        "latency_ms": 4.78,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995755030,
+        "request_id": "20261211T132912Z_discovery_trace-join-8",
+        "status": 200,
+        "served_by": "pc1-w1@pc1",
+        "upstream": "10.22.146.67:7000",
+        "index_version": "0",
+        "latency_ms": 4.58,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995755036,
+        "request_id": "20261211T132912Z_discovery_trace-join-9",
+        "status": 200,
+        "served_by": "pc2-w1@pc2",
+        "upstream": "10.22.146.86:7000",
+        "index_version": "0",
+        "latency_ms": 6.45,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995755058,
+        "request_id": "20261211T132912Z_discovery_trace-join-10",
+        "status": 200,
+        "served_by": "pc3-w1@pc3",
+        "upstream": "10.22.146.68:7000",
+        "index_version": "0",
+        "latency_ms": 21.48,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995755063,
+        "request_id": "20261211T132912Z_discovery_trace-join-11",
+        "status": 200,
+        "served_by": "pc1-w1@pc1",
+        "upstream": "10.22.146.67:7000",
+        "index_version": "0",
+        "latency_ms": 5.08,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995755090,
+        "request_id": "20261211T132912Z_discovery_trace-join-12",
+        "status": 200,
+        "served_by": "pc2-w1@pc2",
+        "upstream": "10.22.146.86:7000",
+        "index_version": "0",
+        "latency_ms": 26.83,
+        "error": null
+      }
+    ]
+  },
+  "leave": {
+    "passed": true,
+    "consul_leave_ms": 36.5,
+    "gateway_leave_ms": 263.7,
+    "consul_membership": {
+      "search-pc1-w1": {
+        "service_id": "search-pc1-w1",
+        "address": "10.22.146.67",
+        "port": 7000,
+        "tags": [
+          "design-a",
+          "worker:pc1-w1",
+          "host:pc1"
+        ],
+        "check_statuses": [
+          "passing",
+          "passing"
+        ],
+        "passing": true
+      },
+      "search-pc3-w1": {
+        "service_id": "search-pc3-w1",
+        "address": "10.22.146.68",
+        "port": 7000,
+        "tags": [
+          "design-a",
+          "worker:pc3-w1",
+          "host:pc3"
+        ],
+        "check_statuses": [
+          "passing",
+          "passing"
+        ],
+        "passing": true
+      }
+    },
+    "sample_requests": [
+      {
+        "ts_ms": 1796995755135,
+        "request_id": "20261211T132912Z_discovery_trace-leave-1",
+        "status": 200,
+        "served_by": "pc3-w1@pc3",
+        "upstream": "10.22.146.68:7000",
+        "index_version": "0",
+        "latency_ms": 6.46,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995755151,
+        "request_id": "20261211T132912Z_discovery_trace-leave-2",
+        "status": 200,
+        "served_by": "pc1-w1@pc1",
+        "upstream": "10.22.146.67:7000",
+        "index_version": "0",
+        "latency_ms": 15.17,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995755171,
+        "request_id": "20261211T132912Z_discovery_trace-leave-3",
+        "status": 200,
+        "served_by": "pc3-w1@pc3",
+        "upstream": "10.22.146.86:7000, 10.22.146.68:7000",
+        "index_version": "0",
+        "latency_ms": 20.67,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995755199,
+        "request_id": "20261211T132912Z_discovery_trace-leave-4",
+        "status": 200,
+        "served_by": "pc3-w1@pc3",
+        "upstream": "10.22.146.68:7000",
+        "index_version": "0",
+        "latency_ms": 27.64,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995755204,
+        "request_id": "20261211T132912Z_discovery_trace-leave-5",
+        "status": 200,
+        "served_by": "pc1-w1@pc1",
+        "upstream": "10.22.146.67:7000",
+        "index_version": "0",
+        "latency_ms": 5.09,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995755235,
+        "request_id": "20261211T132912Z_discovery_trace-leave-6",
+        "status": 200,
+        "served_by": "pc3-w1@pc3",
+        "upstream": "10.22.146.86:7000, 10.22.146.68:7000",
+        "index_version": "0",
+        "latency_ms": 30.98,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995755260,
+        "request_id": "20261211T132912Z_discovery_trace-leave-7",
+        "status": 200,
+        "served_by": "pc1-w1@pc1",
+        "upstream": "10.22.146.67:7000",
+        "index_version": "0",
+        "latency_ms": 24.6,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995755267,
+        "request_id": "20261211T132912Z_discovery_trace-leave-8",
+        "status": 200,
+        "served_by": "pc3-w1@pc3",
+        "upstream": "10.22.146.68:7000",
+        "index_version": "0",
+        "latency_ms": 7.46,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995755292,
+        "request_id": "20261211T132912Z_discovery_trace-leave-9",
+        "status": 200,
+        "served_by": "pc1-w1@pc1",
+        "upstream": "10.22.146.67:7000",
+        "index_version": "0",
+        "latency_ms": 24.45,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995755327,
+        "request_id": "20261211T132912Z_discovery_trace-leave-10",
+        "status": 200,
+        "served_by": "pc3-w1@pc3",
+        "upstream": "10.22.146.68:7000",
+        "index_version": "0",
+        "latency_ms": 35.23,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995755332,
+        "request_id": "20261211T132912Z_discovery_trace-leave-11",
+        "status": 200,
+        "served_by": "pc1-w1@pc1",
+        "upstream": "10.22.146.67:7000",
+        "index_version": "0",
+        "latency_ms": 5.29,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995755356,
+        "request_id": "20261211T132912Z_discovery_trace-leave-12",
+        "status": 200,
+        "served_by": "pc3-w1@pc3",
+        "upstream": "10.22.146.68:7000",
+        "index_version": "0",
+        "latency_ms": 23.88,
+        "error": null
+      }
+    ]
+  },
+  "recover": {
+    "passed": true,
+    "consul_recover_ms": 596.9,
+    "gateway_recover_ms": 1130.2,
+    "consul_membership": {
+      "search-pc1-w1": {
+        "service_id": "search-pc1-w1",
+        "address": "10.22.146.67",
+        "port": 7000,
+        "tags": [
+          "design-a",
+          "worker:pc1-w1",
+          "host:pc1"
+        ],
+        "check_statuses": [
+          "passing",
+          "passing"
+        ],
+        "passing": true
+      },
+      "search-pc2-w1": {
+        "service_id": "search-pc2-w1",
+        "address": "10.22.146.86",
+        "port": 7000,
+        "tags": [
+          "design-a",
+          "worker:pc2-w1",
+          "host:pc2"
+        ],
+        "check_statuses": [
+          "passing",
+          "passing"
+        ],
+        "passing": true
+      },
+      "search-pc3-w1": {
+        "service_id": "search-pc3-w1",
+        "address": "10.22.146.68",
+        "port": 7000,
+        "tags": [
+          "design-a",
+          "worker:pc3-w1",
+          "host:pc3"
+        ],
+        "check_statuses": [
+          "passing",
+          "passing"
+        ],
+        "passing": true
+      }
+    },
+    "sample_requests": [
+      {
+        "ts_ms": 1796995756425,
+        "request_id": "20261211T132912Z_discovery_trace-recover-1",
+        "status": 200,
+        "served_by": "pc1-w1@pc1",
+        "upstream": "10.22.146.67:7000",
+        "index_version": "0",
+        "latency_ms": 5.62,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995756431,
+        "request_id": "20261211T132912Z_discovery_trace-recover-2",
+        "status": 200,
+        "served_by": "pc1-w1@pc1",
+        "upstream": "10.22.146.67:7000",
+        "index_version": "0",
+        "latency_ms": 5.55,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995756436,
+        "request_id": "20261211T132912Z_discovery_trace-recover-3",
+        "status": 200,
+        "served_by": "pc1-w1@pc1",
+        "upstream": "10.22.146.67:7000",
+        "index_version": "0",
+        "latency_ms": 5.0,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995756454,
+        "request_id": "20261211T132912Z_discovery_trace-recover-4",
+        "status": 200,
+        "served_by": "pc1-w1@pc1",
+        "upstream": "10.22.146.67:7000",
+        "index_version": "0",
+        "latency_ms": 18.05,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995756461,
+        "request_id": "20261211T132912Z_discovery_trace-recover-5",
+        "status": 200,
+        "served_by": "pc2-w1@pc2",
+        "upstream": "10.22.146.86:7000",
+        "index_version": "0",
+        "latency_ms": 6.67,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995756468,
+        "request_id": "20261211T132912Z_discovery_trace-recover-6",
+        "status": 200,
+        "served_by": "pc3-w1@pc3",
+        "upstream": "10.22.146.68:7000",
+        "index_version": "0",
+        "latency_ms": 6.85,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995756473,
+        "request_id": "20261211T132912Z_discovery_trace-recover-7",
+        "status": 200,
+        "served_by": "pc1-w1@pc1",
+        "upstream": "10.22.146.67:7000",
+        "index_version": "0",
+        "latency_ms": 5.01,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995756479,
+        "request_id": "20261211T132912Z_discovery_trace-recover-8",
+        "status": 200,
+        "served_by": "pc2-w1@pc2",
+        "upstream": "10.22.146.86:7000",
+        "index_version": "0",
+        "latency_ms": 6.24,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995756485,
+        "request_id": "20261211T132912Z_discovery_trace-recover-9",
+        "status": 200,
+        "served_by": "pc3-w1@pc3",
+        "upstream": "10.22.146.68:7000",
+        "index_version": "0",
+        "latency_ms": 6.28,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995756501,
+        "request_id": "20261211T132912Z_discovery_trace-recover-10",
+        "status": 200,
+        "served_by": "pc1-w1@pc1",
+        "upstream": "10.22.146.67:7000",
+        "index_version": "0",
+        "latency_ms": 15.69,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995756507,
+        "request_id": "20261211T132912Z_discovery_trace-recover-11",
+        "status": 200,
+        "served_by": "pc2-w1@pc2",
+        "upstream": "10.22.146.86:7000",
+        "index_version": "0",
+        "latency_ms": 5.89,
+        "error": null
+      },
+      {
+        "ts_ms": 1796995756513,
+        "request_id": "20261211T132912Z_discovery_trace-recover-12",
+        "status": 200,
+        "served_by": "pc3-w1@pc3",
+        "upstream": "10.22.146.68:7000",
+        "index_version": "0",
+        "latency_ms": 5.77,
+        "error": null
+      }
+    ]
+  },
+  "all_passed": true
+}

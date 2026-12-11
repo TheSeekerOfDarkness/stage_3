@@ -1,0 +1,83 @@
+{
+  "run_id": "design-a-2hosts-baseline",
+  "host": "pc1",
+  "sample_count": 179,
+  "start_ts_ms": 1796996328818,
+  "end_ts_ms": 1796996883416,
+  "cpu_source": "docker_stats",
+  "mean_cpu_pct": 40.47,
+  "max_cpu_pct": 324.77,
+  "mean_ram_used_mb": 1292.56,
+  "max_ram_used_mb": 1630.47,
+  "peak_process_rss_mb": 1630.47,
+  "mean_net_rx_kb_s": 6826.95,
+  "mean_net_tx_kb_s": 4506.77,
+  "per_container": {
+    "--": {
+      "samples": 0,
+      "mean_cpu_pct": null,
+      "max_cpu_pct": null,
+      "mean_mem_mb": null,
+      "max_mem_mb": null,
+      "mean_net_rx_kb_s": null,
+      "mean_net_tx_kb_s": null,
+      "delta_net_rx_mb": null,
+      "delta_net_tx_mb": null
+    },
+    "designa_lab_consul": {
+      "samples": 178,
+      "mean_cpu_pct": 0.96,
+      "max_cpu_pct": 6.71,
+      "mean_mem_mb": 37.93,
+      "max_mem_mb": 40.8,
+      "mean_net_rx_kb_s": 1.59,
+      "mean_net_tx_kb_s": 1.41,
+      "delta_net_rx_mb": 0.854,
+      "delta_net_tx_mb": 0.757
+    },
+    "designa_lab_gateway": {
+      "samples": 178,
+      "mean_cpu_pct": 1.95,
+      "max_cpu_pct": 34.9,
+      "mean_mem_mb": 12.96,
+      "max_mem_mb": 14.24,
+      "mean_net_rx_kb_s": 102.93,
+      "mean_net_tx_kb_s": 102.56,
+      "delta_net_rx_mb": 55.69,
+      "delta_net_tx_mb": 55.502
+    },
+    "designa_lab_minio": {
+      "samples": 179,
+      "mean_cpu_pct": 7.57,
+      "max_cpu_pct": 47.63,
+      "mean_mem_mb": 379.83,
+      "max_mem_mb": 451.0,
+      "mean_net_rx_kb_s": 434.37,
+      "mean_net_tx_kb_s": 3694.1,
+      "delta_net_rx_mb": 234.47,
+      "delta_net_tx_mb": 1993.055
+    },
+    "designa_lab_rabbitmq": {
+      "samples": 179,
+      "mean_cpu_pct": 0.47,
+      "max_cpu_pct": 3.62,
+      "mean_mem_mb": 142.2,
+      "max_mem_mb": 143.6,
+      "mean_net_rx_kb_s": 0.2,
+      "mean_net_tx_kb_s": 0.19,
+      "delta_net_rx_mb": 0.108,
+      "delta_net_tx_mb": 0.105
+    },
+    "pc1-w1": {
+      "samples": 178,
+      "mean_cpu_pct": 29.7,
+      "max_cpu_pct": 268.38,
+      "mean_mem_mb": 723.97,
+      "max_mem_mb": 1115.14,
+      "mean_net_rx_kb_s": 6326.44,
+      "mean_net_tx_kb_s": 733.97,
+      "delta_net_rx_mb": 3404.437,
+      "delta_net_tx_mb": 395.608
+    }
+  }
+}

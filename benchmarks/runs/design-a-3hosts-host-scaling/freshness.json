@@ -1,0 +1,39 @@
+{
+  "trial_count": 3,
+  "trials": [
+    {
+      "book_id": 40941,
+      "probe_token": "unintelligible",
+      "ingest_worker": "http://10.22.146.67:7000",
+      "index_worker": "http://10.22.146.67:7000",
+      "gateway_freshness_ms": 13089.0,
+      "all_backends_freshness_ms": 13377.18,
+      "backends_seen": 3,
+      "backends_total": 3
+    },
+    {
+      "book_id": 29825,
+      "probe_token": "affirmativement",
+      "ingest_worker": "http://10.22.146.86:7000",
+      "index_worker": "http://10.22.146.86:7000",
+      "gateway_freshness_ms": 12120.02,
+      "all_backends_freshness_ms": 13059.04,
+      "backends_seen": 3,
+      "backends_total": 3
+    },
+    {
+      "book_id": 59343,
+      "probe_token": "illustrations",
+      "ingest_worker": "http://10.22.146.68:7000",
+      "index_worker": "http://10.22.146.68:7000",
+      "gateway_freshness_ms": 13180.33,
+      "all_backends_freshness_ms": 13396.27,
+      "backends_seen": 3,
+      "backends_total": 3
+    }
+  ],
+  "gateway_mean_ms": 12796.45,
+  "gateway_max_ms": 13180.33,
+  "all_backends_mean_ms": 13277.5,
+  "all_backends_max_ms": 13396.27
+}

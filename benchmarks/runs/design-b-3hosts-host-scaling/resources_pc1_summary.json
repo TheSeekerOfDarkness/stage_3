@@ -1,0 +1,61 @@
+{
+  "run_id": "design-b-3hosts-host-scaling",
+  "host": "pc1",
+  "sample_count": 136,
+  "start_ts_ms": 1797001360441,
+  "end_ts_ms": 1797001776279,
+  "cpu_source": "docker_stats",
+  "mean_cpu_pct": 26.94,
+  "max_cpu_pct": 260.83,
+  "mean_ram_used_mb": 1028.59,
+  "max_ram_used_mb": 1193.47,
+  "peak_process_rss_mb": 1193.47,
+  "mean_net_rx_kb_s": 4452.97,
+  "mean_net_tx_kb_s": 4705.04,
+  "per_container": {
+    "--": {
+      "samples": 0,
+      "mean_cpu_pct": null,
+      "max_cpu_pct": null,
+      "mean_mem_mb": null,
+      "max_mem_mb": null,
+      "mean_net_rx_kb_s": null,
+      "mean_net_tx_kb_s": null,
+      "delta_net_rx_mb": null,
+      "delta_net_tx_mb": null
+    },
+    "pc1-w1": {
+      "samples": 135,
+      "mean_cpu_pct": 24.17,
+      "max_cpu_pct": 260.11,
+      "mean_mem_mb": 981.1,
+      "max_mem_mb": 1133.57,
+      "mean_net_rx_kb_s": 4293.85,
+      "mean_net_tx_kb_s": 4548.11,
+      "delta_net_rx_mb": 1744.756,
+      "delta_net_tx_mb": 1848.555
+    },
+    "search_consul": {
+      "samples": 135,
+      "mean_cpu_pct": 0.61,
+      "max_cpu_pct": 2.39,
+      "mean_mem_mb": 38.4,
+      "max_mem_mb": 39.19,
+      "mean_net_rx_kb_s": 1.18,
+      "mean_net_tx_kb_s": 1.15,
+      "delta_net_rx_mb": 0.477,
+      "delta_net_tx_mb": 0.467
+    },
+    "search_nginx_gateway": {
+      "samples": 135,
+      "mean_cpu_pct": 2.36,
+      "max_cpu_pct": 38.14,
+      "mean_mem_mb": 16.71,
+      "max_mem_mb": 22.4,
+      "mean_net_rx_kb_s": 157.95,
+      "mean_net_tx_kb_s": 155.78,
+      "delta_net_rx_mb": 63.896,
+      "delta_net_tx_mb": 63.038
+    }
+  }
+}

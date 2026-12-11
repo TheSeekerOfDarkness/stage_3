@@ -1,0 +1,29 @@
+{
+  "book_count": 100,
+  "target_total_books": 100,
+  "total_distinct_postings": 740426,
+  "queued_count": 100,
+  "completed": true,
+  "ingest_elapsed_s": 72.327,
+  "ingest_docs_per_s": 1.383,
+  "index_elapsed_s": 72.327,
+  "index_docs_per_s": 1.383,
+  "index_postings_per_s": 10237.2,
+  "final_worker_state": {
+    "http://10.22.146.67:7000": {
+      "document_count": 100,
+      "indexed_book_count": 100,
+      "index_version": 100
+    },
+    "http://10.22.146.86:7000": {
+      "document_count": 100,
+      "indexed_book_count": 100,
+      "index_version": 100
+    },
+    "http://10.22.146.68:7000": {
+      "document_count": 100,
+      "indexed_book_count": 100,
+      "index_version": 100
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "run_id": "design-b-2hosts-baseline",
+  "timestamp_utc": "20261211T145126Z",
+  "design": "design-b",
+  "config_label": "2hosts-baseline",
+  "scaling_type": "baseline",
+  "physical_hosts": 2,
+  "worker_count": 2,
+  "gateway_url": "http://10.22.146.67:8080",
+  "controls": {
+    "corpus_size": 100,
+    "corpus_sweep": [],
+    "freshness_trials": 3,
+    "query_count": 24,
+    "concurrency_levels": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "warmup_seconds": 5,
+    "window_seconds": 20,
+    "repetitions": 3,
+    "timeout_seconds": 10.0
+  },
+  "workers": [
+    {
+      "url": "http://10.22.146.67:7000",
+      "info": {
+        "worker_id": "pc1-w1",
+        "host": "pc1",
+        "host_ip": "10.22.146.67",
+        "port": 7000,
+        "pid": 1,
+        "design_mode": "design-b",
+        "roles": [
+          "index",
+          "ingest",
+          "search"
+        ],
+        "draining": false,
+        "consul_registered": true,
+        "threads": {
+          "crawl": 2,
+          "index": 2,
+          "search": 8
+        },
+        "ready": true,
+        "index_version": 0,
+        "indexed_books": 0
+      },
+      "cluster": {
+        "design_mode": "design-b",
+        "worker_id": "pc1-w1",
+        "cluster_name": "search-cluster",
+        "backup_count": 1,
+        "running": true,
+        "member_count": 2,
+        "partition_count": 271,
+        "cluster_safe": true,
+        "local_member_uuid": "899f158c-525e-48c9-b109-c2a4b676ecbc",
+        "members": [
+          {
+            "uuid": "899f158c-525e-48c9-b109-c2a4b676ecbc",
+            "address": "[10.22.146.67]:5701",
+            "worker_id": "pc1-w1",
+            "host_name": "pc1",
+            "owned_partitions": 136
+          },
+          {
+            "uuid": "9258106d-abea-49f4-be4e-9cee96829dc3",
+            "address": "[10.22.146.86]:5701",
+            "worker_id": "pc2-w1",
+            "host_name": "pc2",
+            "owned_partitions": 135
+          }
+        ],
+        "sample_term_owners": [],
+        "documents": 0,
+        "indexed_books": 0,
+        "terms": 0,
+        "local_map_stats": {
+          "documents": {
+            "owned_entry_count": 0,
+            "backup_entry_count": 0,
+            "owned_entry_memory_cost_bytes": 0,
+            "backup_entry_memory_cost_bytes": 0
+          },
+          "books": {
+            "owned_entry_count": 0,
+            "backup_entry_count": 0,
+            "owned_entry_memory_cost_bytes": 0,
+            "backup_entry_memory_cost_bytes": 0
+          },
+          "inverted_index": {
+            "owned_entry_count": 0,
+            "backup_entry_count": 0,
+            "owned_entry_memory_cost_bytes": 0,
+            "backup_entry_memory_cost_bytes": 0
+          }
+        },
+        "index_version": 0,
+        "in_flight_tasks": 0
+      }
+    },
+    {
+      "url": "http://10.22.146.86:7000",
+      "info": {
+        "worker_id": "pc2-w1",
+        "host": "pc2",
+        "host_ip": "10.22.146.86",
+        "port": 7000,
+        "pid": 1,
+        "design_mode": "design-b",
+        "roles": [
+          "index",
+          "ingest",
+          "search"
+        ],
+        "draining": false,
+        "consul_registered": true,
+        "threads": {
+          "crawl": 2,
+          "index": 2,
+          "search": 8
+        },
+        "ready": true,
+        "index_version": 0,
+        "indexed_books": 0
+      },
+      "cluster": {
+        "design_mode": "design-b",
+        "worker_id": "pc2-w1",
+        "cluster_name": "search-cluster",
+        "backup_count": 1,
+        "running": true,
+        "member_count": 2,
+        "partition_count": 271,
+        "cluster_safe": true,
+        "local_member_uuid": "9258106d-abea-49f4-be4e-9cee96829dc3",
+        "members": [
+          {
+            "uuid": "899f158c-525e-48c9-b109-c2a4b676ecbc",
+            "address": "[10.22.146.67]:5701",
+            "worker_id": "pc1-w1",
+            "host_name": "pc1",
+            "owned_partitions": 136
+          },
+          {
+            "uuid": "9258106d-abea-49f4-be4e-9cee96829dc3",
+            "address": "[10.22.146.86]:5701",
+            "worker_id": "pc2-w1",
+            "host_name": "pc2",
+            "owned_partitions": 135
+          }
+        ],
+        "sample_term_owners": [],
+        "documents": 0,
+        "indexed_books": 0,
+        "terms": 0,
+        "local_map_stats": {
+          "documents": {
+            "owned_entry_count": 0,
+            "backup_entry_count": 0,
+            "owned_entry_memory_cost_bytes": 0,
+            "backup_entry_memory_cost_bytes": 0
+          },
+          "books": {
+            "owned_entry_count": 0,
+            "backup_entry_count": 0,
+            "owned_entry_memory_cost_bytes": 0,
+            "backup_entry_memory_cost_bytes": 0
+          },
+          "inverted_index": {
+            "owned_entry_count": 0,
+            "backup_entry_count": 0,
+            "owned_entry_memory_cost_bytes": 0,
+            "backup_entry_memory_cost_bytes": 0
+          }
+        },
+        "index_version": 0,
+        "in_flight_tasks": 0
+      }
+    }
+  ]
+}

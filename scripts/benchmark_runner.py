@@ -153,7 +153,7 @@ def run_ingest_and_index(
 
     target_worker = worker_urls[0].rstrip("/")
     t_start = time.monotonic()
-    _, _, batch_resp = http_json(f"{target_worker}/internal/tasks/crawl/batch", method="POST", payload=payload, timeout=30.0)
+    _, _, batch_resp = http_json(f"{target_worker}/internal/tasks/crawl/batch", method="POST", payload=payload, timeout=180.0)
 
     ingest_done_t: Optional[float] = None
     index_done_t: Optional[float] = None

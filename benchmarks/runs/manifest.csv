@@ -1,0 +1,6 @@
+run_id,timestamp_utc,design,config_label,scaling_type,physical_hosts,worker_count,ingest_docs_per_s,index_docs_per_s,index_postings_per_s,freshness_gw_mean_ms,max_qps,summary_path
+design-a-2hosts-baseline,20261211T133930Z,design-a,2hosts-baseline,baseline,2,2,4.924,1.429,10579.2,13498.72,92.17,C:\Users\Entrar\Documents\stage_3\benchmarks\runs\design-a-2hosts-baseline\summary.json
+design-a-3hosts-host-scaling,20261211T141827Z,design-a,3hosts-host-scaling,host-scaling,3,3,19.001,1.644,12174.9,12796.45,119.5,C:\Users\Entrar\Documents\stage_3\benchmarks\runs\design-a-3hosts-host-scaling\summary.json
+design-b-2hosts-baseline,20261211T145126Z,design-b,2hosts-baseline,baseline,2,2,0.572,0.572,4237.3,21.44,85.15,C:\Users\Entrar\Documents\stage_3\benchmarks\runs\design-b-2hosts-baseline\summary.json
+design-b-3hosts-host-scaling,20261211T150309Z,design-b,3hosts-host-scaling,host-scaling,3,3,1.383,1.383,10237.2,36.79,116.28,C:\Users\Entrar\Documents\stage_3\benchmarks\runs\design-b-3hosts-host-scaling\summary.json
+design-b-b2-preload,20261211T152629Z,design-b,3hosts-b2-preload,host-scaling,3,3,0.961,0.913,6760.0,,46.5,C:\Users\Entrar\Documents\stage_3\benchmarks\runs\design-b-b2-preload\summary.json

@@ -1,0 +1,151 @@
+{
+  "run_id": "20261211T133002Z_node_task_matrix",
+  "timestamp_utc": "20261211T133002Z",
+  "all_passed": true,
+  "workers": [
+    {
+      "url": "http://10.22.146.67:7000",
+      "worker_id": "pc1-w1",
+      "host": "pc1",
+      "host_ip": "10.22.146.67",
+      "design_mode": "design-a",
+      "original_roles": [
+        "index",
+        "ingest",
+        "search"
+      ],
+      "ingest": {
+        "ok": true,
+        "book_id": 1342,
+        "task_id": "crawl-5b4b7f226cdb",
+        "status": "downloaded",
+        "doc_sha256": "ad0ee476e7d80eccfefaac42a154ec14be6289e8fbb33d36d4e56f5d601ffd19",
+        "worker_id": "pc1-w1",
+        "host": "pc1"
+      },
+      "index": {
+        "ok": true,
+        "book_id": 1342,
+        "task_id": "index-af4da6b47256",
+        "status": "delta_written",
+        "worker_id": "pc1-w1",
+        "host": "pc1"
+      },
+      "search": {
+        "ok": true,
+        "request_id": "20261211T133002Z_node_task_matrix-search-pc1-w1",
+        "served_by": "pc1-w1@pc1",
+        "index_version": "0",
+        "total_matches": 0,
+        "query": "the",
+        "host": "pc1"
+      }
+    },
+    {
+      "url": "http://10.22.146.86:7000",
+      "worker_id": "pc2-w1",
+      "host": "pc2",
+      "host_ip": "10.22.146.86",
+      "design_mode": "design-a",
+      "original_roles": [
+        "index",
+        "ingest",
+        "search"
+      ],
+      "ingest": {
+        "ok": true,
+        "book_id": 11,
+        "task_id": "crawl-50b58847b7f2",
+        "status": "downloaded",
+        "doc_sha256": "00cdde8e4c61d454a81f720f0e5952dbde74c0e49dceb1a850c74c18b5b55a01",
+        "worker_id": "pc2-w1",
+        "host": "pc2"
+      },
+      "index": {
+        "ok": true,
+        "book_id": 11,
+        "task_id": "index-bb24718d1523",
+        "status": "delta_written",
+        "worker_id": "pc2-w1",
+        "host": "pc2"
+      },
+      "search": {
+        "ok": true,
+        "request_id": "20261211T133002Z_node_task_matrix-search-pc2-w1",
+        "served_by": "pc2-w1@pc2",
+        "index_version": "0",
+        "total_matches": 0,
+        "query": "the",
+        "host": "pc2"
+      }
+    },
+    {
+      "url": "http://10.22.146.68:7000",
+      "worker_id": "pc3-w1",
+      "host": "pc3",
+      "host_ip": "10.22.146.68",
+      "design_mode": "design-a",
+      "original_roles": [
+        "index",
+        "ingest",
+        "search"
+      ],
+      "ingest": {
+        "ok": true,
+        "book_id": 84,
+        "task_id": "crawl-99b2fe5f146c",
+        "status": "downloaded",
+        "doc_sha256": "5b692b57a0886d85acbe0f989784ae2be0b6b14ea6e978b731eae267ea7fe2cb",
+        "worker_id": "pc3-w1",
+        "host": "pc3"
+      },
+      "index": {
+        "ok": true,
+        "book_id": 84,
+        "task_id": "index-98affd4448a5",
+        "status": "delta_written",
+        "worker_id": "pc3-w1",
+        "host": "pc3"
+      },
+      "search": {
+        "ok": true,
+        "request_id": "20261211T133002Z_node_task_matrix-search-pc3-w1",
+        "served_by": "pc3-w1@pc3",
+        "index_version": "1",
+        "total_matches": 3,
+        "query": "the",
+        "host": "pc3"
+      }
+    }
+  ],
+  "supporting_infrastructure": [
+    {
+      "component": "NGINX + Consul Template",
+      "role": "Public Search Gateway (GET /api/v1/search -> /search; blocks /internal/*)",
+      "endpoint": "http://10.22.146.67:8080"
+    },
+    {
+      "component": "Consul",
+      "role": "Service registry, 2s /internal/ready checks & KV/session publisher lock",
+      "endpoint": "http://10.22.146.67:8500"
+    },
+    {
+      "component": "RabbitMQ",
+      "role": "Durable work queues (crawl.tasks, index.tasks) & index.published fanout",
+      "endpoint": "amqp://infra-host:5672"
+    },
+    {
+      "component": "MinIO",
+      "role": "Object store for books (datalake), index-deltas, and SQLite snapshots",
+      "endpoint": "http://infra-host:9000"
+    }
+  ],
+  "gateway_check": {
+    "ok": true,
+    "status": 200,
+    "request_id": "20261211T133002Z_node_task_matrix-gateway-check",
+    "served_by": "pc1-w1@pc1",
+    "upstream": "10.22.146.67:7000",
+    "total_matches": 3
+  }
+}

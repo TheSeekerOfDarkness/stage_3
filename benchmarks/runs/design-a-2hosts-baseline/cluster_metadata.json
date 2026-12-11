@@ -1,0 +1,69 @@
+{
+  "run_id": "design-a-2hosts-baseline",
+  "timestamp_utc": "20261211T133930Z",
+  "design": "design-a",
+  "config_label": "2hosts-baseline",
+  "scaling_type": "baseline",
+  "physical_hosts": 2,
+  "worker_count": 2,
+  "gateway_url": "http://10.22.146.67:8080",
+  "controls": {
+    "corpus_size": 100,
+    "corpus_sweep": [],
+    "freshness_trials": 3,
+    "query_count": 24,
+    "concurrency_levels": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "warmup_seconds": 5,
+    "window_seconds": 20,
+    "repetitions": 3,
+    "timeout_seconds": 10.0
+  },
+  "workers": [
+    {
+      "url": "http://10.22.146.67:7000",
+      "info": {
+        "worker_id": "pc1-w1",
+        "host": "pc1",
+        "host_ip": "10.22.146.67",
+        "port": 7000,
+        "pid": 1,
+        "design_mode": "design-a",
+        "roles": [
+          "index",
+          "ingest",
+          "search"
+        ],
+        "draining": false,
+        "consul_registered": true,
+        "threads": {
+          "crawl": 2,
+          "index": 2,
+          "search": 8
+        },
+        "ready": true,
+        "index_version": 0,
+        "indexed_books": 0
+      },
+      "cluster": {
+        "design_mode": "design-a",
+        "worker_id": "pc1-w1",
+        "local_index_version": 0,
+        "local_indexed_books": 0,
+        "local_snapshot_sha256": "",
+        "local_snapshot_bytes": 0,
+        "is_publisher_leader": true,
+        "publisher_leader": "pc1-w1"
+      }
+    },
+    {
+      "url": "http://10.22.146.86:7000",
+      "info_error": "<urlopen error [WinError 10061] No se puede establecer una conexi\u00f3n ya que el equipo de destino deneg\u00f3 expresamente dicha conexi\u00f3n>",
+      "cluster_error": "<urlopen error [WinError 10061] No se puede establecer una conexi\u00f3n ya que el equipo de destino deneg\u00f3 expresamente dicha conexi\u00f3n>"
+    }
+  ]
+}
